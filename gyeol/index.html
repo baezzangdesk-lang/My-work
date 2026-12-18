@@ -1,0 +1,3501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>결(Gyeol) — 나다운 진로·기질 나침반</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F4F6F8',
+            card: '#FFFFFF',
+            ink: '#1E2433',
+            muted: '#6B7687',
+            kakao: '#FEE500',
+            navy: '#1E2433',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --kb-bg: #F4F6F8;
+      --kb-card: #FFFFFF;
+      --kb-navy: #1E2433;
+      --kb-muted: #6B7687;
+      --kb-yellow: #FEE500;
+      --kb-line: #E8ECF1;
+      --theme-primary: #10B981;
+      --theme-dark: #047857;
+      --theme-soft: #ECFDF5;
+      --theme-border: #A7F3D0;
+    }
+
+    html, body {
+      background-color: var(--kb-bg);
+      color: var(--kb-navy);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .fade-up {
+      animation: fadeUp 0.28s ease-out both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kb-card {
+      background: var(--kb-card);
+      border-radius: 28px;
+      box-shadow: 0 10px 30px rgba(30, 36, 51, 0.06), 0 1px 2px rgba(30, 36, 51, 0.04);
+    }
+
+    .btn-yellow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--kb-yellow);
+      color: var(--kb-navy);
+      font-weight: 800;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(254, 229, 0, 0.35);
+      transition: background .15s ease, transform .12s ease, box-shadow .15s ease;
+      cursor: pointer;
+    }
+    .btn-yellow:hover { background: #F6DC00; }
+    .btn-yellow:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--kb-navy);
+      font-weight: 700;
+      border-radius: 18px;
+      box-shadow: inset 0 0 0 1.5px var(--kb-line);
+      transition: background .15s ease, transform .12s ease;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: #FAFBFC; }
+    .btn-ghost:active { transform: scale(0.98); }
+
+    .chip-yellow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFF9CC;
+      color: var(--kb-navy);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.35;
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+    }
+    .chip-soft {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #F4F6F8;
+      color: #4B5565;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFF9CC;
+      color: var(--kb-navy);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* Likert 1~5 big tap buttons */
+    .likert-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: #F4F6F8;
+      text-align: left;
+      transition: background .15s ease, transform .1s ease, box-shadow .15s ease;
+      cursor: pointer;
+    }
+    .likert-btn:hover { background: #EDF0F4; }
+    .likert-btn:active { transform: scale(0.985); }
+    .likert-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--kb-navy);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(30, 36, 51, 0.06);
+      transition: background .15s ease, color .15s ease;
+    }
+    .likert-text {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--kb-navy);
+      transition: color .15s ease;
+    }
+    .likert-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--kb-yellow);
+      color: var(--kb-navy);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity .15s ease, transform .15s ease;
+      flex-shrink: 0;
+    }
+    .likert-btn.selected {
+      background: var(--kb-navy);
+      box-shadow: 0 12px 26px rgba(30, 36, 51, 0.24);
+    }
+    .likert-btn.selected .likert-num { background: var(--kb-yellow); }
+    .likert-btn.selected .likert-text { color: #FFFFFF; }
+    .likert-btn.selected .likert-check { opacity: 1; transform: scale(1); }
+
+    /* Choice cards */
+    .choice-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: 16px;
+      border-radius: 20px;
+      background: #F4F6F8;
+      transition: background .16s ease, transform .12s ease, box-shadow .16s ease;
+      cursor: pointer;
+    }
+    .choice-btn:hover { background: #EDF0F4; }
+    .choice-btn:active { transform: scale(0.985); }
+    .choice-btn.selected {
+      background: var(--kb-navy);
+      box-shadow: 0 12px 26px rgba(30, 36, 51, 0.24);
+    }
+    .choice-btn.choice-grid {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 16px;
+    }
+    .choice-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(30, 36, 51, 0.06);
+    }
+    .choice-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--kb-navy);
+      line-height: 1.35;
+    }
+    .choice-desc {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--kb-muted);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .choice-arrow {
+      color: #B6BECC;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .choice-btn.selected .choice-title { color: #FFFFFF; }
+    .choice-btn.selected .choice-desc { color: rgba(255, 255, 255, 0.72); }
+    .choice-btn.selected .choice-arrow { color: var(--kb-yellow); }
+
+    .choice-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 10px;
+      border-radius: 18px;
+      background: #F4F6F8;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--kb-navy);
+      transition: background .15s ease, color .15s ease, transform .1s ease;
+      cursor: pointer;
+    }
+    .choice-pill:hover { background: #EDF0F4; }
+    .choice-pill:active { transform: scale(0.985); }
+    .choice-pill.selected { background: var(--kb-navy); color: var(--kb-yellow); }
+
+    /* Report tabs */
+    .tab-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--kb-muted);
+      transition: all .18s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--kb-navy); }
+    .tab-btn.active {
+      background: var(--kb-navy);
+      color: var(--kb-yellow);
+      box-shadow: 0 8px 18px rgba(30, 36, 51, 0.18);
+    }
+
+    .char-float { animation: floaty 4.5s ease-in-out infinite; }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .toast-msg { animation: fadeUp 0.22s ease-out both; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .char-float, .toast-msg { animation: none !important; }
+    }
+
+    /* Result card share / copy buttons */
+    .btn-kakao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--kb-yellow);
+      color: var(--kb-navy);
+      font-weight: 800;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(254, 229, 0, 0.35);
+      transition: background .15s ease, transform .12s ease, box-shadow .15s ease;
+      cursor: pointer;
+    }
+    .btn-kakao:hover { background: #F6DC00; }
+    .btn-kakao:active { transform: scale(0.98); }
+
+    .btn-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--kb-navy);
+      color: var(--kb-yellow);
+      font-weight: 800;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(30, 36, 51, 0.18);
+      transition: background .15s ease, transform .12s ease;
+      cursor: pointer;
+    }
+    .btn-navy:hover { background: #2A3245; }
+    .btn-navy:active { transform: scale(0.98); }
+
+    .print-only { display: none; }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 11mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      header { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      #report-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .tab-pane { display: block !important; margin-top: 14px !important; }
+      .print-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #DDE3EB !important;
+      }
+      .chart-box { height: 225px !important; }
+      .char-float { animation: none !important; }
+      .print-only { display: block !important; }
+      #qa-panel { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header id="app-header" class="no-print sticky top-0 z-30 backdrop-blur-md" style="background: rgba(244, 246, 248, 0.92);">
+    <div class="max-w-2xl mx-auto px-4 pt-3.5 pb-2 flex items-center justify-between gap-2">
+      <button id="btn-brand-home" type="button" class="flex items-center gap-2.5 text-left group">
+        <div id="brand-logo" class="w-9 h-9 rounded-[14px] text-[#1E2433] flex items-center justify-center font-extrabold text-base bg-[#FEE500] transition group-active:scale-95" style="box-shadow: 0 4px 10px rgba(254, 229, 0, 0.35);">결</div>
+        <div>
+          <div class="text-[15px] font-extrabold leading-tight tracking-tight text-[#1E2433]">결 · 기질 진로 나침반</div>
+          <div id="header-stage-label" class="text-[11px] text-[#6B7687] leading-tight mt-0.5">사주 · 점성 · TCI · 진로적성 통합</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btn-load-saved" type="button" class="hidden text-xs font-bold px-3 py-2 rounded-full bg-white text-[#1E2433] shadow-sm hover:bg-[#FFF9CC] transition">
+          이전 결과
+        </button>
+        <button id="btn-back-step" type="button" class="hidden text-xs font-bold px-3 py-2 rounded-full bg-white text-[#1E2433] shadow-sm hover:bg-[#FFF9CC] transition">
+          ← 이전
+        </button>
+        <button id="btn-print-header" type="button" class="hidden text-xs font-extrabold px-3.5 py-2 rounded-full bg-[#1E2433] text-[#FEE500] shadow-sm transition hover:bg-[#2A3245]">
+          PDF 저장
+        </button>
+        <button id="btn-reset" type="button" class="text-xs font-semibold px-3 py-2 rounded-full text-[#6B7687] hover:text-[#1E2433] hover:bg-white/70 transition">
+          처음부터
+        </button>
+      </div>
+    </div>
+
+    <div id="progress-wrap" class="max-w-2xl mx-auto px-4 pb-3 hidden">
+      <div class="flex items-center justify-between text-[11px] mb-1.5">
+        <span id="progress-text" class="font-bold text-[#1E2433]">시작 전</span>
+        <span class="flex items-center gap-1.5">
+          <span id="progress-pct" class="font-semibold text-[#9AA3B2]">0%</span>
+          <span id="progress-count" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-[#1E2433] text-[#FEE500] font-extrabold tabular-nums text-[10.5px]">0 / 0</span>
+        </span>
+      </div>
+      <div class="w-full h-2.5 bg-[#E9EDF2] rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #FFE81A 0%, #FEE500 100%);"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast-container" class="no-print fixed top-24 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-3 pb-24">
+
+    <!-- Step Flow View (single question per screen) -->
+    <section id="chat-section" class="space-y-4">
+      <div id="active-step-card" class="scroll-mt-32"></div>
+    </section>
+
+    <!-- Result Report View -->
+    <section id="report-section" class="hidden space-y-5">
+      <div id="report-container" class="space-y-5"></div>
+
+      <!-- Post-result Q&A Chat -->
+      <div id="qa-panel" class="no-print kb-card overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-[#FEE500] flex items-center justify-center text-lg shrink-0">💬</div>
+            <div>
+              <h3 class="text-sm font-extrabold text-[#1E2433]">결과를 바탕으로 계속 대화하기</h3>
+              <p class="text-xs text-[#6B7687] mt-0.5">궁금한 방향, 사주·점성·TCI 연결 고리를 자유롭게 물어보세요.</p>
+            </div>
+          </div>
+          <span class="hidden sm:inline shrink-0 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#F4F6F8] text-[#1E2433]">실시간 분석 답변</span>
+        </div>
+
+        <div id="qa-messages" class="px-4 sm:px-5 py-4 space-y-3 max-h-[420px] overflow-y-auto bg-[#FAFBFC]"></div>
+
+        <div class="px-4 pt-3 pb-1 bg-white">
+          <div id="qa-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5"></div>
+        </div>
+
+        <form id="qa-form" class="p-3 pt-1 bg-white flex items-center gap-2">
+          <input
+            id="qa-input"
+            type="text"
+            placeholder="예: 왜 이 퍼센트가 나왔어? / 내 캐릭터 설명 더 해줘"
+            class="flex-1 min-w-0 text-sm px-4 py-3.5 rounded-2xl bg-[#F4F6F8] border-0 focus:outline-none focus:ring-2 focus:ring-[#FEE500] placeholder:text-[#9AA3B2]"
+          />
+          <button type="submit" class="shrink-0 px-5 py-3.5 rounded-2xl bg-[#1E2433] text-[#FEE500] text-sm font-extrabold transition hover:bg-[#2A3245]">
+            질문
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="no-print">
+    <div class="max-w-2xl mx-auto px-4 pb-10 text-[11px] text-[#9AA3B2] leading-relaxed">
+      로그인 없이 이용 가능하며, 입력 정보는 기기 내부에만 임시 저장됩니다.<br/>
+      사주·점성 결과는 생년월일시 기준 간이 계산이며, TCI·진로적성 문항은 원리를 반영해 자체 제작한 오리지널 문항입니다.
+    </div>
+  </footer>
+
+  <!-- Custom Reset Modal -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center px-4" style="background: rgba(30, 36, 51, 0.45);">
+    <div class="bg-white rounded-[28px] max-w-sm w-full p-6 shadow-2xl">
+      <div class="w-11 h-11 rounded-2xl bg-[#FFF9CC] flex items-center justify-center text-xl mb-3">↺</div>
+      <h3 class="text-lg font-extrabold text-[#1E2433] mb-1.5">처음부터 다시 시작할까요?</h3>
+      <p class="text-sm text-[#6B7687] leading-relaxed mb-5">현재 진행 중인 응답 화면을 비우고 첫 질문으로 돌아갑니다. (이미 완료한 이전 결과는 ‘이전 결과’ 버튼으로 다시 볼 수 있어요.)</p>
+      <div class="flex justify-end gap-2">
+        <button id="modal-cancel" type="button" class="px-4 py-3 rounded-2xl text-sm font-bold text-[#6B7687] bg-[#F4F6F8] hover:bg-[#EDF0F4] transition">취소</button>
+        <button id="modal-confirm" type="button" class="btn-yellow px-5 py-3 text-sm">다시 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Summary Copy Fallback Modal (클립보드 API가 막힌 화면에서 길게 눌러 복사) -->
+  <div id="summary-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center px-4" style="background: rgba(30, 36, 51, 0.45);" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+    <div class="bg-white rounded-[28px] max-w-sm w-full p-6 shadow-2xl">
+      <h3 id="summary-modal-title" class="text-lg font-extrabold text-[#1E2433] mb-1.5">결과 요약을 복사해 주세요</h3>
+      <p class="text-sm text-[#6B7687] leading-relaxed mb-3">이 화면에서는 자동 복사가 막혀 있을 수 있어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 카톡에 붙여넣어 주세요.</p>
+      <textarea id="summary-modal-text" readonly rows="10" class="w-full text-sm px-4 py-3.5 rounded-2xl bg-[#F4F6F8] text-[#1E2433] border-0 focus:outline-none focus:ring-2 focus:ring-[#FEE500]" style="user-select: text; -webkit-user-select: text; min-height: 230px; resize: none; line-height: 1.6;"></textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="summary-modal-close" type="button" class="btn-yellow px-5 py-3 text-sm">닫기</button>
+      </div>
+    </div>
+  </div>
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'gyeol_career_compass_v3';
+
+  // Google Sheets(Apps Script) 등으로 익명 결과를 모을 때만 주소를 넣는다.
+  // 빈 문자열이면 어떤 네트워크 요청도 보내지 않는다(100% 오프라인).
+  const COLLECTION_ENDPOINT = '';
+
+  /* =====================================================================
+     1. DATA & DICTIONARIES
+     ===================================================================== */
+
+  const TCI_GROUPS = [
+    {
+      id: 'NS', emoji: '🧭',
+      label: '자극추구 (새로운 것에 대한 에너지)',
+      subtitle: '새로움과 변화 앞에서 내 에너지가 어떻게 반응하는지 살펴봅니다. (1/7)',
+      items: [
+        { id: 'ns1', text: '익숙한 길보다 한 번도 가보지 않은 새로운 방식이나 장소를 시도해 보는 편이다.', rev: false },
+        { id: 'ns2', text: '예측 가능한 일상보다 작은 변화나 뜻밖의 기회가 있을 때 더 생기가 난다.', rev: false },
+        { id: 'ns3', text: '흥미로운 주제가 생기면 일단 직접 경험하며 빠르게 알아보고 싶어진다.', rev: false },
+        { id: 'ns4', text: '이미 검증된 흐름을 차분히 유지하는 쪽이 마음을 더 편하게 해 준다.', rev: true },
+        { id: 'ns5', text: '여러 가지 아이디어와 가능성을 동시에 탐색할 때 집중력이 높아진다.', rev: false },
+      ]
+    },
+    {
+      id: 'HA', emoji: '🛡️',
+      label: '위험회피 (신중함과 점검 감각)',
+      subtitle: '결정을 내리기 전에 변수를 살피고 준비하는 리듬을 살펴봅니다. (2/7)',
+      items: [
+        { id: 'ha1', text: '중요한 선택을 앞두고는 생길 수 있는 변수를 미리 떠올려 대비하는 편이다.', rev: false },
+        { id: 'ha2', text: '정보가 충분하지 않을 때는 서두르기보다 한 박자 쉬며 상황을 점검한다.', rev: false },
+        { id: 'ha3', text: '불확실함이 있어도 직접 부딪혀 보면서 해법을 찾는 데 익숙하다.', rev: true },
+        { id: 'ha4', text: '안정적인 기준과 안전장치가 마련되어 있을 때 실력을 가장 잘 발휘한다.', rev: false },
+        { id: 'ha5', text: '처음 맡는 일은 작은 단계부터 차근히 확인하며 속도를 올리는 편이다.', rev: false },
+      ]
+    },
+    {
+      id: 'RD', emoji: '💬',
+      label: '사회적 민감성 (관계와 맥락 감각)',
+      subtitle: '사람의 표정, 분위기, 피드백을 받아들이는 방식을 살펴봅니다. (3/7)',
+      items: [
+        { id: 'rd1', text: '함께 일하는 사람의 분위기나 작은 변화도 비교적 빨리 알아채는 편이다.', rev: false },
+        { id: 'rd2', text: '누군가와 생각을 주고받으며 공감이 오갈 때 일이 더 의미 있게 느껴진다.', rev: false },
+        { id: 'rd3', text: '주변 반응과 관계없이 내 기준만으로 조용히 밀고 나가는 시간이 편하다.', rev: true },
+        { id: 'rd4', text: '상대의 입장을 먼저 헤아리며 말을 고르거나 조율하는 역할을 자연스럽게 맡는다.', rev: false },
+        { id: 'rd5', text: '따뜻한 피드백이나 인정을 받으면 다음 단계로 나아갈 힘이 크게 생긴다.', rev: false },
+      ]
+    },
+    {
+      id: 'PS', emoji: '⛰️',
+      label: '인내력 (몰입과 지속 에너지)',
+      subtitle: '시간이 걸리는 목표를 대하는 나의 집중 리듬을 살펴봅니다. (4/7)',
+      items: [
+        { id: 'ps1', text: '당장 결과가 보이지 않아도 가치 있다고 믿는 일은 꾸준히 이어 가는 편이다.', rev: false },
+        { id: 'ps2', text: '스스로 정한 완성 기준을 맞추기 위해 한 번 더 손보는 과정을 즐긴다.', rev: false },
+        { id: 'ps3', text: '어려운 과제라도 작은 단위로 나누어 끝까지 마무리하면 큰 성취감을 느낀다.', rev: false },
+        { id: 'ps4', text: '효율이 떨어지거나 흥미가 식으면 빠르게 다른 대안으로 전환하는 편이다.', rev: true },
+        { id: 'ps5', text: '긴 호흡의 프로젝트를 맡았을 때 오히려 중심을 잘 잡는다는 말을 듣는다.', rev: false },
+      ]
+    },
+    {
+      id: 'SD', emoji: '✨',
+      label: '자율성 (자기 주도성과 방향 감각)',
+      subtitle: '내 선택의 기준을 스스로 세우고 움직이는 힘을 살펴봅니다. (5/7)',
+      items: [
+        { id: 'sd1', text: '내 삶의 방향이나 하루의 우선순위는 스스로 정하고 책임지는 편이다.', rev: false },
+        { id: 'sd2', text: '예상치 못한 상황이 생겨도 지금 내가 할 수 있는 일부터 차근히 찾는다.', rev: false },
+        { id: 'sd3', text: '내 강점과 현재 에너지를 객관적으로 파악해 계획을 조정할 줄 안다.', rev: false },
+        { id: 'sd4', text: '외부 기준이나 타인의 기대를 먼저 확인해야 마음이 놓이는 편이다.', rev: true },
+        { id: 'sd5', text: '실수가 있더라도 그것을 다음 선택을 정교하게 만드는 단서로 삼는다.', rev: false },
+      ]
+    },
+    {
+      id: 'CO', emoji: '🤝',
+      label: '연대감 (협력과 상생 감각)',
+      subtitle: '나와 다른 사람과 함께 호흡하는 방식을 살펴봅니다. (6/7)',
+      items: [
+        { id: 'co1', text: '나와 성향이 다른 사람의 관점도 흥미롭게 듣고 배울 점을 찾는 편이다.', rev: false },
+        { id: 'co2', text: '혼자 돋보이기보다 팀 전체가 편하게 제 몫을 하도록 돕는 데 보람을 느낀다.', rev: false },
+        { id: 'co3', text: '의견이 다를 때도 상대를 존중하며 공통의 접점을 찾는 편이다.', rev: false },
+        { id: 'co4', text: '여럿이 맞추기보다 내 속도로 단독 진행할 때 훨씬 편안하다.', rev: true },
+        { id: 'co5', text: '누군가에게 실질적인 도움이 되었다고 느낄 때 하루가 단단해진다.', rev: false },
+      ]
+    },
+    {
+      id: 'ST', emoji: '🌌',
+      label: '자기초월 (의미와 직관 감각)',
+      subtitle: '눈앞의 결과를 넘어 큰 흐름과 의미를 느끼는 방식을 살펴봅니다. (7/7)',
+      items: [
+        { id: 'st1', text: '일이나 공부를 할 때 숫자 너머의 의미와 이야기에 마음이 끌리는 편이다.', rev: false },
+        { id: 'st2', text: '어떤 순간에는 논리보다 직관적인 연결이나 영감이 먼저 떠오르곤 한다.', rev: false },
+        { id: 'st3', text: '자연, 예술, 철학, 사람의 성장 같은 주제에 오래 머무는 시간이 좋다.', rev: false },
+        { id: 'st4', text: '눈에 보이고 손에 잡히는 실용적 근거가 있을 때 가장 명쾌하다.', rev: true },
+        { id: 'st5', text: '내 역할이 더 넓은 세상이나 다음 세대와 이어진다고 생각하면 힘이 난다.', rev: false },
+      ]
+    }
+  ];
+
+  const RIASEC_GROUPS = [
+    {
+      label: '진로 흥미·역할 탐색 (1/3)',
+      subtitle: '어떤 활동에서 손이 가고 머리가 맑아지는지 편하게 골라 주세요.',
+      items: [
+        { id: 'r1', code: 'R', text: '도구·기기·소프트웨어를 직접 다루거나 손으로 결과물을 완성하는 일' },
+        { id: 'i1', code: 'I', text: '원인을 파헤치고 데이터를 비교하며 구조나 원리를 이해하는 일' },
+        { id: 'a1', code: 'A', text: '글·이미지·영상·공간 등으로 나만의 분위기와 아이디어를 표현하는 일' },
+        { id: 's1', code: 'S', text: '사람의 이야기를 듣고 설명하거나 성장을 돕는 일' },
+      ]
+    },
+    {
+      label: '진로 흥미·역할 탐색 (2/3)',
+      subtitle: '평소 자연스럽게 맡게 되는 역할을 떠올려 보세요.',
+      items: [
+        { id: 'e1', code: 'E', text: '방향을 제안하고 사람들을 설득해 프로젝트를 앞으로 이끄는 일' },
+        { id: 'c1', code: 'C', text: '자료·일정·예산을 기준에 맞게 정리하고 흐름을 안정시키는 일' },
+        { id: 'r2', code: 'R', text: '현장에서 몸을 움직이거나 실질적인 문제를 바로 해결하는 일' },
+        { id: 'i2', code: 'I', text: '복잡한 질문을 쪼개어 가설을 세우고 논리적으로 검증하는 일' },
+      ]
+    },
+    {
+      label: '진로 흥미·역할 탐색 (3/3)',
+      subtitle: '마지막 4문항입니다! 끝내면 나만의 캐릭터와 기질 리포트가 완성돼요.',
+      items: [
+        { id: 'a2', code: 'A', text: '정해진 틀을 조금씩 비틀어 새로운 콘셉트나 콘텐츠를 기획하는 일' },
+        { id: 's2', code: 'S', text: '서로 다른 입장을 부드럽게 이어 주고 팀의 온도를 맞추는 일' },
+        { id: 'e2', code: 'E', text: '시장의 기회를 포착해 새로운 시도나 사업을 구상하는 일' },
+        { id: 'c2', code: 'C', text: '규칙과 프로세스를 다듬어 실수 없이 매끄럽게 굴러가게 만드는 일' },
+      ]
+    }
+  ];
+
+  const TCI_META = {
+    NS: {
+      name: '자극추구', emoji: '🧭',
+      high: { word: '탐색력이 빠른', short: '새로움에 바로 반응하는', desc: '새로운 흐름과 기회를 먼저 발견하고 생동감 있게 움직이는 기질' },
+      mid:  { word: '균형 탐색형', short: '익숙함과 새로움을 오가는', desc: '필요할 때는 새로움을 받아들이고, 익숙한 강점도 잘 지키는 기질' },
+      low:  { word: '일관성이 깊은', short: '차분히 깊이를 쌓는', desc: '한 번 정한 방향에서 차분히 깊이를 쌓아 가는 안정된 기질' },
+    },
+    HA: {
+      name: '위험회피', emoji: '🛡️',
+      high: { word: '점검력이 섬세한', short: '변수를 먼저 살피는', desc: '변수를 미리 살피고 준비도를 높여 완성도를 지켜내는 기질' },
+      mid:  { word: '조율형 신중함', short: '균형 있게 속도를 조절하는', desc: '상황의 크기와 리스크를 유연하게 가늠하며 속도를 조절하는 기질' },
+      low:  { word: '돌파력이 명쾌한', short: '직접 부딪혀 길을 여는', desc: '불확실함 속에서도 직접 경험하며 해법을 열어 가는 기질' },
+    },
+    RD: {
+      name: '사회적 민감성', emoji: '💬',
+      high: { word: '공감 맥락이 넓은', short: '사람의 결을 섬세히 읽는', desc: '사람의 표정과 공기를 섬세하게 읽고 관계의 결을 살피는 기질' },
+      mid:  { word: '온도 조절형', short: '공감과 중심을 함께 잡는', desc: '관계의 호흡을 읽으면서도 자기 중심을 함께 유지하는 기질' },
+      low:  { word: '독립 몰입형', short: '자기 기준으로 깊게 파는', desc: '외부 소음에 흔들리지 않고 본인만의 기준으로 집중하는 기질' },
+    },
+    PS: {
+      name: '인내력', emoji: '⛰️',
+      high: { word: '지속력이 단단한', short: '끝까지 기준을 지켜내는', desc: '긴 호흡의 과제에서도 스스로 세운 기준을 끝까지 지켜내는 기질' },
+      mid:  { word: '탄력 집중형', short: '중요한 곳에 끈기 있게 쓰는', desc: '중요한 구간에서는 끈기 있게 밀고, 효율이 낮으면 방향을 다듬는 기질' },
+      low:  { word: '전환 감각이 빠른', short: '흐름을 읽고 민첩히 바꾸는', desc: '흐름의 변화를 민첩하게 알아차리고 알맞은 방법으로 갈아타는 기질' },
+    },
+    SD: {
+      name: '자율성', emoji: '✨',
+      high: { word: '주도 기준이 분명한', short: '스스로 방향을 세우는', desc: '스스로 방향과 우선순위를 세워 실행력을 발휘하는 기질' },
+      mid:  { word: '협력 자율형', short: '내 생각과 조언을 엮는', desc: '내 생각과 주변 의견을 적절히 엮어 현실적인 선택을 하는 기질' },
+      low:  { word: '경청 조율형', short: '탄탄한 기준 안에서 피어나는', desc: '충분한 참고 기준과 피드백 속에서 잠재력을 안정적으로 꽃피우는 기질' },
+    },
+    CO: {
+      name: '연대감', emoji: '🤝',
+      high: { word: '상생 조율력이 뛰어난', short: '함께 시너지를 내는', desc: '다른 관점을 포용하고 함께 성과를 만들어 내는 기질' },
+      mid:  { word: '선택적 협업형', short: '혼자와 함께를 잘 가르는', desc: '혼자 맡는 영역과 함께 푸는 영역을 자연스럽게 구분하는 기질' },
+      low:  { word: '단독 완성력이 강한', short: '명확한 내 몫에서 빛나는', desc: '명확한 개인 역할이 주어졌을 때 가장 선명한 결과를 내는 기질' },
+    },
+    ST: {
+      name: '자기초월', emoji: '🌌',
+      high: { word: '통찰과 의미 감각이 풍부한', short: '큰 이야기와 본질을 잇는', desc: '눈앞의 일 너머의 가치·이야기·큰 흐름을 연결해 내는 기질' },
+      mid:  { word: '현실·의미 가교형', short: '근거와 가치를 함께 보는', desc: '실용적 근거와 가치 있는 비전 사이를 균형 있게 잇는 기질' },
+      low:  { word: '실용 근거가 선명한', short: '손에 잡히는 결과를 중시하는', desc: '검증 가능한 사실과 구체적인 결과로 명쾌하게 판단하는 기질' },
+    }
+  };
+
+  const RIASEC_META = {
+    R: { name: '현실형(R)', persona: '메이커', emoji: '🛠️', color: '#4D7C5D', soft: '#EEF6F1', word: '직접 구현', field: '엔지니어링·제조·IT 실무·건축·현장 기술', desc: '손에 잡히는 결과물과 실무 도구로 문제를 푸는 에너지' },
+    I: { name: '탐구형(I)', persona: '탐구자', emoji: '🔬', color: '#3B5998', soft: '#EEF2FA', word: '원리 분석', field: '데이터·연구개발·과학·기획 분석·의약·학술', desc: '구조와 원인을 끝까지 파헤쳐 논리를 세우는 에너지' },
+    A: { name: '예술형(A)', persona: '아티스트', emoji: '🎨', color: '#B84A7C', soft: '#FBF0F5', word: '창작 표현', field: '디자인·콘텐츠·브랜딩·영상·글쓰기·공간기획', desc: '고유한 미감과 이야기로 새로운 관점을 빚어내는 에너지' },
+    S: { name: '사회형(S)', persona: '커넥터', emoji: '🤝', color: '#2F7A78', soft: '#ECF6F6', word: '사람·성장', field: '교육·상담·코칭·인사(HR)·커뮤니티·복지·의료지원', desc: '타인의 맥락을 이해하고 성장을 촉진하는 에너지' },
+    E: { name: '진취형(E)', persona: '개척가', emoji: '🚀', color: '#C84E36', soft: '#FDF1EE', word: '방향·추진', field: '사업개발·마케팅·기획 총괄·창업·영업·리더십', desc: '기회를 읽고 자원을 엮어 앞으로 나아가는 에너지' },
+    C: { name: '관습형(C)', persona: '설계가', emoji: '📊', color: '#5A6776', soft: '#F1F4F7', word: '정돈·운영', field: '재무·회계·운영관리·PMO·데이터 정리·품질·행정', desc: '기준과 질서를 다듬어 안정적 흐름을 만드는 에너지' },
+  };
+
+  const ELEMENT_INFO = {
+    '목': {
+      emoji: '🌿', label: '목(木) · 성장·확장',
+      personaAdj: '싱그럽게 뻗어 나가는',
+      motif: '새싹과 바람결을 머금은',
+      primary: '#10B981', dark: '#047857', soft: '#ECFDF5', border: '#A7F3D0',
+      word: '뻗어 나가는 기획 기질',
+      desc: '가능성을 발견하고 새로운 시도나 성장을 싹틔우는 에너지가 돋보입니다.',
+      jobs: '교육·기획·콘텐츠·신사업·성장 코칭',
+      fillTip: '새로운 배움과 아이디어를 펼칠 수 있는 프로젝트가 에너지를 채워 줍니다.'
+    },
+    '화': {
+      emoji: '🔥', label: '화(火) · 표현·발산',
+      personaAdj: '열정이 불타오르는',
+      motif: '불꽃과 폭죽 스파크를 두른',
+      primary: '#F43F5E', dark: '#BE123C', soft: '#FFF1F2', border: '#FECDD3',
+      word: '분위기를 밝히는 표현 기질',
+      desc: '생각과 감정을 선명하게 드러내어 사람의 관심과 에너지를 모으는 힘이 있습니다.',
+      jobs: '마케팅·브랜딩·방송·디자인·커뮤니케이션',
+      fillTip: '나의 색깔을 드러내고 즉각적인 피드백이 오가는 무대가 에너지를 채워 줍니다.'
+    },
+    '토': {
+      emoji: '⛰️', label: '토(土) · 중심·조율',
+      personaAdj: '든든하게 중심을 잡는',
+      motif: '황금빛 산 능선과 온기를 품은',
+      primary: '#F59E0B', dark: '#B45309', soft: '#FFFBEB', border: '#FDE68A',
+      word: '흐름을 품는 조율 기질',
+      desc: '서로 다른 요소를 차분히 엮어 흔들리지 않는 기반과 신뢰를 만드는 힘이 있습니다.',
+      jobs: '운영관리·HR·상담·부동산·플랫폼 기획',
+      fillTip: '신뢰가 쌓이고 사람과 시스템을 안정적으로 잇는 역할에서 힘이 깊어집니다.'
+    },
+    '금': {
+      emoji: '💎', label: '금(金) · 기준·정밀',
+      personaAdj: '날카롭고 정교하게 빚는',
+      motif: '크리스탈 광채를 머금은',
+      primary: '#64748B', dark: '#334155', soft: '#F1F5F9', border: '#CBD5E1',
+      word: '결을 다듬는 분석 기질',
+      desc: '핵심과 군더더기를 깔끔하게 가려내어 완성도와 논리를 높이는 힘이 있습니다.',
+      jobs: '데이터·개발·법무·재무·품질관리·전략',
+      fillTip: '명확한 기준과 완성도를 다듬는 정교한 역할에서 가장 빛이 납니다.'
+    },
+    '수': {
+      emoji: '🌊', label: '수(水) · 통찰·유연',
+      personaAdj: '깊고 유연하게 스며드는',
+      motif: '달빛 물결과 별빛을 품은',
+      primary: '#2563EB', dark: '#1D4ED8', soft: '#EFF6FF', border: '#BFDBFE',
+      word: '깊이를 읽는 지혜 기질',
+      desc: '상황에 맞춰 유연하게 스며들며 보이지 않는 맥락과 본질을 꿰뚫는 힘이 있습니다.',
+      jobs: '연구·전략·심리·IT 아키텍처·글쓰기·글로벌',
+      fillTip: '자유롭게 탐구하고 본질과 맥락을 연결하는 시간이 에너지를 채워 줍니다.'
+    }
+  };
+
+  const STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+  const STEM_HANJA = { '갑':'甲','을':'乙','병':'丙','정':'丁','무':'戊','기':'己','경':'庚','신':'辛','임':'壬','계':'癸' };
+  const STEM_ELEMENTS = { '갑':'목','을':'목','병':'화','정':'화','무':'토','기':'토','경':'금','신':'금','임':'수','계':'수' };
+  const STEM_TRAITS = {
+    '갑': '곧게 뻗는 개척형', '을': '유연하게 잇는 적응형',
+    '병': '넓게 비추는 발산형', '정': '깊게 몰입하는 집중형',
+    '무': '든든하게 품는 중심형', '기': '섬세하게 가꾸는 실용형',
+    '경': '선명하게 결단하는 실행형', '신': '정교하게 다듬는 완성형',
+    '임': '크게 흐르는 통찰형', '계': '조용히 스미는 감수형',
+  };
+  const STEM_DESC = {
+    '갑': '큰 숲으로 자라듯 처음 방향을 열고 주도적으로 뻗어 나가는 힘',
+    '을': '덩굴처럼 어떤 환경에도 부드럽게 적응하며 연결을 만들어 내는 힘',
+    '병': '태양처럼 환하게 존재감을 드러내어 주변을 밝히는 에너지',
+    '정': '등불처럼 한 주제에 깊고 따뜻하게 집중해 완성도를 높이는 에너지',
+    '무': '큰 산처럼 든든하게 중심을 잡고 다양한 의견을 품어내는 힘',
+    '기': '비옥한 흙처럼 세심하게 다듬어 실질적 결실로 키워내는 힘',
+    '경': '단단한 원석처럼 핵심을 명쾌하게 구분하고 결단하는 힘',
+    '신': '보석처럼 작은 결까지 정교하게 세공해 빛을 내는 힘',
+    '임': '넓은 바다처럼 큰 시야로 흐름을 읽고 유연하게 확장하는 힘',
+    '계': '맑은 빗물처럼 사람의 마음과 맥락을 섬세하게 적시는 감수성',
+  };
+
+  const BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  const BRANCH_HANJA = { '자':'子','축':'丑','인':'寅','묘':'卯','진':'辰','사':'巳','오':'午','미':'未','신':'申','유':'酉','술':'戌','해':'亥' };
+  const BRANCH_ELEMENTS = { '자':'수','축':'토','인':'목','묘':'목','진':'토','사':'화','오':'화','미':'토','신':'금','유':'금','술':'토','해':'수' };
+  const BRANCH_TRAITS = {
+    '자': '지혜·탐색', '축': '성실·축적', '인': '시작·추진', '묘': '감성·기획',
+    '진': '확장·포용', '사': '표현·민첩', '오': '열정·발산', '미': '조율·완성',
+    '신': '분석·실행', '유': '정밀·미감', '술': '신뢰·수호', '해': '통찰·유연',
+  };
+  const PILLAR_ROLES = {
+    '년주': '뿌리·초년 기질',
+    '월주': '사회·직업 무대',
+    '일주': '핵심 자아·본질',
+    '시주': '표현·확장 방향',
+  };
+
+  const ZODIAC_WHEEL = [
+    { sign: '양자리', animal: '아기양', sym: '♈', el: '불', mode: '활동', word: '선명한 시작가', vibe: '직진력 넘치는', desc: '가능성이 보이면 주저 없이 첫걸음을 떼어 흐름을 열어젖히는 힘이 있습니다.' },
+    { sign: '황소자리', animal: '황소', sym: '♉', el: '땅', mode: '고정', word: '단단한 구현가', vibe: '묵직하고 감각적인', desc: '오감과 현실 감각이 안정적이어서 시간이 지날수록 단단한 자산을 쌓습니다.' },
+    { sign: '쌍둥이자리', animal: '쌍둥이별', sym: '♊', el: '바람', mode: '변통', word: '유연한 소통가', vibe: '재치 있고 영리한', desc: '서로 다른 정보와 사람을 경쾌하게 이어 새로운 대화를 만들어 냅니다.' },
+    { sign: '게자리', animal: '달게', sym: '♋', el: '물', mode: '활동', word: '따뜻한 보호가', vibe: '다정하고 섬세한', desc: '관계의 온도와 소속감을 세심히 살피며 믿음직한 터전을 가꿉니다.' },
+    { sign: '사자자리', animal: '사자', sym: '♌', el: '불', mode: '고정', word: '당당한 표현가', vibe: '존재감 선명한', desc: '자신만의 색깔과 중심이 선명해 무대와 프로젝트에 활력을 불어넣습니다.' },
+    { sign: '처녀자리', animal: '별의 안내자', sym: '♍', el: '땅', mode: '변통', word: '정교한 설계가', vibe: '디테일이 살아있는', desc: '작은 디테일과 구조를 놓치지 않고 실용적인 완성도로 정리합니다.' },
+    { sign: '천칭자리', animal: '균형 저울', sym: '♎', el: '바람', mode: '활동', word: '세련된 균형가', vibe: '조화롭고 세련된', desc: '관점 사이의 균형과 미감을 읽어 조화로운 합의와 디자인을 빚습니다.' },
+    { sign: '전갈자리', animal: '전갈', sym: '♏', el: '물', mode: '고정', word: '깊은 몰입가', vibe: '밀도 있고 깊은', desc: '표면 아래의 본질까지 파고들어 한 분야를 밀도 있게 장악하는 힘이 있습니다.' },
+    { sign: '사수자리', animal: '화살 켄타', sym: '♐', el: '불', mode: '변통', word: '넓은 탐험가', vibe: '시야가 탁 트인', desc: '더 큰 시야와 배움의 여정 속에서 의미를 확장하며 영감을 나눕니다.' },
+    { sign: '염소자리', animal: '뿔염소', sym: '♑', el: '땅', mode: '활동', word: '전략적 구축가', vibe: '현실적이고 단단한', desc: '목표를 현실적인 단계로 쪼개어 꾸준히 높은 성취를 설계합니다.' },
+    { sign: '물병자리', animal: '별빛 물병', sym: '♒', el: '바람', mode: '고정', word: '독창적 연결가', vibe: '독창적이고 자유로운', desc: '기존 관성 너머의 시스템을 상상하고 나만의 시선으로 문제를 재정의합니다.' },
+    { sign: '물고기자리', animal: '물고기', sym: '♓', el: '물', mode: '변통', word: '섬세한 직관가', vibe: '몽환적이고 직관적인', desc: '감정·상상·이야기의 결을 깊게 흡수해 의미 있는 결과물로 풀어냅니다.' },
+  ];
+
+  const ASTRO_ELEMENT_INFO = {
+    '불': { emoji: '🔥', color: '#C84336', soft: '#FDF1EF', border: '#F0C5BF', word: '추진·영감 에너지', desc: '스스로 불씨를 붙여 프로젝트를 시작하고 확장하는 역할에서 생기가 돕니다.' },
+    '땅': { emoji: '🌱', color: '#4E7A4A', soft: '#EFF6EE', border: '#C6DEC4', word: '구현·지속 에너지', desc: '아이디어를 현실의 구조와 결과물로 차분히 완성하는 역할에서 빛납니다.' },
+    '바람': { emoji: '🌬️', color: '#3B7AA8', soft: '#EFF6FB', border: '#BFD9EC', word: '연결·소통 에너지', desc: '정보·관점·사람을 유기적으로 이어 새로운 그림을 그리는 역할이 맞습니다.' },
+    '물': { emoji: '💧', color: '#36599C', soft: '#EEF3FA', border: '#C1D1EB', word: '공감·직관 에너지', desc: '감정과 맥락의 깊은 층위를 이해해 의미 있는 가치를 만드는 역할이 맞습니다.' },
+  };
+
+  const ASTRO_MODE_INFO = {
+    '활동': { label: '활동궁 (Cardinal)', desc: '아이디어를 먼저 꺼내어 첫 흐름을 여는 시작 에너지가 강합니다.' },
+    '고정': { label: '고정궁 (Fixed)', desc: '한 번 정한 방향을 밀도 있게 다지고 깊이를 키우는 유지 에너지가 강합니다.' },
+    '변통': { label: '변통궁 (Mutable)', desc: '상황의 변화에 맞춰 유연하게 연결하고 다듬는 적응 에너지가 강합니다.' },
+  };
+
+  /* =====================================================================
+     2. STATE & SCROLL CONTROL
+     ===================================================================== */
+
+  const INITIAL_STATE = () => ({
+    step: 'welcome',
+    audience: null,
+    teenPref: null,
+    adultStatus: null,
+    adultGoal: null,
+    adultGoalNote: '',
+    birth: {
+      date: '',
+      time: '',
+      timeUnknown: false,
+      overrideElement: '',
+      overrideMoon: '',
+      overrideRising: '',
+    },
+    tciAnswers: {},
+    riasecAnswers: {},
+    chatLog: [],
+    qaLog: [],
+    result: null,
+  });
+
+  let state = INITIAL_STATE();
+  let chartInstances = {};
+
+
+  /* Flattened single-question sequence (TCI 35 + RIASEC 12) */
+  const TCI_FLAT = [];
+  TCI_GROUPS.forEach((g, gi) => g.items.forEach((it, ii) => TCI_FLAT.push({ ...it, gIdx: gi, itemIdx: ii })));
+  const RIASEC_FLAT = [];
+  RIASEC_GROUPS.forEach((g, gi) => g.items.forEach((it, ii) => RIASEC_FLAT.push({ ...it, gIdx: gi, itemIdx: ii })));
+
+  let stepAdvanceTimer = null;
+
+  function applyTheme(elementKey) {
+    const info = ELEMENT_INFO[elementKey] || ELEMENT_INFO['목'];
+    const root = document.documentElement.style;
+    root.setProperty('--theme-primary', info.primary);
+    root.setProperty('--theme-dark', info.dark);
+    root.setProperty('--theme-soft', info.soft);
+    root.setProperty('--theme-border', info.border);
+  }
+
+  function resetTheme() {
+    applyTheme('목');
+  }
+
+  // Instant, bulletproof scroll to top of page (prevents report ever opening at bottom!)
+  function forceScrollTop() {
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+    const doTop = () => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    doTop();
+    requestAnimationFrame(doTop);
+    setTimeout(doTop, 60);
+    setTimeout(doTop, 180);
+  }
+
+  function scrollToActiveTop() {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const el = document.getElementById('active-step-card');
+        const header = document.getElementById('app-header');
+        if (!el) return;
+        const headerH = header ? header.getBoundingClientRect().height : 72;
+        const targetY = el.getBoundingClientRect().top + window.scrollY - headerH - 12;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      });
+    });
+  }
+
+  function showToast(msg, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const div = document.createElement('div');
+    if (type === 'warn') {
+      div.className = 'toast-msg px-4 py-3 text-sm font-bold rounded-2xl shadow-lg text-center bg-white text-[#1E2433]';
+      div.style.boxShadow = '0 12px 28px rgba(30,36,51,0.16), inset 0 0 0 2px #FEE500';
+    } else {
+      div.className = 'toast-msg px-4 py-3 text-sm font-bold rounded-2xl shadow-lg text-center bg-[#1E2433] text-white';
+    }
+    div.textContent = msg;
+    container.innerHTML = '';
+    container.appendChild(div);
+    setTimeout(() => { if (div.parentNode) div.remove(); }, 2800);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  function addChatBubble(role, html) {
+    state.chatLog.push({ role, html });
+  }
+
+  function renderChatLog() {
+    // Single-question step flow no longer stacks chat bubbles; kept as a safe no-op for legacy log data.
+    const box = document.getElementById('chat-messages');
+    if (!box) return;
+    box.innerHTML = '';
+  }
+
+  function getFlowList() {
+    const pre = state.audience === 'teen'
+      ? ['audience', 'teen_pref', 'birth']
+      : ['audience', 'adult_status', 'adult_goal', 'birth'];
+    const list = pre.slice();
+    TCI_FLAT.forEach((_, i) => list.push('tci_' + i));
+    RIASEC_FLAT.forEach((_, i) => list.push('riasec_' + i));
+    return list;
+  }
+
+  function getProgressInfo() {
+    if (state.step === 'welcome' || state.step === 'report') return null;
+    const list = getFlowList();
+    let idx = list.indexOf(state.step);
+    if (idx < 0) idx = 0;
+    const current = idx + 1;
+    const total = list.length;
+    const pct = Math.round((current / total) * 100);
+    let label = '사전 질문';
+    let stageLabel = '사전 질문';
+    if (state.step === 'audience') {
+      label = '사전 질문 · 대상 선택';
+      stageLabel = '사전 질문 · 1 / 2';
+    } else if (state.step === 'teen_pref') {
+      label = '사전 질문 · 계열 방향';
+      stageLabel = '사전 질문 · 2 / 2';
+    } else if (state.step === 'adult_status') {
+      label = '사전 질문 · 현재 상태';
+      stageLabel = '사전 질문 · 2 / 3';
+    } else if (state.step === 'adult_goal') {
+      label = '사전 질문 · 희망 방향';
+      stageLabel = '사전 질문 · 3 / 3';
+    } else if (state.step === 'birth') {
+      label = '사주 · 점성 정보';
+      stageLabel = '사주 · 점성 정보 입력';
+    } else if (state.step.indexOf('tci_') === 0) {
+      const q = Number(state.step.split('_')[1]);
+      label = 'TCI 기질 검사 · ' + (q + 1) + ' / ' + TCI_FLAT.length;
+      stageLabel = 'TCI 기질·성격 검사 (' + (q + 1) + '/' + TCI_FLAT.length + ')';
+    } else if (state.step.indexOf('riasec_') === 0) {
+      const q = Number(state.step.split('_')[1]);
+      label = '진로적성 검사 · ' + (q + 1) + ' / ' + RIASEC_FLAT.length;
+      stageLabel = '진로적성 축약 검사 (' + (q + 1) + '/' + RIASEC_FLAT.length + ')';
+    }
+    return { current, total, pct, label, stageLabel };
+  }
+
+  function updateProgress() {
+    const progressWrap = document.getElementById('progress-wrap');
+    const stageLabel = document.getElementById('header-stage-label');
+    const btnPrintHeader = document.getElementById('btn-print-header');
+    const btnBackStep = document.getElementById('btn-back-step');
+    const info = getProgressInfo();
+
+    if (!info) {
+      progressWrap.classList.add('hidden');
+      if (stageLabel) stageLabel.textContent = state.step === 'report' ? '나만의 캐릭터·기질 리포트' : '사주 · 점성 · TCI · 진로적성 통합';
+      if (btnBackStep) btnBackStep.classList.add('hidden');
+    } else {
+      progressWrap.classList.remove('hidden');
+      document.getElementById('progress-bar').style.width = info.pct + '%';
+      document.getElementById('progress-pct').textContent = info.pct + '%';
+      document.getElementById('progress-text').textContent = info.label;
+      const countEl = document.getElementById('progress-count');
+      if (countEl) countEl.textContent = info.current + ' / ' + info.total;
+      if (stageLabel) stageLabel.textContent = info.stageLabel;
+      if (btnBackStep) btnBackStep.classList.remove('hidden');
+    }
+
+    if (state.step === 'report') btnPrintHeader.classList.remove('hidden');
+    else btnPrintHeader.classList.add('hidden');
+
+    checkSavedResultButton();
+  }
+
+  function checkSavedResultButton() {
+    const btn = document.getElementById('btn-load-saved');
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && state.step !== 'report') btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
+    } catch (e) {
+      btn.classList.add('hidden');
+    }
+  }
+
+  function saveResultToLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        savedAt: new Date().toISOString(),
+        audience: state.audience,
+        teenPref: state.teenPref,
+        adultStatus: state.adultStatus,
+        adultGoal: state.adultGoal,
+        adultGoalNote: state.adultGoalNote,
+        birth: state.birth,
+        tciAnswers: state.tciAnswers,
+        riasecAnswers: state.riasecAnswers,
+        result: state.result,
+        qaLog: state.qaLog,
+      }));
+    } catch (e) {}
+  }
+
+  /* =====================================================================
+     3. CALCULATION ENGINES (Saju, Astrology, TCI, Persona, Deep Read)
+     ===================================================================== */
+
+  function getSunZodiacAndDeg(month, day) {
+    const boundaries = [
+      { sign: '물병자리', m: 1, d: 20 },
+      { sign: '물고기자리', m: 2, d: 19 },
+      { sign: '양자리', m: 3, d: 21 },
+      { sign: '황소자리', m: 4, d: 20 },
+      { sign: '쌍둥이자리', m: 5, d: 21 },
+      { sign: '게자리', m: 6, d: 22 },
+      { sign: '사자자리', m: 7, d: 23 },
+      { sign: '처녀자리', m: 8, d: 23 },
+      { sign: '천칭자리', m: 9, d: 23 },
+      { sign: '전갈자리', m: 10, d: 23 },
+      { sign: '사수자리', m: 11, d: 23 },
+      { sign: '염소자리', m: 12, d: 22 },
+    ];
+    const md = month * 100 + day;
+    let chosenIdx = 11;
+    for (let i = 0; i < boundaries.length; i++) {
+      const b = boundaries[i];
+      if (md >= b.m * 100 + b.d) chosenIdx = i;
+    }
+    const chosen = boundaries[chosenIdx];
+    const refYear = 2024;
+    let startUtc = Date.UTC(refYear, chosen.m - 1, chosen.d);
+    let curUtc = Date.UTC(refYear, month - 1, day);
+    if (chosen.sign === '염소자리' && month === 1) startUtc = Date.UTC(refYear - 1, 11, 22);
+    const deg = Math.max(0, Math.min(29, Math.round((curUtc - startUtc) / 86400000)));
+    const obj = ZODIAC_WHEEL.find(z => z.sign === chosen.sign);
+    return { obj, deg };
+  }
+
+  function computeSajuAndAstro(birth) {
+    const [y, m, d] = birth.date.split('-').map(Number);
+
+    const sajuYear = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+    const yearIdx = ((sajuYear - 1984) % 60 + 60) % 60;
+    const yStem = STEMS[yearIdx % 10];
+    const yBranch = BRANCHES[yearIdx % 12];
+
+    const solarBranchMap = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0];
+    let sm = m - 1;
+    if (d < 5) sm = (sm - 1 + 12) % 12;
+    const mBranchIdx = solarBranchMap[sm];
+    const firstMonthStem = ((yearIdx % 5) * 2 + 2) % 10;
+    const monthOffsetFromIn = (mBranchIdx - 2 + 12) % 12;
+    const mStemIdx = (firstMonthStem + monthOffsetFromIn) % 10;
+    const mStem = STEMS[mStemIdx];
+    const mBranch = BRANCHES[mBranchIdx];
+
+    const anchorUtc = Date.UTC(2024, 0, 1);
+    const targetUtc = Date.UTC(y, m - 1, d);
+    const diffDays = Math.round((targetUtc - anchorUtc) / 86400000);
+    const dayIdx = ((diffDays % 60) + 60) % 60;
+    const dStem = STEMS[dayIdx % 10];
+    const dBranch = BRANCHES[dayIdx % 12];
+
+    let hStem = null, hBranch = null;
+    if (!birth.timeUnknown && birth.time) {
+      const [hh, mm] = birth.time.split(':').map(Number);
+      const totalMin = hh * 60 + (mm || 0);
+      const adjusted = ((totalMin - 30) + 1440) % 1440;
+      const hBranchIdx = Math.floor(((adjusted + 60) % 1440) / 120) % 12;
+      const firstHourStem = ((dayIdx % 5) * 2) % 10;
+      const hStemIdx = (firstHourStem + hBranchIdx) % 10;
+      hStem = STEMS[hStemIdx];
+      hBranch = BRANCHES[hBranchIdx];
+    }
+
+    const pillars = [
+      { label: '년주', role: PILLAR_ROLES['년주'], stem: yStem, branch: yBranch },
+      { label: '월주', role: PILLAR_ROLES['월주'], stem: mStem, branch: mBranch },
+      { label: '일주', role: PILLAR_ROLES['일주'], stem: dStem, branch: dBranch },
+    ];
+    if (hStem && hBranch) pillars.push({ label: '시주', role: PILLAR_ROLES['시주'], stem: hStem, branch: hBranch });
+
+    const enrichedPillars = pillars.map(p => ({
+      ...p,
+      stemHanja: STEM_HANJA[p.stem],
+      stemEl: STEM_ELEMENTS[p.stem],
+      stemTrait: STEM_TRAITS[p.stem],
+      branchHanja: BRANCH_HANJA[p.branch],
+      branchEl: BRANCH_ELEMENTS[p.branch],
+      branchTrait: BRANCH_TRAITS[p.branch],
+    }));
+
+    const counts = { '목': 0, '화': 0, '토': 0, '금': 0, '수': 0 };
+    enrichedPillars.forEach(p => {
+      counts[p.stemEl] += 1;
+      counts[p.branchEl] += 1;
+    });
+    const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+    const elementPcts = {};
+    Object.keys(counts).forEach(k => { elementPcts[k] = Math.round((counts[k] / total) * 100); });
+
+    const sortedEls = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    let primaryEl = sortedEls[0][0];
+    let secondaryEl = sortedEls[1][0];
+    const lightestEl = sortedEls[sortedEls.length - 1][0];
+    if (birth.overrideElement && ELEMENT_INFO[birth.overrideElement]) primaryEl = birth.overrideElement;
+
+    const { obj: sun, deg: sunDeg } = getSunZodiacAndDeg(m, d);
+    const moonObj = birth.overrideMoon ? ZODIAC_WHEEL.find(z => z.sign === birth.overrideMoon) : null;
+    const risingObj = birth.overrideRising ? ZODIAC_WHEEL.find(z => z.sign === birth.overrideRising) : null;
+
+    return {
+      pillars: enrichedPillars,
+      dayMaster: dStem,
+      dayMasterHanja: STEM_HANJA[dStem],
+      dayMasterElement: STEM_ELEMENTS[dStem],
+      dayMasterTrait: STEM_TRAITS[dStem],
+      dayMasterDesc: STEM_DESC[dStem],
+      monthBranch: mBranch,
+      monthBranchEl: BRANCH_ELEMENTS[mBranch],
+      monthBranchTrait: BRANCH_TRAITS[mBranch],
+      elementCounts: counts,
+      elementPcts,
+      primaryEl,
+      secondaryEl,
+      lightestEl,
+      primaryElInfo: ELEMENT_INFO[primaryEl],
+      lightestElInfo: ELEMENT_INFO[lightestEl],
+      sun,
+      sunDeg,
+      moon: moonObj,
+      rising: risingObj,
+      astroElInfo: ASTRO_ELEMENT_INFO[sun.el],
+      astroModeInfo: ASTRO_MODE_INFO[sun.mode],
+      timeProvided: Boolean(hStem),
+      isOverridden: Boolean(birth.overrideElement || birth.overrideMoon || birth.overrideRising),
+    };
+  }
+
+  function levelOf(score) {
+    if (score >= 67) return 'high';
+    if (score >= 42) return 'mid';
+    return 'low';
+  }
+
+  // Synthesizes a vivid Persona One-Liner + Character Description!
+  function buildPersonaDefinition(sa, tciScores, tciWords, top2) {
+    const elInfo = sa.primaryElInfo;
+    const z = sa.sun;
+    const tciSorted = Object.entries(tciScores)
+      .map(([k, v]) => ({ k, v, d: Math.abs(v - 50) }))
+      .sort((a, b) => b.d - a.d);
+    const topTci = tciSorted[0];
+    const secondTci = tciSorted[1];
+
+    // Special vivid contrast sentence for "fire + earth/capricorn" etc.
+    const contrast = (sa.primaryEl === '화' && (z.el === '땅' || z.sign === '염소자리'))
+      ? '열정 넘치지만 현실적인'
+      : (sa.primaryEl === '수' && (z.el === '불' || z.mode === '활동'))
+        ? '깊이 생각하지만 추진력 있는'
+        : (tciScores.NS >= 65 && tciScores.HA >= 65)
+          ? '설레며 탐색하지만 치밀하게 준비하는'
+          : (tciScores.CO >= 65 && tciScores.SD >= 65)
+            ? '내 중심을 지키면서 함께 빛나는'
+            : `${elInfo.personaAdj.replace('는', '지만')} ${z.vibe}`;
+
+    const oneLiner = `${elInfo.motif} ${z.animal} · ${contrast} ${top2[0].persona}`;
+    const shortTag = `${sa.primaryEl} × ${z.sign} × ${tciWords[topTci.k].word} × ${top2[0].word}`;
+    const caption = `겉으로는 <strong>${elInfo.label.split('·')[1].trim()}</strong>과 <strong>${z.word}</strong>의 기운을 뿜어내지만, 그 안의 진짜 엔진은 TCI <strong>'${tciWords[topTci.k].word} · ${tciWords[secondTci.k].word}'</strong>에서 움직입니다. 그래서 <strong>${top2[0].emoji} ${top2[0].word}</strong>을 무대로 삼아 <strong>${top2[1].emoji} ${top2[1].word}</strong>을 곁들일 때 가장 빛납니다.`;
+
+    return { oneLiner, shortTag, caption, topTci, secondTci };
+  }
+
+  // Relatable "아 맞다!!" TCI temperament × character deep read (no negative framing!)
+  function buildAhaInsights(sa, tciScores, tciLevels, tciWords, top2) {
+    const cards = [];
+
+    // Interplay 1: NS × HA (Action vs Check Rhythm)
+    if (tciLevels.NS === 'high' && tciLevels.HA === 'high') {
+      cards.push({
+        tag: '출발선에서의 진짜 리듬',
+        title: '“마음은 이미 뛰는데, 머릿속은 안전망을 다 깔아두는 타입”',
+        body: '새로운 기회가 보이면 눈이 반짝이지만, 동시에 “이 변수는 괜찮을까?”도 함께 계산합니다. 그래서 결정을 내리기까지 에너지를 두 배로 쓰는 대신, 한 번 움직이면 준비도와 센스가 남다릅니다.'
+      });
+    } else if (tciLevels.NS === 'high' && tciLevels.HA !== 'high') {
+      cards.push({
+        tag: '출발선에서의 진짜 리듬',
+        title: '“재미있겠다 싶으면 일단 해보고, 부딪히며 답을 찾는 타입”',
+        body: '책상에 오래 앉아 고민하기보다 작은 시도를 먼저 던져 보면서 감을 잡습니다. 경험에서 배우는 속도가 빨라, 열린 환경이나 초기 단계의 프로젝트에서 기질이 가장 시원하게 풀립니다.'
+      });
+    } else if (tciLevels.NS !== 'high' && tciLevels.HA === 'high') {
+      cards.push({
+        tag: '출발선에서의 진짜 리듬',
+        title: '“확실한 그림이 그려졌을 때 조용히 가장 멀리 가는 타입”',
+        body: '남들이 성급하게 출발할 때 한 박자 천천히 기준을 세우고 출발합니다. 덕분에 방향이 잡힌 뒤에는 실수가 적고, 시간이 지날수록 단단한 신뢰와 완성도를 쌓아 갑니다.'
+      });
+    } else {
+      cards.push({
+        tag: '출발선에서의 진짜 리듬',
+        title: '“무리하지 않고 내 보폭을 정확히 지키며 나아가는 타입”',
+        body: '과하게 서두르거나 지나치게 망설이지 않고, 지금 상황에서 가장 현실적인 첫걸음을 골라냅니다. 변화가 와도 큰 흔들림 없이 자기 리듬을 회복하는 힘이 좋습니다.'
+      });
+    }
+
+    // Interplay 2: RD × CO (Relationship & Energy Recharge)
+    if (tciLevels.RD === 'high' && tciLevels.CO === 'high') {
+      cards.push({
+        tag: '사람 사이에서의 진짜 에너지',
+        title: '“분위기를 먼저 읽고, 모두가 편해지게 조율하는 타고난 연결자”',
+        body: '회의나 대화에서 말로 안 나온 미세한 공기까지 빠르게 알아챕니다. 사람들과 호흡이 맞을 때 큰 힘이 나고, 혼자만의 정리 시간을 하루 30분만 따로 비워 주면 이 장점이 오래 지속됩니다.'
+      });
+    } else if (tciLevels.RD === 'high' && tciLevels.CO !== 'high') {
+      cards.push({
+        tag: '사람 사이에서의 진짜 에너지',
+        title: '“상대의 반응은 섬세하게 알지만, 내 몫은 확실히 챙기고 싶은 타입”',
+        body: '주변 온도를 잘 느끼는 덕분에 소통이 부드럽지만, 막상 결과물을 만들 때는 자기만의 호흡과 기준이 꼭 필요합니다. 협업으로 방향을 맞추고, 작업은 단독 집중으로 끝낼 때 만족도가 높습니다.'
+      });
+    } else if (tciLevels.RD !== 'high' && tciLevels.CO === 'high') {
+      cards.push({
+        tag: '사람 사이에서의 진짜 에너지',
+        title: '“감정에 휩쓸리지 않으면서도, 팀 전체를 공정하게 챙기는 타입”',
+        body: '지나치게 분위기를 타지 않으면서도 상대를 존중할 줄 압니다. 의견이 엇갈리는 순간에도 차분하게 공통 기준을 잡아 주는 든든한 조율 역할을 자연스럽게 해냅니다.'
+      });
+    } else {
+      cards.push({
+        tag: '사람 사이에서의 진짜 에너지',
+        title: '“혼자 집중하는 조용한 시간에 가장 선명한 결과가 나오는 타입”',
+        body: '주변 시선이나 소음에 쉽게 흔들리지 않고 내 기준대로 밀고 나가는 힘이 큽니다. 역할과 목표가 명확하게 분리되어 있을 때 누구보다 깔끔하고 깊이 있는 결과를 완성합니다.'
+      });
+    }
+
+    // Interplay 3: PS × SD (Completion & Decision Style)
+    if (tciLevels.PS === 'high' && tciLevels.SD === 'high') {
+      cards.push({
+        tag: '결론과 완성의 공식',
+        title: '“스스로 정한 목표라면 누가 보지 않아도 끝까지 다듬는 장인형”',
+        body: '외부의 채찍질보다 “내가 이 정도는 해내야지”라는 내면 기준이 훨씬 강합니다. 그래서 자율성이 주어지고 긴 호흡의 완성도를 인정해 주는 자리에서 에너지가 아낌없이 터집니다.'
+      });
+    } else if (tciLevels.PS !== 'high' && tciLevels.SD === 'high') {
+      cards.push({
+        tag: '결론과 완성의 공식',
+        title: '“내 주관은 뚜렷하고, 효율이 낮으면 빠르게 방향을 트는 전략형”',
+        body: '스스로 방향을 잡는 힘이 강해서 억지로 끌려다니지 않습니다. 다만 에너지가 낭비된다고 느끼면 미련 없이 더 나은 방법으로 전환하기 때문에, 기획·실험·변화가 많은 역할과 찰떡입니다.'
+      });
+    } else if (tciLevels.PS === 'high' && tciLevels.SD !== 'high') {
+      cards.push({
+        tag: '결론과 완성의 공식',
+        title: '“믿을 수 있는 가이드나 팀 안에서는 놀라운 끈기를 발휘하는 타입”',
+        body: '명확한 방향과 기대치가 공유되면 흔들리지 않고 차근차근 끝까지 밀고 나갑니다. 신뢰할 수 있는 멘토나 파트너와 손발을 맞출 때 잠재력이 가장 크게 꽃핍니다.'
+      });
+    } else {
+      cards.push({
+        tag: '결론과 완성의 공식',
+        title: '“변화하는 상황에 맞춰 유연하게 답을 찾아내는 순발력형”',
+        body: '하나의 정답에 매이지 않고 주변 피드백과 흐름을 빠르게 반영합니다. 긴 호흡보다 1~2주 단위의 작은 성취를 쌓아 가는 구조에서 일의 재미와 몰입이 살아납니다.'
+      });
+    }
+
+    // Interplay 4: Saju + Astro + TCI signature
+    cards.push({
+      tag: 'MBTI보다 기질이 더 맞는 이유',
+      title: `“${sa.primaryEl}(${sa.dayMaster}) × ${sa.sun.sign} × ${top2[0].word}의 한 줄 요약”`,
+      body: `MBTI는 상황에 따라 바뀌는 ‘행동 습관’에 가깝지만, 지금 보신 <strong>TCI 기질</strong>은 잘 바뀌지 않는 <strong>‘타고난 에너지 반응 속도’</strong>입니다. 여기에 사주의 <strong>${sa.primaryElInfo.label}</strong>과 점성의 <strong>${sa.sun.sign}(${sa.sun.el}·${sa.sun.mode})</strong> 결을 겹치면, 당신이 억지로 연기하지 않고도 잘할 수 있는 일이 바로 <strong>${top2[0].field}</strong>라는 게 한눈에 보입니다.`
+    });
+
+    return cards;
+  }
+
+  function computeFullResult() {
+    const sajuAstro = computeSajuAndAstro(state.birth);
+
+    const tciScores = {};
+    const tciLevels = {};
+    const tciWords = {};
+    TCI_GROUPS.forEach(g => {
+      let sum = 0;
+      g.items.forEach(item => {
+        const raw = Number(state.tciAnswers[item.id] || 3);
+        sum += item.rev ? (6 - raw) : raw;
+      });
+      const pct = Math.round(((sum - 5) / 20) * 100);
+      tciScores[g.id] = Math.max(0, Math.min(100, pct));
+      tciLevels[g.id] = levelOf(pct);
+      tciWords[g.id] = TCI_META[g.id][tciLevels[g.id]];
+    });
+
+    const riasecRaw = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+    RIASEC_GROUPS.forEach(g => {
+      g.items.forEach(item => {
+        riasecRaw[item.code] += Number(state.riasecAnswers[item.id] || 3);
+      });
+    });
+    const riasecScores = {};
+    Object.keys(riasecRaw).forEach(code => {
+      riasecScores[code] = Math.round(((riasecRaw[code] - 2) / 8) * 100);
+    });
+    const riasecSorted = Object.entries(riasecScores)
+      .sort((a, b) => b[1] - a[1])
+      .map(([code, score]) => ({ code, score, ...RIASEC_META[code] }));
+
+    const top2 = riasecSorted.slice(0, 2);
+    const el = sajuAstro.primaryEl;
+    const astroEl = sajuAstro.sun.el;
+
+    const persona = buildPersonaDefinition(sajuAstro, tciScores, tciWords, top2);
+    const ahaInsights = buildAhaInsights(sajuAstro, tciScores, tciLevels, tciWords, top2);
+
+    const keyWords = [
+      `${sajuAstro.primaryElInfo.emoji} ${sajuAstro.primaryElInfo.word}`,
+      `${sajuAstro.astroElInfo.emoji} ${sajuAstro.sun.word}`,
+      `${TCI_META[persona.topTci.k].emoji} ${tciWords[persona.topTci.k].word}`,
+      `${top2[0].emoji} ${top2[0].word} 중심`,
+      `${top2[1].emoji} ${top2[1].word} 결합`,
+    ];
+
+    const teenHumanitiesRaw =
+      riasecScores.A * 0.30 + riasecScores.S * 0.30 + riasecScores.E * 0.15 +
+      tciScores.RD * 0.12 + tciScores.ST * 0.13 +
+      (['목','화'].includes(el) ? 8 : 3) +
+      (['바람','물'].includes(astroEl) ? 7 : 3);
+
+    const teenScienceRaw =
+      riasecScores.I * 0.36 + riasecScores.R * 0.28 + riasecScores.C * 0.14 +
+      tciScores.PS * 0.10 + (100 - tciScores.ST) * 0.06 + tciScores.HA * 0.06 +
+      (['금','수'].includes(el) ? 8 : 3) +
+      (['땅','바람'].includes(astroEl) ? 6 : 3);
+
+    const balanceBonus = 100 - Math.min(100, Math.abs(teenHumanitiesRaw - teenScienceRaw) * 1.45);
+    const teenFusionRaw =
+      (teenHumanitiesRaw * 0.42 + teenScienceRaw * 0.42) * 0.72 +
+      balanceBonus * 0.36 +
+      (tciScores.NS * 0.08 + tciScores.SD * 0.07) +
+      (el === '토' ? 6 : 2);
+
+    const sumTeen = teenHumanitiesRaw + teenScienceRaw + teenFusionRaw || 1;
+    let pctH = Math.round((teenHumanitiesRaw / sumTeen) * 100);
+    let pctS = Math.round((teenScienceRaw / sumTeen) * 100);
+    let pctF = 100 - pctH - pctS;
+    if (pctF < 0) pctF = 0;
+
+    const teenFits = [
+      { key: '문과', emoji: '📚', pct: pctH, desc: '사람·언어·맥락·스토리·사회적 가치를 다루는 흐름' },
+      { key: '이과', emoji: '🔬', pct: pctS, desc: '원리·데이터·기술·논리·구조적 해법을 다루는 흐름' },
+      { key: '문이과 통합', emoji: '🔗', pct: pctF, desc: '기획+데이터, 디자인+공학처럼 경계를 잇는 융합 흐름' },
+    ];
+    const teenBest = [...teenFits].sort((a, b) => b.pct - a.pct)[0];
+
+    const clampFit = v => Math.max(42, Math.min(95, Math.round(v)));
+    const adultDirections = {
+      '커리어 전환': { emoji: '🔄', fit: clampFit(42 + tciScores.NS * 0.22 + tciScores.SD * 0.18 + riasecScores.I * 0.08 + riasecScores.A * 0.08 + (100 - tciScores.HA) * 0.06 + (['목','화','수'].includes(el) ? 6 : 3)) },
+      '산업 이동':   { emoji: '🌉', fit: clampFit(44 + tciScores.SD * 0.15 + tciScores.RD * 0.12 + tciScores.CO * 0.10 + riasecScores.E * 0.10 + riasecScores.C * 0.10 + tciScores.PS * 0.08 + (['토','금'].includes(el) || ['땅','바람'].includes(astroEl) ? 6 : 2)) },
+      '창업':       { emoji: '🚀', fit: clampFit(38 + tciScores.NS * 0.22 + tciScores.SD * 0.22 + riasecScores.E * 0.20 + (100 - tciScores.HA) * 0.10 + tciScores.PS * 0.06 + (['화','목'].includes(el) ? 6 : 2) + (astroEl === '불' ? 5 : 2)) },
+      '전문성 심화': { emoji: '🎯', fit: clampFit(45 + tciScores.PS * 0.24 + tciScores.HA * 0.14 + riasecScores.I * 0.12 + riasecScores.C * 0.12 + riasecScores.R * 0.06 + (['금','수','토'].includes(el) ? 6 : 2)) },
+    };
+    const adultDirList = Object.entries(adultDirections)
+      .map(([key, obj]) => ({ key, ...obj }))
+      .sort((a, b) => b.fit - a.fit);
+
+    const adultBest = adultDirList[0];
+    const selectedGoalFit = (state.adultGoal && state.adultGoal !== '탐색' && adultDirections[state.adultGoal])
+      ? adultDirections[state.adultGoal].fit
+      : adultBest.fit;
+
+    const roleSuggestions = buildRoleSuggestions(top2[0].code, top2[1].code, state.audience, teenBest.key);
+    const envFit = buildEnvironmentTips(tciLevels, sajuAstro, top2[0].code);
+
+    return {
+      generatedAt: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }),
+      sajuAstro,
+      tciScores,
+      tciLevels,
+      tciWords,
+      riasecScores,
+      riasecSorted,
+      top2,
+      persona,
+      ahaInsights,
+      keyWords,
+      teenFits,
+      teenBest,
+      adultDirList,
+      adultBest,
+      selectedGoalFit,
+      roleSuggestions,
+      envFit,
+    };
+  }
+
+  function buildRoleSuggestions(c1, c2, audience, teenBestKey) {
+    const pair = [c1, c2].sort().join('');
+    const db = {
+      'AI': ['UX 리서처·서비스 기획자', '과학·기술 스토리텔러', '데이터 시각화 디자이너', '콘텐츠 전략가', '인터랙션 디자이너'],
+      'AE': ['브랜드 디렉터·마케터', '크리에이티브 프로듀서', '에디토리얼·미디어 기획자', '1인 스튜디오 창작가', '상품 콘셉트 기획자'],
+      'AS': ['예술·심리 치유 코치', '교육 콘텐츠 디자이너', '커뮤니티 기획·운영자', '에듀테크 콘텐츠 크리에이터', '문화예술 강사'],
+      'AC': ['편집 디자이너·출판 기획', '아카이브·큐레이터', '디자인 시스템 운영자', '디지털 매거진 에디터', '웹·콘텐츠 품질 디렉터'],
+      'AR': ['공간·제품 디자이너', '영상·촬영 디렉터', '건축·인테리어 디자이너', '3D·메이커 아티스트', '공예·브랜드 제작자'],
+      'EI': ['제품 매니저(PM)', '비즈니스 전략 컨설턴트', '그로스 마케터', '기술 기반 창업가', '데이터 기반 기획자'],
+      'ES': ['조직문화·HR 파트너', '교육·커리어 컨설턴트', '파트너십·커뮤니티 리더', '프로젝트 매니저', '서비스 운영 총괄'],
+      'CE': ['사업운영·PMO 매니저', '재무·경영기획 담당자', '커머스 MD·운영 리더', '창업 운영(COO) 역할', '프로세스 컨설턴트'],
+      'ER': ['현장 프로젝트 디렉터', '하드웨어·모빌리티 기획', '로컬 비즈니스 창업가', '이벤트·전시 총괄', '세일즈 엔지니어'],
+      'CI': ['데이터 분석가·BI', '백엔드·시스템 설계자', '금융·리스크 분석가', '품질·보안 엔지니어', '연구 행정·특허 분석'],
+      'IR': ['소프트웨어·AI 개발자', '로봇·전자·기계 연구개발', '자연과학·바이오 연구원', '환경·에너지 엔지니어', '임상·기술 스페셜리스트'],
+      'IS': ['심리·진로 상담 연구자', '의료·보건·재활 전문가', '사용자 리서처(UXR)', '과학·수학 교육 전문가', '정책·사회 연구원'],
+      'CS': ['인사·채용 운영 스페셜리스트', '고객경험(CX) 매니저', '공공행정·복지 코디네이터', '학습운영(L&D) 담당자', '일정·리소스 조율가'],
+      'CR': ['인프라·클라우드 운영', '건축·토목 시공 관리자', '생산·물류·공급망 기획', '장비·시스템 유지보수 전문가', '데이터베이스 관리자'],
+      'RS': ['스포츠·물리치료·재활 코치', '체험형 교육·메이커 강사', '현장 안전·환경 지도사', '반려·생태 케어 전문가', '실습 중심 트레이너'],
+    };
+    const base = db[pair] || [
+      `${RIASEC_META[c1].word} 기반 기획자`,
+      `${RIASEC_META[c2].word} 기반 실무가`,
+      '데이터·스토리 융합 프로젝트 매니저',
+      '1인 전문 컨설턴트·크리에이터',
+      '조직 내 핵심 조율·문제 해결가'
+    ];
+    if (audience === 'teen') return { heading: `${teenBestKey} 방향을 중심으로 추천하는 역할`, items: base };
+    return { heading: `${RIASEC_META[c1].emoji} ${RIASEC_META[c1].word} + ${RIASEC_META[c2].emoji} ${RIASEC_META[c2].word} 강점이 살아나는 분야`, items: base };
+  }
+
+  function buildEnvironmentTips(tciLevels, sa, topCode) {
+    const good = [];
+    const care = [];
+    if (tciLevels.NS === 'high') {
+      good.push('새로운 과제나 배울 거리가 주기적으로 열리는 환경');
+      care.push('반복 업무가 길어질 때는 작은 실험 목표 하나를 스스로 끼워 넣기');
+    } else {
+      good.push('명확한 리듬과 흐름 속에서 깊이를 쌓을 수 있는 환경');
+      care.push('변화가 한꺼번에 몰릴 때는 우선순위 1~2개만 남겨 차근히 진행하기');
+    }
+    if (tciLevels.RD === 'high') {
+      good.push('피드백과 대화가 따뜻하게 오가는 협업 문화');
+      care.push('혼자 생각할 수 있는 조용한 정리 시간을 일정에 미리 비워 두기');
+    } else {
+      good.push('불필요한 간섭 없이 내 집중 시간을 존중받는 환경');
+      care.push('중요한 결정 전에는 믿을 만한 한두 명과 가볍게 방향만 점검하기');
+    }
+    if (tciLevels.HA === 'high') {
+      good.push('목표와 기대 수준이 구체적으로 공유되는 안정적 구조');
+      care.push('100점 준비가 되기 전에 70점 초안으로 가볍게 먼저 확인받아 보기');
+    } else {
+      good.push('시행착오를 배움으로 허용하고 자율적으로 움직이는 문화');
+      care.push('큰 결정 전에는 체크리스트 3줄로 핵심 리스크만 간단히 살펴보기');
+    }
+    if (tciLevels.PS === 'high') {
+      good.push('긴 호흡의 완성도를 알아주는 프로젝트와 역할');
+      care.push('에너지가 넘칠수록 중간 휴식 지점을 의식적으로 표시해 두기');
+    } else {
+      good.push('결과가 비교적 빠르게 보이고 유연하게 조정할 수 있는 환경');
+      care.push('큰 목표를 1~2주짜리 작은 단위로 쪼개어 성취감을 챙기기');
+    }
+    good.push(`${sa.primaryElInfo.emoji} ${sa.primaryElInfo.jobs} · ${RIASEC_META[topCode].emoji} ${RIASEC_META[topCode].word} 강점이 바로 쓰이는 업무`);
+    return { good, care };
+  }
+
+  /* =====================================================================
+     4. SVG ARTWORKS (Dynamic Persona Character + Astro Wheel)
+     ===================================================================== */
+
+  // KakaoBank-style minimal element mascot (colors linked to ELEMENT_INFO)
+  // 목=#10B981 새싹 · 화=#F43F5E 불꽃 · 토=#F59E0B 산 · 금=#64748B 크리스탈 · 수=#2563EB 물방울
+  function buildPersonaCharacterSVG(sa, topJob) {
+    const el = sa.primaryEl;
+    const info = sa.primaryElInfo || ELEMENT_INFO[el] || ELEMENT_INFO['목'];
+    const palette = {
+      '목': { light: '#6EE7B7', mid: '#34D399' },
+      '화': { light: '#FDA4AF', mid: '#FB7185' },
+      '토': { light: '#FCD34D', mid: '#FBBF24' },
+      '금': { light: '#CBD5E1', mid: '#94A3B8' },
+      '수': { light: '#93C5FD', mid: '#60A5FA' },
+    }[el] || { light: '#6EE7B7', mid: '#34D399' };
+
+    let motifTop = '';
+    let ambient = '';
+
+    if (el === '목') {
+      motifTop = `
+        <path d="M120 76 C120 64 120 54 120 44" stroke="${info.dark}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M120 50 C112 32 94 26 80 30 C84 48 100 58 120 50 Z" fill="${palette.mid}"/>
+        <path d="M120 50 C128 32 146 26 160 30 C156 48 140 58 120 50 Z" fill="${palette.light}"/>
+        <path d="M92 42 C100 44 108 48 114 54" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6" fill="none"/>
+      `;
+      ambient = `
+        <circle cx="198" cy="54" r="24" fill="${info.border}" opacity="0.45"/>
+        <circle cx="40" cy="112" r="4" fill="${palette.mid}" opacity="0.5"/>
+        <circle cx="204" cy="134" r="3" fill="${palette.mid}" opacity="0.4"/>
+        <path d="M30 178 Q64 168 98 178" stroke="${palette.mid}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+      `;
+    } else if (el === '화') {
+      motifTop = `
+        <path d="M120 22 C112 42 98 52 98 68 C98 88 110 102 120 102 C132 102 144 88 142 70 C140 58 132 50 128 36 C125 46 121 52 116 52 C118 42 120 32 120 22 Z" fill="#FB7185"/>
+        <path d="M119 44 C114 54 108 60 108 70 C108 80 114 88 120 88 C127 88 133 81 132 71 C131 64 126 60 124 52 C122 58 120 60 117 60 C118 54 119 49 119 44 Z" fill="#FDE68A"/>
+      `;
+      ambient = `
+        <circle cx="198" cy="54" r="24" fill="${info.border}" opacity="0.5"/>
+        <path d="M48 66 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FBBF24" opacity="0.85"/>
+        <path d="M196 118 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FB7185" opacity="0.7"/>
+        <circle cx="46" cy="150" r="3.5" fill="#FDA4AF" opacity="0.7"/>
+      `;
+    } else if (el === '토') {
+      motifTop = `
+        <path d="M78 86 L100 44 L122 86 Z" fill="${info.primary}"/>
+        <path d="M108 86 L132 52 L158 86 Z" fill="${palette.mid}"/>
+        <path d="M100 44 L110 62 L102 66 L92 60 Z" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M132 52 L139 64 L133 66 L126 61 Z" fill="#FFFFFF" opacity="0.85"/>
+      `;
+      ambient = `
+        <circle cx="196" cy="56" r="26" fill="#FDE68A" opacity="0.55"/>
+        <path d="M34 96 c0 -8 8 -12 14 -8 c4 -8 16 -8 18 2 c8 0 12 6 10 12 h-42 c-4 0 -4 -6 0 -6z" fill="#FFFFFF" opacity="0.75"/>
+        <circle cx="44" cy="158" r="4" fill="${palette.mid}" opacity="0.5"/>
+        <circle cx="202" cy="136" r="3" fill="${palette.mid}" opacity="0.45"/>
+      `;
+    } else if (el === '금') {
+      motifTop = `
+        <path d="M120 20 L142 48 L120 82 L98 48 Z" fill="${palette.light}"/>
+        <path d="M120 20 L142 48 L120 82 Z" fill="#FFFFFF" opacity="0.55"/>
+        <path d="M120 20 L98 48 L120 82 Z" fill="${info.primary}" opacity="0.35"/>
+        <path d="M98 48 L142 48" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+        <circle cx="86" cy="58" r="4" fill="${palette.light}" opacity="0.9"/>
+        <circle cx="154" cy="58" r="4" fill="${palette.light}" opacity="0.9"/>
+      `;
+      ambient = `
+        <circle cx="196" cy="54" r="24" fill="${info.border}" opacity="0.45"/>
+        <path d="M46 70 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5z" fill="#94A3B8" opacity="0.8"/>
+        <path d="M196 128 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#CBD5E1" opacity="0.9"/>
+        <circle cx="44" cy="150" r="3" fill="#94A3B8" opacity="0.55"/>
+      `;
+    } else {
+      motifTop = `
+        <path d="M120 22 C120 22 104 44 104 56 C104 66 111 74 120 74 C129 74 136 66 136 56 C136 44 120 22 120 22 Z" fill="${palette.mid}"/>
+        <path d="M112 54 C112 60 115 65 120 67" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+      `;
+      ambient = `
+        <circle cx="198" cy="52" r="24" fill="${info.border}" opacity="0.5"/>
+        <circle cx="46" cy="64" r="6" fill="none" stroke="#60A5FA" stroke-width="2.5" opacity="0.6"/>
+        <circle cx="198" cy="132" r="5" fill="none" stroke="#93C5FD" stroke-width="2.5" opacity="0.7"/>
+        <circle cx="38" cy="140" r="3.5" fill="#93C5FD" opacity="0.7"/>
+        <path d="M28 186 Q60 176 92 186 T156 186" stroke="#93C5FD" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+      `;
+    }
+
+    const zodiacSym = sa.sun && sa.sun.sym ? sa.sun.sym : '✦';
+    const jobEmoji = topJob && topJob.emoji ? topJob.emoji : '✨';
+    const jobColor = topJob && topJob.color ? topJob.color : info.primary;
+    const elName = String(info.label || '목').split('·')[0].trim();
+
+    return `
+      <svg viewBox="0 0 240 240" class="w-52 h-52 sm:w-60 sm:h-60 shrink-0 mx-auto block" data-element="${el}" role="img" aria-label="${elName} 기운의 나만의 기질 캐릭터">
+        <defs>
+          <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${info.soft}"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+          <linearGradient id="pbody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${palette.light}"/>
+            <stop offset="100%" stop-color="${info.primary}"/>
+          </linearGradient>
+          <filter id="psoft" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="${info.dark}" flood-opacity="0.16"/>
+          </filter>
+        </defs>
+
+        <rect x="0" y="0" width="240" height="240" rx="64" fill="url(#pbg)"/>
+        ${ambient}
+
+        <!-- ground shadow -->
+        <ellipse cx="120" cy="198" rx="46" ry="9" fill="#1E2433" opacity="0.08"/>
+
+        <!-- body -->
+        <rect x="99" y="150" width="42" height="44" rx="20" fill="url(#pbody)"/>
+        <ellipse cx="120" cy="176" rx="13" ry="15" fill="#FFFFFF" opacity="0.85"/>
+
+        <!-- element motif -->
+        ${motifTop}
+
+        <!-- head -->
+        <circle cx="120" cy="116" r="48" fill="url(#pbody)" filter="url(#psoft)"/>
+        <ellipse cx="120" cy="129" rx="30" ry="23" fill="#FFFFFF" opacity="0.2"/>
+
+        <!-- cheeks -->
+        <ellipse cx="95" cy="128" rx="8" ry="4.5" fill="#FF8FA3" opacity="0.45"/>
+        <ellipse cx="145" cy="128" rx="8" ry="4.5" fill="#FF8FA3" opacity="0.45"/>
+
+        <!-- eyes -->
+        <circle cx="103" cy="117" r="5" fill="#1E2433"/>
+        <circle cx="137" cy="117" r="5" fill="#1E2433"/>
+        <circle cx="104.8" cy="115.1" r="1.7" fill="#FFFFFF"/>
+        <circle cx="138.8" cy="115.1" r="1.7" fill="#FFFFFF"/>
+
+        <!-- smile -->
+        <path d="M112 131 Q120 138 128 131" stroke="#1E2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- zodiac badge -->
+        <circle cx="44" cy="44" r="17" fill="#FFFFFF" stroke="${info.border}" stroke-width="1.5"/>
+        <text x="44" y="45" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="${info.dark}">${zodiacSym}</text>
+
+        <!-- element badge -->
+        <circle cx="42" cy="198" r="15" fill="#FFFFFF" stroke="${info.border}" stroke-width="1.5"/>
+        <text x="42" y="199" text-anchor="middle" dominant-baseline="central" font-size="14">${info.emoji}</text>
+
+        <!-- job badge -->
+        <circle cx="198" cy="194" r="21" fill="#FFFFFF" stroke="${jobColor}" stroke-width="3"/>
+        <text x="198" y="195" text-anchor="middle" dominant-baseline="central" font-size="19">${jobEmoji}</text>
+      </svg>
+    `;
+  }
+
+  function buildAstroWheelSVG(sa) {
+    const cx = 180, cy = 180;
+    const rOuter = 162, rMid = 122, rInner = 84;
+    const elColors = {
+      '불': { fill: '#FDF1EF', stroke: '#E5ABA3', text: '#B03428' },
+      '땅': { fill: '#EFF6EE', stroke: '#B3D1B0', text: '#3F6B3B' },
+      '바람': { fill: '#EFF6FB', stroke: '#A8CBE3', text: '#2D6792' },
+      '물': { fill: '#EEF3FA', stroke: '#ADC2E4', text: '#2A4A85' },
+    };
+
+    const degToRad = deg => (deg - 90) * Math.PI / 180;
+    const pt = (r, deg) => [
+      (cx + r * Math.cos(degToRad(deg))).toFixed(2),
+      (cy + r * Math.sin(degToRad(deg))).toFixed(2)
+    ];
+
+    let wedges = '';
+    for (let i = 0; i < 12; i++) {
+      const z = ZODIAC_WHEEL[i];
+      const a0 = i * 30, a1 = (i + 1) * 30;
+      const [x1, y1] = pt(rOuter, a0);
+      const [x2, y2] = pt(rOuter, a1);
+      const [x3, y3] = pt(rMid, a1);
+      const [x4, y4] = pt(rMid, a0);
+      const isSun = z.sign === sa.sun.sign;
+      const isMoon = sa.moon && z.sign === sa.moon.sign;
+      const isRising = sa.rising && z.sign === sa.rising.sign;
+      const c = elColors[z.el];
+      const fill = isSun ? ASTRO_ELEMENT_INFO[z.el].color : (isMoon || isRising ? c.stroke : c.fill);
+      const labelColor = isSun ? '#FFFFFF' : c.text;
+
+      wedges += `<path d="M ${x1} ${y1} A ${rOuter} ${rOuter} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${rMid} ${rMid} 0 0 0 ${x4} ${y4} Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.5" />`;
+      const [tx, ty] = pt((rOuter + rMid) / 2, a0 + 15);
+      wedges += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="${labelColor}">${z.sym}</text>`;
+    }
+
+    let innerLines = '';
+    for (let i = 0; i < 12; i++) {
+      const [xi1, yi1] = pt(rMid, i * 30);
+      const [xi2, yi2] = pt(rInner, i * 30);
+      innerLines += `<line x1="${xi1}" y1="${yi1}" x2="${xi2}" y2="${yi2}" stroke="#E6E2DA" stroke-width="1" />`;
+    }
+
+    const markers = [];
+    const sunIdx = ZODIAC_WHEEL.findIndex(z => z.sign === sa.sun.sign);
+    markers.push({ label: '☉', angle: sunIdx * 30 + (sa.sunDeg / 30) * 30, color: ASTRO_ELEMENT_INFO[sa.sun.el].color, r: rInner + 20 });
+    if (sa.moon) {
+      const mIdx = ZODIAC_WHEEL.findIndex(z => z.sign === sa.moon.sign);
+      markers.push({ label: '☽', angle: mIdx * 30 + (mIdx === sunIdx ? 23 : 15), color: '#4D5F9E', r: rInner + 20 });
+    }
+    if (sa.rising) {
+      const rIdx = ZODIAC_WHEEL.findIndex(z => z.sign === sa.rising.sign);
+      markers.push({ label: 'ASC', angle: rIdx * 30 + (rIdx === sunIdx ? 6 : 8), color: '#2F6F65', r: rInner + 20 });
+    }
+
+    let markerSvg = '';
+    markers.forEach(mk => {
+      const [mx, my] = pt(mk.r, mk.angle);
+      const [lx, ly] = pt(rMid, mk.angle);
+      markerSvg += `<line x1="${mx}" y1="${my}" x2="${lx}" y2="${ly}" stroke="${mk.color}" stroke-width="1.4" stroke-dasharray="2,2" />`;
+      markerSvg += `<circle cx="${mx}" cy="${my}" r="${mk.label === 'ASC' ? 12 : 11}" fill="${mk.color}" stroke="#FFFFFF" stroke-width="2" />`;
+      markerSvg += `<text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central" font-size="${mk.label === 'ASC' ? 7.5 : 12}" font-weight="700" fill="#FFFFFF">${mk.label}</text>`;
+    });
+
+    const centerColor = ASTRO_ELEMENT_INFO[sa.sun.el].color;
+    return `
+      <svg viewBox="0 0 360 360" class="w-full max-w-[265px] h-auto mx-auto" role="img" aria-label="아스트로 점성 휠 차트">
+        <circle cx="${cx}" cy="${cy}" r="${rOuter + 6}" fill="#FCFBF8" stroke="#E5E0D5" stroke-width="1.5" />
+        ${wedges}
+        <circle cx="${cx}" cy="${cy}" r="${rMid}" fill="#FFFFFF" stroke="#E6E2DA" stroke-width="1.2" />
+        ${innerLines}
+        <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="${ASTRO_ELEMENT_INFO[sa.sun.el].soft}" stroke="${ASTRO_ELEMENT_INFO[sa.sun.el].border}" stroke-width="1.5" />
+        ${markerSvg}
+        <text x="${cx}" y="${cy - 18}" text-anchor="middle" font-size="22">${sa.astroElInfo.emoji}</text>
+        <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="14" font-weight="700" fill="${centerColor}">${sa.sun.sign}</text>
+        <text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5D666B">${sa.sun.el} · ${sa.sun.mode} · 약 ${sa.sunDeg}°</text>
+      </svg>
+    `;
+  }
+
+  /* =====================================================================
+     5. STEP RENDERING — KakaoBank-style single-question step cards
+     ===================================================================== */
+
+  function scheduleAdvance(fn, delay) {
+    if (stepAdvanceTimer) { clearTimeout(stepAdvanceTimer); stepAdvanceTimer = null; }
+    const fromStep = state.step;
+    stepAdvanceTimer = setTimeout(() => {
+      stepAdvanceTimer = null;
+      if (state.step !== fromStep) return;
+      fn();
+    }, delay == null ? 240 : delay);
+  }
+
+  function scrollToStepTop() {
+    requestAnimationFrame(() => {
+      const el = document.getElementById('active-step-card');
+      const header = document.getElementById('app-header');
+      if (!el) return;
+      const headerH = header ? header.getBoundingClientRect().height : 110;
+      const currentTop = window.scrollY || 0;
+      const target = Math.max(0, el.getBoundingClientRect().top + currentTop - headerH - 12);
+      if (Math.abs(currentTop - target) > 4) window.scrollTo({ top: target, behavior: 'smooth' });
+    });
+  }
+
+  function renderChooser(opts) {
+    const active = document.getElementById('active-step-card');
+    const variant = opts.variant || 'list';
+    const optionsHtml = opts.options.map(o => {
+      if (variant === 'pills') {
+        return `<button type="button" data-choice="${escapeHtml(o.val)}" class="choice-pill"><span>${o.emoji || ''}</span><span>${o.label}</span></button>`;
+      }
+      if (variant === 'grid') {
+        return `<button type="button" data-choice="${escapeHtml(o.val)}" class="choice-btn choice-grid">
+          <span class="choice-emoji">${o.emoji || ''}</span>
+          <span class="min-w-0">
+            <span class="choice-title">${o.label}</span>
+            ${o.desc ? `<span class="choice-desc">${o.desc}</span>` : ''}
+          </span>
+        </button>`;
+      }
+      return `<button type="button" data-choice="${escapeHtml(o.val)}" class="choice-btn">
+        <span class="choice-emoji">${o.emoji || ''}</span>
+        <span class="flex-1 min-w-0">
+          <span class="choice-title">${o.label}</span>
+          ${o.desc ? `<span class="choice-desc">${o.desc}</span>` : ''}
+        </span>
+        <span class="choice-arrow">›</span>
+      </button>`;
+    }).join('');
+
+    active.innerHTML = `
+      <div class="kb-card p-6 sm:p-8 fade-up">
+        <div class="flex items-center justify-between gap-2">
+          <span class="step-badge">${opts.badge}</span>
+        </div>
+        <h2 class="mt-4 text-[22px] sm:text-[26px] font-extrabold leading-snug tracking-tight text-[#1E2433]">${opts.title}</h2>
+        ${opts.subtitle ? `<p class="mt-2.5 text-sm text-[#6B7687] leading-relaxed">${opts.subtitle}</p>` : ''}
+        ${opts.noteHtml || ''}
+        <div class="${variant === 'pills' ? 'mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5' : variant === 'grid' ? 'mt-6 grid sm:grid-cols-2 gap-2.5' : 'mt-6 space-y-2.5'}">
+          ${optionsHtml}
+        </div>
+      </div>`;
+
+    active.querySelectorAll('[data-choice]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        active.querySelectorAll('[data-choice]').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const picked = btn.dataset.choice;
+        scheduleAdvance(() => opts.onPick(picked), 230);
+      });
+    });
+    scrollToStepTop();
+  }
+
+  function renderStep() {
+    updateProgress();
+    const chatSection = document.getElementById('chat-section');
+    const reportSection = document.getElementById('report-section');
+    const active = document.getElementById('active-step-card');
+    if (stepAdvanceTimer) { clearTimeout(stepAdvanceTimer); stepAdvanceTimer = null; }
+
+    if (state.step === 'report') {
+      chatSection.classList.add('hidden');
+      reportSection.classList.remove('hidden');
+      renderReport();
+      forceScrollTop();
+      return;
+    }
+
+    resetTheme();
+    chatSection.classList.remove('hidden');
+    reportSection.classList.add('hidden');
+
+    if (state.step === 'welcome') {
+      active.innerHTML = `
+        <div class="kb-card p-7 sm:p-10 fade-up">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFF9CC] text-[#1E2433] text-xs font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-[#FEE500]"></span>
+            비로그인 · 약 8분 · PDF 리포트
+          </div>
+
+          <h1 class="mt-6 text-[28px] sm:text-[36px] font-extrabold tracking-tight leading-[1.22] text-[#1E2433]">
+            나의 기질을 분석해<br />맞는 방향을 확인합니다.
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-[#6B7687] leading-relaxed max-w-xl">
+            사주, 점성 차트, TCI 기질·성격, 진로적성 4가지 관점을 종합해
+            현재 시기에 어울리는 선택지와 근거를 정리해 드립니다.
+          </p>
+
+          <div class="mt-8 flex items-center gap-2">
+            <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#ECFDF5;">🌿</span>
+            <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#FFF1F2;">🔥</span>
+            <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#FFFBEB;">⛰️</span>
+            <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#F1F5F9;">💎</span>
+            <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#EFF6FF;">🌊</span>
+            <span class="ml-1 text-[11px] font-bold text-[#9AA3B2]">오행별 나만의 캐릭터가 기다리고 있어요</span>
+          </div>
+
+          <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-2xl bg-[#F4F6F8] px-4 py-3.5">
+              <div class="w-6 h-6 rounded-lg bg-[#FEE500] text-[#1E2433] text-[11px] font-extrabold flex items-center justify-center">01</div>
+              <div class="text-[13px] font-extrabold text-[#1E2433] mt-2">사주 분석</div>
+            </div>
+            <div class="rounded-2xl bg-[#F4F6F8] px-4 py-3.5">
+              <div class="w-6 h-6 rounded-lg bg-[#FEE500] text-[#1E2433] text-[11px] font-extrabold flex items-center justify-center">02</div>
+              <div class="text-[13px] font-extrabold text-[#1E2433] mt-2">점성 차트</div>
+            </div>
+            <div class="rounded-2xl bg-[#F4F6F8] px-4 py-3.5">
+              <div class="w-6 h-6 rounded-lg bg-[#FEE500] text-[#1E2433] text-[11px] font-extrabold flex items-center justify-center">03</div>
+              <div class="text-[13px] font-extrabold text-[#1E2433] mt-2">TCI 기질·성격</div>
+            </div>
+            <div class="rounded-2xl bg-[#F4F6F8] px-4 py-3.5">
+              <div class="w-6 h-6 rounded-lg bg-[#FEE500] text-[#1E2433] text-[11px] font-extrabold flex items-center justify-center">04</div>
+              <div class="text-[13px] font-extrabold text-[#1E2433] mt-2">진로적성</div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <button id="btn-start" type="button" class="btn-yellow px-7 py-4 text-base">
+              검사 시작하기 →
+            </button>
+            <button id="btn-welcome-saved" type="button" class="hidden btn-ghost px-6 py-4 text-sm">
+              이전 결과 다시 보기
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        state.chatLog = [];
+        state.step = 'audience';
+        renderStep();
+      });
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY)) {
+          const b = document.getElementById('btn-welcome-saved');
+          b.classList.remove('hidden');
+          b.addEventListener('click', loadSavedResult);
+        }
+      } catch (e) {}
+      forceScrollTop();
+      return;
+    }
+
+    if (state.step === 'audience') {
+      renderChooser({
+        badge: '사전 질문 · 1 / 2',
+        title: '어떤 시기의 진로를<br class="hidden sm:block" /> 함께 살펴볼까요?',
+        subtitle: '부정적인 평가 대신, 지금 가장 편안하게 힘을 쓸 수 있는 <strong>기질과 방향 키워드</strong>를 찾아드려요.',
+        variant: 'grid',
+        options: [
+          { val: 'teen', emoji: '🌱', label: '청소년 (중·고등학생)', desc: '문과 · 이과 · 문이과 통합 방향과 내 기질에 맞는 역할 탐색' },
+          { val: 'adult', emoji: '🧭', label: '성인', desc: '커리어 전환 · 산업 이동 · 창업 · 휴식/탐색 중 기질 기반 점검' },
+        ],
+        onPick: (val) => {
+          state.audience = val;
+          state.step = val === 'teen' ? 'teen_pref' : 'adult_status';
+          renderStep();
+        }
+      });
+      return;
+    }
+
+    if (state.step === 'teen_pref') {
+      renderChooser({
+        badge: '사전 질문 · 2 / 2',
+        title: '지금 고민 중인 계열 방향이 있나요?',
+        subtitle: '따로 관심 직업을 억지로 떠올리지 않아도 괜찮아요. 아직 없다면 <strong>“아직 없음”</strong>을 골라 주세요.',
+        options: [
+          { val: '문과', emoji: '📚', label: '문과', desc: '언어·사회·인문·콘텐츠 쪽이 조금 더 끌려요' },
+          { val: '이과', emoji: '🔬', label: '이과', desc: '수학·과학·기술·원리 쪽이 조금 더 끌려요' },
+          { val: '문이과 통합', emoji: '🔗', label: '문이과 통합', desc: '둘 다 섞거나 아직 경계 없이 열고 싶어요' },
+          { val: '없음', emoji: '🌿', label: '아직 없음 (모르겠어요)', desc: '지금은 딱히 정해 둔 방향이 없어요 (바로 넘어가기)' },
+        ],
+        onPick: (val) => {
+          state.teenPref = val;
+          state.step = 'birth';
+          renderStep();
+        }
+      });
+      return;
+    }
+
+    if (state.step === 'adult_status') {
+      renderChooser({
+        badge: '사전 질문 · 2 / 3',
+        title: '지금 어떤 상황에 계신가요?',
+        subtitle: '현재 자리를 알려주시면 그 시기에 맞는 방향으로 해석해 드려요.',
+        variant: 'pills',
+        options: [
+          { val: '직장인', emoji: '💼', label: '직장인' },
+          { val: '프리랜서·자영업', emoji: '🧑‍💻', label: '프리랜서·자영업' },
+          { val: '이직 준비 중', emoji: '🧭', label: '이직 준비 중' },
+          { val: '무직·휴식 중', emoji: '🌿', label: '무직·휴식 중' },
+          { val: '학생·대학원생', emoji: '🎓', label: '학생·대학원생' },
+        ],
+        onPick: (val) => {
+          state.adultStatus = val;
+          state.step = 'adult_goal';
+          renderStep();
+        }
+      });
+      return;
+    }
+
+    if (state.step === 'adult_goal') {
+      renderChooser({
+        badge: '사전 질문 · 3 / 3',
+        title: '지금 마음에 두고 있는 방향이 있나요?',
+        subtitle: '아직 관심 분야가 없다면 <strong>“아직 관심 분야 없음”</strong>을 골라 주세요.',
+        noteHtml: `
+          <div class="mt-5">
+            <label class="block text-xs font-bold text-[#6B7687] mb-2">궁금한 분야·키워드가 있다면 짧게 적어 주세요 (선택)</label>
+            <input id="adult-note-input" type="text" value="${escapeHtml(state.adultGoalNote)}" placeholder="예: IT 기획, 공간 창업, 아직 없음" class="w-full text-sm px-4 py-3.5 rounded-2xl bg-[#F4F6F8] border-0 focus:outline-none focus:ring-2 focus:ring-[#FEE500] placeholder:text-[#9AA3B2]" />
+          </div>`,
+        options: [
+          { val: '커리어 전환', emoji: '🔄', label: '커리어 전환', desc: '다른 직무나 역할로 방향을 바꿔 보고 싶어요' },
+          { val: '산업 이동', emoji: '🌉', label: '산업 이동', desc: '비슷한 역할이라도 다른 산업/분야로 옮기고 싶어요' },
+          { val: '창업', emoji: '🚀', label: '창업', desc: '내 이름의 일이나 사업, 스튜디오를 꾸려 보고 싶어요' },
+          { val: '탐색', emoji: '🌿', label: '아직 관심 분야 없음 (알고 싶다)', desc: '아직 관심 분야가 없어요 — 내 기질부터 알고 싶어요' },
+        ],
+        onPick: (val) => {
+          state.adultGoal = val;
+          const noteEl = document.getElementById('adult-note-input');
+          state.adultGoalNote = noteEl ? (noteEl.value || '').trim() : '';
+          state.step = 'birth';
+          renderStep();
+        }
+      });
+      return;
+    }
+
+    if (state.step === 'birth') {
+      active.innerHTML = `
+        <div class="kb-card p-6 sm:p-8 fade-up space-y-5">
+          <div>
+            <span class="step-badge">사주 · 점성 정보</span>
+            <h2 class="mt-4 text-[22px] sm:text-[26px] font-extrabold leading-snug tracking-tight text-[#1E2433]">생년월일시를 알려주세요</h2>
+            <p class="mt-2.5 text-sm text-[#6B7687] leading-relaxed">사주(글자·오행)와 점성 차트를 그리는 데 사용해요. 입력한 정보는 이 기기에만 저장됩니다.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#1E2433] mb-2">생년월일 (양력 기준) <span style="color:#10B981;">*</span></label>
+              <input id="birth-date" type="date" value="${escapeHtml(state.birth.date || '1998-05-15')}" max="2020-12-31" min="1940-01-01"
+                class="w-full text-sm font-semibold px-4 py-3.5 rounded-2xl bg-[#F4F6F8] border-0 focus:outline-none focus:ring-2 focus:ring-[#FEE500]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#1E2433] mb-2">태어난 시간 (선택)</label>
+              <input id="birth-time" type="time" value="${escapeHtml(state.birth.time)}" ${state.birth.timeUnknown ? 'disabled' : ''}
+                class="w-full text-sm font-semibold px-4 py-3.5 rounded-2xl bg-[#F4F6F8] border-0 disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-[#FEE500]" />
+              <label class="inline-flex items-center gap-2 mt-2.5 text-xs font-semibold text-[#6B7687] cursor-pointer">
+                <input id="birth-time-unknown" type="checkbox" ${state.birth.timeUnknown ? 'checked' : ''} class="w-4 h-4 rounded accent-[#1E2433]" />
+                태어난 시간을 몰라요
+              </label>
+            </div>
+          </div>
+
+          <details class="rounded-2xl bg-[#F4F6F8] px-4 py-3.5">
+            <summary class="text-xs font-extrabold text-[#1E2433] cursor-pointer select-none">
+              선택 · 아스트로넷·무료 만세력 결과가 있다면 직접 보정하기
+            </summary>
+            <div class="grid sm:grid-cols-3 gap-2.5 pt-3.5 text-xs">
+              <div>
+                <label class="block font-semibold text-[#6B7687] mb-1.5">주력 오행(사주)</label>
+                <select id="ov-el" class="w-full px-3 py-2.5 rounded-xl bg-white font-semibold text-[#1E2433] border-0 focus:outline-none focus:ring-2 focus:ring-[#FEE500]">
+                  <option value="">자동 계산 사용</option>
+                  ${Object.keys(ELEMENT_INFO).map(e => `<option value="${e}" ${state.birth.overrideElement === e ? 'selected' : ''}>${ELEMENT_INFO[e].emoji} ${e} (${ELEMENT_INFO[e].label.split('·')[1].trim()})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-[#6B7687] mb-1.5">달 별자리(아스트로넷)</label>
+                <select id="ov-moon" class="w-full px-3 py-2.5 rounded-xl bg-white font-semibold text-[#1E2433] border-0 focus:outline-none focus:ring-2 focus:ring-[#FEE500]">
+                  <option value="">선택 안 함</option>
+                  ${ZODIAC_WHEEL.map(z => `<option value="${z.sign}" ${state.birth.overrideMoon === z.sign ? 'selected' : ''}>${z.sym} ${z.sign}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-[#6B7687] mb-1.5">상승궁(아스트로넷)</label>
+                <select id="ov-rising" class="w-full px-3 py-2.5 rounded-xl bg-white font-semibold text-[#1E2433] border-0 focus:outline-none focus:ring-2 focus:ring-[#FEE500]">
+                  <option value="">선택 안 함</option>
+                  ${ZODIAC_WHEEL.map(z => `<option value="${z.sign}" ${state.birth.overrideRising === z.sign ? 'selected' : ''}>${z.sym} ${z.sign}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div class="pt-1">
+            <button id="btn-birth-next" type="button" class="btn-yellow w-full px-6 py-4 text-[15px]">
+              TCI 검사 시작하기 →
+            </button>
+          </div>
+        </div>`;
+
+      const chk = document.getElementById('birth-time-unknown');
+      const timeInput = document.getElementById('birth-time');
+      chk.addEventListener('change', () => {
+        timeInput.disabled = chk.checked;
+        if (chk.checked) timeInput.value = '';
+      });
+      document.getElementById('btn-birth-next').addEventListener('click', () => {
+        const dt = document.getElementById('birth-date').value;
+        if (!dt) { showToast('생년월일을 입력해 주세요.', 'warn'); return; }
+        state.birth.date = dt;
+        state.birth.timeUnknown = chk.checked;
+        state.birth.time = chk.checked ? '' : timeInput.value;
+        state.birth.overrideElement = document.getElementById('ov-el').value;
+        state.birth.overrideMoon = document.getElementById('ov-moon').value;
+        state.birth.overrideRising = document.getElementById('ov-rising').value;
+        state.step = 'tci_0';
+        renderStep();
+      });
+      scrollToStepTop();
+      return;
+    }
+
+    if (state.step.indexOf('tci_') === 0) {
+      renderLikertQuestion('tci');
+      return;
+    }
+
+    if (state.step.indexOf('riasec_') === 0) {
+      renderLikertQuestion('riasec');
+      return;
+    }
+  }
+
+  function renderLikertQuestion(kind) {
+    const active = document.getElementById('active-step-card');
+    const isTci = kind === 'tci';
+    const qIdx = Number(state.step.split('_')[1]);
+    const q = isTci ? TCI_FLAT[qIdx] : RIASEC_FLAT[qIdx];
+    if (!q) { state.step = 'welcome'; renderStep(); return; }
+
+    const store = isTci ? state.tciAnswers : state.riasecAnswers;
+    const cur = Number(store[q.id] || 0);
+    const total = isTci ? TCI_FLAT.length : RIASEC_FLAT.length;
+    const per = isTci ? 5 : 4;
+    const groupName = isTci ? TCI_META[TCI_GROUPS[q.gIdx].id].name : '진로 흥미·역할 탐색';
+    const groupEmoji = isTci ? TCI_GROUPS[q.gIdx].emoji : '🎨';
+
+    const scaleOptions = isTci
+      ? [
+          { v: 1, label: '전혀 아니다' },
+          { v: 2, label: '별로 그렇지 않다' },
+          { v: 3, label: '보통이다' },
+          { v: 4, label: '대체로 그렇다' },
+          { v: 5, label: '매우 그렇다' },
+        ]
+      : [
+          { v: 1, label: '전혀 끌리지 않는다' },
+          { v: 2, label: '별로 끌리지 않는다' },
+          { v: 3, label: '보통이다' },
+          { v: 4, label: '꽤 끌린다' },
+          { v: 5, label: '매우 끌린다' },
+        ];
+
+    const promptHead = isTci
+      ? `<div class="text-xs font-extrabold text-[#6B7687]">${groupEmoji} ${groupName} · ${q.itemIdx + 1} / ${per}</div>`
+      : `<div class="text-xs font-extrabold text-[#6B7687]">${groupEmoji} 진로 흥미 탐색 · ${q.itemIdx + 1} / ${per}</div>
+         <div class="mt-1.5 text-[15px] font-extrabold text-[#1E2433]">이 활동, 나에게 얼마나 끌리나요?</div>`;
+
+    active.innerHTML = `
+      <div class="kb-card p-6 sm:p-8 fade-up">
+        <div class="flex items-center justify-between gap-2">
+          <span class="step-badge">${isTci ? 'TCI 기질·성격' : '진로적성 검사'}</span>
+          <span class="text-xs font-extrabold text-[#9AA3B2] tabular-nums">${qIdx + 1} / ${total}</span>
+        </div>
+
+        <div class="mt-6">
+          ${promptHead}
+          <h2 class="mt-2.5 text-xl sm:text-2xl font-extrabold leading-snug tracking-tight text-[#1E2433]">${q.text}</h2>
+        </div>
+
+        <div class="mt-7 space-y-2.5" id="likert-options">
+          ${scaleOptions.map(sl => `
+            <button type="button" data-qid="${q.id}" data-val="${sl.v}" class="likert-btn ${cur === sl.v ? 'selected' : ''}">
+              <span class="likert-num" aria-hidden="true">${sl.v}</span>
+              <span class="likert-text">${sl.label}</span>
+              <span class="likert-check" aria-hidden="true">✓</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="mt-5 flex items-center justify-between text-[11px] font-medium text-[#9AA3B2]">
+          <span>${isTci ? '1 = 전혀 아니다 · 5 = 매우 그렇다' : '1 = 전혀 끌리지 않는다 · 5 = 매우 끌린다'}</span>
+          <span>${isTci ? '질문' : '문항'} ${qIdx + 1} / ${total}</span>
+        </div>
+      </div>`;
+
+    active.querySelectorAll('.likert-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.val);
+        store[q.id] = val;
+        active.querySelectorAll('.likert-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        scheduleAdvance(() => {
+          if (isTci) {
+            if (qIdx < TCI_FLAT.length - 1) {
+              state.step = 'tci_' + (qIdx + 1);
+            } else {
+              state.step = 'riasec_0';
+            }
+          } else if (qIdx < RIASEC_FLAT.length - 1) {
+            state.step = 'riasec_' + (qIdx + 1);
+          } else {
+            state.result = computeFullResult();
+            state.qaLog = [{
+              role: 'bot',
+              html: `리포트가 완성됐어요! 맨 위 <strong>나만의 캐릭터</strong>부터 천천히 보신 뒤, 궁금한 점을 자유롭게 물어보세요.`
+            }];
+            saveResultToLocal();
+            sendCollectionIfEnabled();
+            state.step = 'report';
+          }
+          renderStep();
+        }, 240);
+      });
+    });
+    scrollToStepTop();
+  }
+
+  function getPrevStep() {
+    const s = state.step;
+    if (s === 'audience') return 'welcome';
+    if (s === 'teen_pref' || s === 'adult_status') return 'audience';
+    if (s === 'adult_goal') return 'adult_status';
+    if (s === 'birth') return state.audience === 'teen' ? 'teen_pref' : 'adult_goal';
+    if (s.indexOf('tci_') === 0) {
+      const q = Number(s.split('_')[1]);
+      return q === 0 ? 'birth' : 'tci_' + (q - 1);
+    }
+    if (s.indexOf('riasec_') === 0) {
+      const q = Number(s.split('_')[1]);
+      return q === 0 ? 'tci_' + (TCI_FLAT.length - 1) : 'riasec_' + (q - 1);
+    }
+    return 'welcome';
+  }
+
+  function goBack(targetStep) {
+    if (stepAdvanceTimer) { clearTimeout(stepAdvanceTimer); stepAdvanceTimer = null; }
+    if (state.chatLog.length >= 2) state.chatLog.pop();
+    if (state.chatLog.length >= 1 && state.chatLog[state.chatLog.length - 1].role === 'user') state.chatLog.pop();
+    state.step = targetStep || getPrevStep();
+    renderStep();
+  }
+
+  function loadSavedResult() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed.result) return;
+      state = { ...INITIAL_STATE(), ...parsed, step: 'report' };
+      renderStep();
+      forceScrollTop();
+      showToast('저장된 이전 결과를 불러왔어요.');
+    } catch (e) {
+      showToast('저장된 결과를 불러오지 못했어요.', 'warn');
+    }
+  }
+
+  function destroyCharts() {
+    Object.values(chartInstances).forEach(c => { try { c.destroy(); } catch (e) {} });
+    chartInstances = {};
+  }
+
+  /* =====================================================================
+     6. REPORT RENDERING (Hero Character -> Tabs: 핵심 요약 / 사주·오행 / TCI·적성)
+     ===================================================================== */
+
+  function renderReport() {
+    const r = state.result;
+    if (!r) return;
+    destroyCharts();
+
+    const sa = r.sajuAstro;
+    const isTeen = state.audience === 'teen';
+    const theme = sa.primaryElInfo;
+    applyTheme(sa.primaryEl);
+
+    const box = document.getElementById('report-container');
+
+    const typeName = `${theme.personaAdj} ${r.top2[0].persona}`;
+    const coreLine = `“${theme.word}, ${r.top2[0].word}으로 빛나는 사람”`;
+    const heroKeywords = r.keyWords.slice(0, 4);
+
+    const pillarCards = sa.pillars.map(p => {
+      const sc = ELEMENT_INFO[p.stemEl];
+      const bc = ELEMENT_INFO[p.branchEl];
+      return `
+        <div class="rounded-2xl bg-[#F7F8FA] p-3 text-center">
+          <div class="text-[11px] font-extrabold text-[#1E2433]">${p.label}</div>
+          <div class="text-[10px] text-[#9AA3B2] mb-2">${p.role}</div>
+          <div class="space-y-1.5">
+            <div class="rounded-xl py-2.5 px-1" style="background:${sc.soft};">
+              <div class="text-xl font-extrabold leading-tight" style="color:${sc.dark};">${p.stemHanja}</div>
+              <div class="text-[11px] font-bold" style="color:${sc.primary};">${p.stem} (${sc.emoji} ${p.stemEl})</div>
+              <div class="text-[10px] text-[#6B7687] mt-0.5">${p.stemTrait}</div>
+            </div>
+            <div class="rounded-xl py-2.5 px-1" style="background:${bc.soft};">
+              <div class="text-xl font-extrabold leading-tight" style="color:${bc.dark};">${p.branchHanja}</div>
+              <div class="text-[11px] font-bold" style="color:${bc.primary};">${p.branch} (${bc.emoji} ${p.branchEl})</div>
+              <div class="text-[10px] text-[#6B7687] mt-0.5">${p.branchTrait}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const elementBars = ['목','화','토','금','수'].map(elKey => {
+      const info = ELEMENT_INFO[elKey];
+      const cnt = sa.elementCounts[elKey];
+      const pct = sa.elementPcts[elKey];
+      return `
+        <div class="flex items-center gap-2.5 text-xs">
+          <div class="w-20 shrink-0 font-extrabold flex items-center gap-1" style="color:${info.dark};">
+            <span>${info.emoji}</span><span>${elKey} (${cnt}자)</span>
+          </div>
+          <div class="flex-1 h-2.5 rounded-full bg-[#E3E8EE] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${pct}%; background-color:${info.primary};"></div>
+          </div>
+          <div class="w-9 text-right font-extrabold text-[#1E2433]">${pct}%</div>
+        </div>
+      `;
+    }).join('');
+
+    const tciAxisCards = TCI_GROUPS.map(g => {
+      const score = r.tciScores[g.id];
+      const meta = TCI_META[g.id];
+      const info = r.tciWords[g.id];
+      return `
+        <div class="rounded-2xl bg-[#F4F6F8] p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="text-xs font-extrabold text-[#1E2433]">${meta.emoji} ${meta.name}</div>
+            <div class="text-xs font-extrabold" style="color:${theme.dark};">${score}점</div>
+          </div>
+          <div class="w-full h-1.5 bg-[#E1E6EC] rounded-full overflow-hidden mb-2">
+            <div class="h-full rounded-full" style="width:${score}%; background-color:${theme.primary};"></div>
+          </div>
+          <div class="text-[11px] font-extrabold" style="color:${theme.dark};">${info.word}</div>
+          <div class="text-[10.5px] text-[#6B7687] leading-snug mt-0.5">${info.desc}</div>
+        </div>
+      `;
+    }).join('');
+
+    let mainPctSection = '';
+    if (isTeen) {
+      const chosenNote = state.teenPref === '없음'
+        ? '사전에 정해 둔 방향이 없어서, 세 가지 길을 열린 시선으로 비교했습니다.'
+        : `사전에 고민하셨던 <strong>${state.teenPref}</strong> 방향과 전체 기질 결과를 함께 비교해 보세요.`;
+      mainPctSection = `
+        <div class="print-card kb-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="chip-soft">최종 결과 분석</span>
+              <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">문과 · 이과 · 문이과 통합 비율</h2>
+              <p class="text-xs text-[#6B7687] mt-1 leading-relaxed">${chosenNote}</p>
+            </div>
+            <span class="text-[11px] font-extrabold px-3 py-1.5 rounded-full whitespace-nowrap" style="background:${theme.soft}; color:${theme.dark};">${r.teenBest.emoji} 가장 편안한 흐름: ${r.teenBest.key}</span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            ${r.teenFits.map(f => {
+              const isBest = f.key === r.teenBest.key;
+              const isPicked = state.teenPref === f.key;
+              return `
+                <div class="rounded-2xl p-4" style="${isBest ? `background:${theme.soft};` : 'background:#F4F6F8;'}">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-sm font-extrabold text-[#1E2433]">${f.emoji} ${f.key}</span>
+                    ${isPicked ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFF9CC] text-[#1E2433]">나의 고민</span>' : (isBest ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full text-white" style="background:${theme.primary};">추천</span>` : '')}
+                  </div>
+                  <div class="text-3xl font-extrabold mt-1.5" style="color:${isBest ? theme.dark : '#3D464B'};">${f.pct}<span class="text-base font-bold">%</span></div>
+                  <div class="w-full h-2 bg-[#E3E8EE] rounded-full overflow-hidden mt-2.5">
+                    <div class="h-full rounded-full" style="width:${f.pct}%; background:${isBest ? theme.primary : '#B3BBC7'};"></div>
+                  </div>
+                  <p class="text-[11px] text-[#6B7687] mt-2.5 leading-snug">${f.desc}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="rounded-2xl p-4" style="background:${r.top2[0].soft};">
+            <div class="text-xs font-extrabold mb-2.5" style="color:${r.top2[0].color};">${r.top2[0].emoji} ${r.roleSuggestions.heading}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${r.roleSuggestions.items.map(it => `<span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white text-[#1E2433]">${it}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const hasGoal = state.adultGoal && state.adultGoal !== '탐색';
+      const goalHeadline = hasGoal
+        ? `희망하신 <strong>${state.adultGoal}</strong> 방향과 기질 일치도는 <strong>${r.selectedGoalFit}%</strong>입니다.`
+        : `아직 정해 둔 분야가 없다면, 현재 기질에는 <strong>${r.adultBest.emoji} ${r.adultBest.key} (${r.adultBest.fit}%)</strong> 흐름이 가장 자연스럽게 맞습니다.`;
+      mainPctSection = `
+        <div class="print-card kb-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="chip-soft">최종 결과 분석</span>
+              <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">방향별 기질 적합도</h2>
+              <p class="text-xs text-[#6B7687] mt-1 leading-relaxed">${state.adultStatus} · ${goalHeadline}</p>
+            </div>
+            <span class="text-[11px] font-extrabold px-3 py-1.5 rounded-full whitespace-nowrap" style="background:${theme.soft}; color:${theme.dark};">${hasGoal ? `${state.adultGoal} ${r.selectedGoalFit}%` : `추천 ${r.adultBest.key}`}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${r.adultDirList.map((d, i) => {
+              const isPicked = state.adultGoal === d.key;
+              const isBest = i === 0;
+              return `
+                <div class="rounded-2xl p-3.5" style="${isPicked || isBest ? `background:${theme.soft};` : 'background:#F4F6F8;'}">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold text-[#1E2433]">${d.emoji} ${d.key}</span>
+                    ${isPicked ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#FFF9CC] text-[#1E2433]">희망</span>' : (isBest ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full text-white" style="background:${theme.primary};">최적</span>` : '')}
+                  </div>
+                  <div class="text-2xl font-extrabold mt-1.5" style="color:${isBest ? theme.dark : '#3D464B'};">${d.fit}<span class="text-sm font-bold">%</span></div>
+                  <div class="w-full h-1.5 bg-[#E3E8EE] rounded-full overflow-hidden mt-2">
+                    <div class="h-full rounded-full" style="width:${d.fit}%; background:${isBest ? theme.primary : '#B3BBC7'};"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="rounded-2xl p-4" style="background:${r.top2[0].soft};">
+            <div class="text-xs font-extrabold mb-2.5" style="color:${r.top2[0].color};">${r.roleSuggestions.heading}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${r.roleSuggestions.items.map(it => `<span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white text-[#1E2433]">${it}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const topTciSorted = Object.entries(r.tciScores)
+      .map(([k, v]) => ({ code: k, score: v, name: TCI_META[k].name, emoji: TCI_META[k].emoji, word: r.tciWords[k].word, desc: r.tciWords[k].desc }))
+      .sort((a, b) => Math.abs(b.score - 50) - Math.abs(a.score - 50));
+
+    box.innerHTML = `
+      <div class="print-only pb-3 mb-3 border-b border-[#DDE3EB]">
+        <div class="text-xl font-extrabold text-[#1E2433]">결(Gyeol) · 나다운 기질·진로 종합 리포트</div>
+        <div class="text-xs text-[#6B7687] mt-1">발행일: ${r.generatedAt} · 대상: ${isTeen ? '청소년' : `성인 (${state.adultStatus})`} · 생년월일: ${state.birth.date}</div>
+      </div>
+
+      <!-- HERO: Element Character + Type Name + One-line Conclusion + Keywords + Top 2 -->
+      <section class="print-card kb-card relative overflow-hidden p-6 sm:p-8 text-center fade-up">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-56" style="background: radial-gradient(120% 85% at 50% 0%, ${theme.soft} 0%, rgba(255,255,255,0) 72%);"></div>
+        <div class="relative">
+          <div class="flex justify-center">
+            <span class="chip-yellow">${r.persona.shortTag}</span>
+          </div>
+
+          <div class="mt-5 flex justify-center">
+            <div class="char-float">${buildPersonaCharacterSVG(sa, r.top2[0])}</div>
+          </div>
+
+          <div class="mt-4 text-[11px] font-extrabold tracking-[0.08em] text-[#9AA3B2]">나의 기질 유형</div>
+          <h1 class="mt-1.5 text-[26px] sm:text-[33px] font-extrabold leading-tight tracking-tight text-[#1E2433]">${typeName}</h1>
+          <p class="mt-2.5 text-[15px] sm:text-[17px] font-bold text-[#3A4354]">${coreLine}</p>
+
+          <div class="mt-5 flex flex-wrap justify-center gap-1.5">
+            ${heroKeywords.map(kw => `<span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#F4F6F8] text-[#1E2433]">${kw}</span>`).join('')}
+          </div>
+
+          <div class="mt-6 grid sm:grid-cols-2 gap-2.5 text-left">
+            ${[r.top2[0], r.top2[1]].map((t, i) => `
+              <div class="rounded-2xl p-4" style="background:${t.soft};">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/85" style="color:${t.color};">추천 진로 TOP ${i + 1}</span>
+                  <span class="text-xs font-extrabold" style="color:${t.color};">${t.score}%</span>
+                </div>
+                <div class="mt-2.5 text-[15px] font-extrabold text-[#1E2433] leading-snug">${t.emoji} ${t.persona} · ${t.word}</div>
+                <div class="mt-1 text-xs font-semibold text-[#4B5565] leading-relaxed">${r.roleSuggestions.items[i] || r.roleSuggestions.items[0]}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="no-print mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 flex-wrap">
+            <button id="btn-save-image-hero" type="button" data-share-card="1" class="btn-kakao px-6 py-3.5 text-sm">이미지로 저장 / 카톡 공유</button>
+            <button id="btn-copy-summary-hero" type="button" data-copy-summary="1" class="btn-navy px-6 py-3.5 text-sm">결과 요약 복사</button>
+            <button id="btn-print-pdf" type="button" class="btn-ghost px-6 py-3.5 text-sm">PDF로 리포트 저장하기</button>
+            <button id="btn-hero-qa" type="button" class="btn-ghost px-6 py-3.5 text-sm">결과에 대해 계속 질문하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <div class="no-print">
+        <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#E9EDF2]" role="tablist" aria-label="상세 분석 탭">
+          <button type="button" class="tab-btn active" data-tab="summary" role="tab" aria-selected="true">핵심 요약</button>
+          <button type="button" class="tab-btn" data-tab="saju" role="tab" aria-selected="false">사주·오행 근거</button>
+          <button type="button" class="tab-btn" data-tab="tci" role="tab" aria-selected="false">TCI·적성 상세</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: 핵심 요약 -->
+      <div id="tab-summary" class="tab-pane space-y-4">
+        <div class="print-card kb-card p-5 sm:p-6 space-y-3">
+          <span class="chip-soft">캐릭터 정의</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#1E2433] leading-snug">“${r.persona.oneLiner}”</h2>
+          <p class="text-xs sm:text-sm text-[#4B5565] leading-relaxed">${r.persona.caption}</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${r.keyWords.map(kw => `<span class="text-[11px] font-semibold px-2.5 py-1.5 rounded-full bg-[#F4F6F8] text-[#1E2433]">${kw}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="print-card kb-card p-5 sm:p-6 space-y-3.5">
+          <div>
+            <span class="chip-soft" style="background:${theme.soft}; color:${theme.dark};">기질의 작동 방식</span>
+            <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">✨ “아, 맞다!” 싶은 내 기질의 진짜 작동 방식</h2>
+            <p class="text-xs text-[#6B7687] mt-1 leading-relaxed">단순한 성향 단어가 아니라, TCI 기질과 성격이 맞물려 평소 어떻게 움직이는지 풀었습니다.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${r.ahaInsights.map((c, i) => `
+              <div class="rounded-2xl p-4 bg-[#F4F6F8] ${i === r.ahaInsights.length - 1 ? 'sm:col-span-2' : ''}">
+                <div class="text-[10.5px] font-extrabold mb-1" style="color:${theme.dark};">${c.tag}</div>
+                <div class="text-sm font-extrabold text-[#1E2433] leading-snug mb-1.5">${c.title}</div>
+                <p class="text-xs text-[#4B5565] leading-relaxed">${c.body}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="print-card kb-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold text-[#1E2433] mb-3">${theme.emoji} 내 기질이 자연스럽게 살아나는 환경</h3>
+            <ul class="space-y-2.5 text-xs sm:text-[13px] text-[#2E3748]">
+              ${r.envFit.good.map(g => `<li class="flex items-start gap-2.5"><span class="shrink-0 w-5 h-5 rounded-full bg-[#FEE500] text-[#1E2433] text-[11px] font-black flex items-center justify-center mt-[1px]">✓</span><span class="leading-relaxed">${g}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="print-card kb-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold text-[#1E2433] mb-3">🧭 에너지를 아끼기 위한 작은 기준</h3>
+            <ul class="space-y-2.5 text-xs sm:text-[13px] text-[#2E3748]">
+              ${r.envFit.care.map(c => `<li class="flex items-start gap-2.5"><span class="shrink-0 w-5 h-5 rounded-full bg-[#1E2433] text-[#FEE500] text-[11px] font-black flex items-center justify-center mt-[1px]">•</span><span class="leading-relaxed">${c}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="print-card kb-card p-5 sm:p-6">
+          <span class="chip-soft">통합 근거</span>
+          <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">4대 검사 통합 근거표</h2>
+          <p class="text-xs text-[#6B7687] mt-1 mb-4">네 가지 렌즈가 가리키는 공통된 결을 한눈에 정리했습니다.</p>
+          <div class="overflow-x-auto -mx-1 px-1">
+            <table class="w-full text-sm border-collapse min-w-[560px]">
+              <thead>
+                <tr class="bg-[#F4F6F8] text-left text-[11px] text-[#6B7687]">
+                  <th class="py-2.5 px-3 font-bold w-24 rounded-l-xl">검사 영역</th>
+                  <th class="py-2.5 px-3 font-bold w-36">핵심 결과·수치</th>
+                  <th class="py-2.5 px-3 font-bold w-32">대표 기질 단어</th>
+                  <th class="py-2.5 px-3 font-bold rounded-r-xl">진로·역할 시사점</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EEF1F5] text-xs sm:text-[13px]">
+                <tr>
+                  <td class="py-3 px-3 font-extrabold text-[#1E2433] align-top">${theme.emoji} 사주(만세력)</td>
+                  <td class="py-3 px-3 text-[#1E2433] align-top">${sa.dayMaster}(${sa.dayMasterHanja}) 일간 · 중심 <strong>${sa.primaryEl}</strong> (${sa.elementPcts[sa.primaryEl]}%)</td>
+                  <td class="py-3 px-3 align-top"><span class="px-2 py-1 rounded-full font-bold text-[11px] whitespace-nowrap" style="background:${theme.soft}; color:${theme.dark};">${sa.primaryElInfo.word}</span></td>
+                  <td class="py-3 px-3 text-[#4B5565] leading-relaxed align-top">${sa.primaryElInfo.desc} 추천: ${sa.primaryElInfo.jobs}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-extrabold text-[#1E2433] align-top">${sa.astroElInfo.emoji} 점성 차트</td>
+                  <td class="py-3 px-3 text-[#1E2433] align-top">${sa.sun.sym} ${sa.sun.sign} (${sa.sun.el}·${sa.sun.mode})</td>
+                  <td class="py-3 px-3 align-top"><span class="px-2 py-1 rounded-full font-bold text-[11px] whitespace-nowrap" style="background:${sa.astroElInfo.soft}; color:${sa.astroElInfo.color};">${sa.sun.word}</span></td>
+                  <td class="py-3 px-3 text-[#4B5565] leading-relaxed align-top">${sa.sun.desc} ${sa.astroElInfo.desc}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-extrabold text-[#1E2433] align-top">${topTciSorted[0].emoji} TCI 검사</td>
+                  <td class="py-3 px-3 text-[#1E2433] align-top">${topTciSorted[0].name} ${topTciSorted[0].score}점 · ${topTciSorted[1].name} ${topTciSorted[1].score}점</td>
+                  <td class="py-3 px-3 align-top"><span class="px-2 py-1 rounded-full font-bold text-[11px] whitespace-nowrap bg-[#FFF9CC] text-[#1E2433]">${topTciSorted[0].word}</span></td>
+                  <td class="py-3 px-3 text-[#4B5565] leading-relaxed align-top">${topTciSorted[0].desc}. 여기에 '${topTciSorted[1].word}' 결이 균형을 더합니다.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-extrabold text-[#1E2433] align-top">${r.top2[0].emoji} 진로적성</td>
+                  <td class="py-3 px-3 text-[#1E2433] align-top">1위 ${r.top2[0].word}(${r.top2[0].score}%) · 2위 ${r.top2[1].word}(${r.top2[1].score}%)</td>
+                  <td class="py-3 px-3 align-top"><span class="px-2 py-1 rounded-full font-bold text-[11px] whitespace-nowrap" style="background:${r.top2[0].soft}; color:${r.top2[0].color};">${r.top2[0].emoji} ${r.top2[0].word}</span></td>
+                  <td class="py-3 px-3 text-[#4B5565] leading-relaxed align-top">${r.top2[0].field} 영역에서 흥미와 기질이 가장 잘 만납니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 사주·오행 근거 -->
+      <div id="tab-saju" class="tab-pane hidden space-y-4">
+        <div class="print-card kb-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="chip-soft">사주 · 만세력</span>
+              <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">사주 글자 촘촘 분석</h2>
+              <p class="text-xs text-[#6B7687] mt-1 leading-relaxed">생년월일시 각 글자가 담고 있는 오행 에너지와 역할입니다.${!sa.timeProvided ? ' (시주 미입력)' : ''}${sa.isOverridden ? ' · 외부 보정 반영됨' : ''}</p>
+            </div>
+            <span class="text-[11px] font-extrabold px-3 py-1.5 rounded-full whitespace-nowrap" style="background:${theme.soft}; color:${theme.dark};">중심 오행: ${theme.emoji} ${sa.primaryEl}</span>
+          </div>
+
+          <div class="grid ${sa.pillars.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2.5">
+            ${pillarCards}
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-[#F4F6F8] p-4 space-y-2.5">
+              <div class="text-xs font-extrabold text-[#1E2433] mb-1">오행 분포 비중 (천간+지지 합산)</div>
+              ${elementBars}
+            </div>
+            <div class="rounded-2xl p-4 space-y-2.5 text-xs leading-relaxed text-[#2E3748]" style="background:${theme.soft};">
+              <div><strong style="color:${theme.dark};">• 핵심 일간 (${sa.dayMaster}${sa.dayMasterHanja}·${sa.dayMasterElement}):</strong> ${sa.dayMasterDesc}</div>
+              <div><strong style="color:${theme.dark};">• 사회·직업궁 월지 (${sa.monthBranch}·${sa.monthBranchEl}):</strong> 일터에서 <strong>${sa.monthBranchTrait}</strong> 결이 자연스럽게 드러납니다.</div>
+              <div><strong style="color:${theme.dark};">• 에너지가 풍부한 오행 (${sa.primaryElInfo.emoji} ${sa.primaryEl}):</strong> ${sa.primaryElInfo.desc}</div>
+              <div><strong style="color:${theme.dark};">• 여유 있게 채우면 좋은 오행 (${sa.lightestElInfo.emoji} ${sa.lightestEl}):</strong> ${sa.lightestElInfo.fillTip}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card kb-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="chip-soft">점성 차트</span>
+              <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">아스트로 점성 차트 & 기질 분석</h2>
+              <p class="text-xs text-[#6B7687] mt-1 leading-relaxed">12별자리 4원소 휠 위에 태양${sa.moon ? '·달' : ''}${sa.rising ? '·상승궁' : ''} 위치를 표시했습니다.</p>
+            </div>
+            <span class="text-[11px] font-extrabold px-3 py-1.5 rounded-full whitespace-nowrap" style="background:${sa.astroElInfo.soft}; color:${sa.astroElInfo.color};">${sa.astroElInfo.emoji} ${sa.sun.el} · ${sa.sun.mode}</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 items-center">
+            <div class="flex flex-col items-center">
+              ${buildAstroWheelSVG(sa)}
+              <div class="flex flex-wrap justify-center gap-2 mt-3 text-[10.5px] font-bold text-[#6B7687]">
+                <span class="px-2.5 py-1 rounded-full" style="background:#FDF1EF; color:#B03428;">🔥 불</span>
+                <span class="px-2.5 py-1 rounded-full" style="background:#EFF6EE; color:#3F6B3B;">🌱 땅</span>
+                <span class="px-2.5 py-1 rounded-full" style="background:#EFF6FB; color:#2D6792;">🌬️ 바람</span>
+                <span class="px-2.5 py-1 rounded-full" style="background:#EEF3FA; color:#2A4A85;">💧 물</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs leading-relaxed">
+              <div class="p-4 rounded-2xl" style="background:${sa.astroElInfo.soft};">
+                <div class="font-extrabold text-sm mb-1" style="color:${sa.astroElInfo.color};">☉ 태양 · ${sa.sun.sym} ${sa.sun.sign} (${sa.sun.word})</div>
+                <p class="text-[#2E3748]">${sa.sun.desc}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F4F6F8]">
+                <div class="font-extrabold text-[#1E2433] mb-1">${sa.astroElInfo.emoji} 4원소 · ${sa.sun.el} (${sa.astroElInfo.word})</div>
+                <p class="text-[#6B7687]">${sa.astroElInfo.desc}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F4F6F8]">
+                <div class="font-extrabold text-[#1E2433] mb-1">✦ 3양식 · ${sa.astroModeInfo.label}</div>
+                <p class="text-[#6B7687]">${sa.astroModeInfo.desc}</p>
+              </div>
+              ${sa.moon ? `<div class="p-4 rounded-2xl" style="background:#EEF2FA;"><div class="font-extrabold mb-1" style="color:#3D4C82;">☽ 달 · ${sa.moon.sym} ${sa.moon.sign} (${sa.moon.word})</div><p class="text-[#6B7687]">${sa.moon.desc}</p></div>` : ''}
+              ${sa.rising ? `<div class="p-4 rounded-2xl" style="background:${theme.soft};"><div class="font-extrabold mb-1" style="color:${theme.dark};">ASC 상승궁 · ${sa.rising.sym} ${sa.rising.sign} (${sa.rising.word})</div><p class="text-[#6B7687]">${sa.rising.desc}</p></div>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TCI·적성 상세 -->
+      <div id="tab-tci" class="tab-pane hidden space-y-4">
+        <div class="print-card kb-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="chip-soft">TCI 기질·성격</span>
+            <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">TCI 7축 결과 그래프 & 상세 해석</h2>
+            <p class="text-xs text-[#6B7687] mt-1">35문항 응답을 0~100점으로 환산한 타고난 에너지 분포입니다.</p>
+          </div>
+          <div class="grid md:grid-cols-5 gap-4 items-center">
+            <div class="md:col-span-2 chart-box relative h-64">
+              <canvas id="tci-radar-chart"></canvas>
+            </div>
+            <div class="md:col-span-3 grid sm:grid-cols-2 gap-2">
+              ${tciAxisCards}
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card kb-card p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="chip-soft">진로적성 · RIASEC</span>
+            <h2 class="mt-2 text-base sm:text-lg font-extrabold text-[#1E2433]">진로적성(RIASEC) 6유형 분포</h2>
+            <p class="text-xs text-[#6B7687] mt-1">각 유형별 컬러와 이모지가 나의 핵심 흥미 에너지를 보여 줍니다.</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4 items-center">
+            <div class="chart-box relative h-60">
+              <canvas id="riasec-bar-chart"></canvas>
+            </div>
+            <div class="space-y-2.5">
+              ${r.top2.map((t, idx) => `
+                <div class="rounded-2xl p-4" style="background:${t.soft};">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-sm font-extrabold" style="color:${t.color};">${t.emoji} ${idx + 1}순위 · ${t.name} (${t.word})</span>
+                    <span class="text-sm font-extrabold shrink-0" style="color:${t.color};">${t.score}%</span>
+                  </div>
+                  <p class="text-xs text-[#2E3748] leading-relaxed">${t.desc}</p>
+                  <p class="text-[11px] text-[#6B7687] mt-1.5">연결 분야: ${t.field}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${mainPctSection}
+      </div>
+
+      <!-- BOTTOM ACTIONS: 이미지 저장·카톡 공유 / 결과 요약 복사 -->
+      <div class="no-print kb-card p-5 sm:p-6 text-center space-y-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#1E2433]">결과를 간직하고 나누기</h2>
+          <p class="text-xs text-[#6B7687] mt-1 leading-relaxed">결과 카드를 이미지로 저장해 카톡·인스타에 공유하거나, 요약 텍스트를 복사해 카톡으로 바로 보내 보세요.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5">
+          <button id="btn-save-image-bottom" type="button" data-share-card="1" class="btn-kakao px-6 py-3.5 text-sm">이미지로 저장 / 카톡 공유</button>
+          <button id="btn-copy-summary-bottom" type="button" data-copy-summary="1" class="btn-navy px-6 py-3.5 text-sm">결과 요약 복사</button>
+        </div>
+      </div>
+    `;
+
+    const printBtn = document.getElementById('btn-print-pdf');
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+    box.querySelectorAll('[data-share-card]').forEach(btn => btn.addEventListener('click', saveOrShareResultCard));
+    box.querySelectorAll('[data-copy-summary]').forEach(btn => btn.addEventListener('click', copySummaryToClipboard));
+
+    const qaBtn = document.getElementById('btn-hero-qa');
+    if (qaBtn) qaBtn.addEventListener('click', () => {
+      const panel = document.getElementById('qa-panel');
+      if (panel && panel.scrollIntoView) {
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+      const input = document.getElementById('qa-input');
+      if (input && input.focus) setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) {} }, 350);
+    });
+
+    // Render charts while every pane is measurable, then switch to the default tab.
+    const tabNames = ['summary', 'saju', 'tci'];
+    tabNames.forEach(name => {
+      const pane = document.getElementById('tab-' + name);
+      if (pane) pane.classList.remove('hidden');
+    });
+    renderCharts(r, theme);
+
+    const activateTab = (name) => {
+      box.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      tabNames.forEach(p => {
+        const pane = document.getElementById('tab-' + p);
+        if (pane) pane.classList.toggle('hidden', p !== name);
+      });
+      requestAnimationFrame(() => {
+        Object.values(chartInstances).forEach(c => { try { c.resize(); } catch (e) {} });
+      });
+    };
+
+    box.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+    activateTab('summary');
+
+    renderQA();
+
+    // 결과 카드 PNG를 미리 그려 둔다 — 버튼을 누르는 순간(사용자 탭 안에서) 바로 공유/저장되도록.
+    resultCardCache = null;
+    prepareResultCard(r);
+  }
+
+  /* =====================================================================
+     6-B. RESULT SHARE KIT — 결과 카드 PNG(1080×1350) · 요약 복사 · 익명 수집 Hook
+     ===================================================================== */
+
+  const RESULT_CARD_W = 1080;
+  const RESULT_CARD_H = 1350;
+  const RESULT_CARD_FILENAME = '결-진로나침반-결과.png';
+  const RESULT_CARD_FONT = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  const ELEMENT_CHAR_PALETTE = {
+    '목': { light: '#6EE7B7', mid: '#34D399' },
+    '화': { light: '#FDA4AF', mid: '#FB7185' },
+    '토': { light: '#FCD34D', mid: '#FBBF24' },
+    '금': { light: '#CBD5E1', mid: '#94A3B8' },
+    '수': { light: '#93C5FD', mid: '#60A5FA' },
+  };
+
+  let resultCardCache = null;
+  let resultCardJob = 0;
+
+  function getResultTypeName(r) {
+    return `${r.sajuAstro.primaryElInfo.personaAdj} ${r.top2[0].persona}`;
+  }
+
+  function getResultCoreLine(r) {
+    return `“${r.sajuAstro.primaryElInfo.word}, ${r.top2[0].word}으로 빛나는 사람”`;
+  }
+
+  function setCardFont(ctx, weight, size) {
+    ctx.font = `${weight} ${size}px ${RESULT_CARD_FONT}`;
+  }
+
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  function wrapCardText(ctx, text, maxWidth, maxLines) {
+    const splitLong = (word) => {
+      const out = [];
+      let cur = '';
+      for (const ch of Array.from(word)) {
+        if (cur && ctx.measureText(cur + ch).width > maxWidth) { out.push(cur); cur = ch; }
+        else cur += ch;
+      }
+      if (cur) out.push(cur);
+      return out;
+    };
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = '';
+    words.forEach(w => {
+      if (ctx.measureText(w).width > maxWidth) {
+        if (line) { lines.push(line); line = ''; }
+        splitLong(w).forEach(seg => lines.push(seg));
+        return;
+      }
+      const test = line ? line + ' ' + w : w;
+      if (!line || ctx.measureText(test).width <= maxWidth) line = test;
+      else { lines.push(line); line = w; }
+    });
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines) {
+      const cut = lines.slice(0, maxLines);
+      let last = cut[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+      cut[maxLines - 1] = last + '…';
+      return cut;
+    }
+    return lines;
+  }
+
+  function fitCardFont(ctx, text, maxWidth, startSize, minSize, weight) {
+    let size = startSize;
+    while (size > minSize) {
+      setCardFont(ctx, weight, size);
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 2;
+    }
+    setCardFont(ctx, weight, size);
+    return size;
+  }
+
+  function drawCenteredPill(ctx, text, cx, centerY, opts) {
+    const o = opts || {};
+    const fontSize = o.fontSize || 26;
+    const height = o.height || 52;
+    const padX = o.padX || 26;
+    setCardFont(ctx, o.weight || 800, fontSize);
+    const textW = ctx.measureText(text).width;
+    const w = Math.min(o.maxWidth || (RESULT_CARD_W - 96), Math.ceil(textW + padX * 2));
+    const x = cx - w / 2;
+    const y = centerY - height / 2;
+    cardRoundRect(ctx, x, y, w, height, height / 2);
+    ctx.fillStyle = o.bg || '#FFFFFF';
+    ctx.fill();
+    if (o.stroke) { ctx.lineWidth = o.strokeWidth || 2; ctx.strokeStyle = o.stroke; ctx.stroke(); }
+    ctx.fillStyle = o.color || '#1E2433';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, centerY + 1);
+    return { x, y, w, h: height };
+  }
+
+  function drawChipFlow(ctx, items, cx, startY, opts) {
+    const o = opts || {};
+    const fontSize = o.fontSize || 27;
+    const height = o.height || 54;
+    const padX = o.padX || 24;
+    const gapX = o.gapX || 12;
+    const gapY = o.gapY || 12;
+    const maxWidth = o.maxWidth || (RESULT_CARD_W - 128);
+    setCardFont(ctx, 700, fontSize);
+    const chips = items.filter(Boolean).map(t => ({ t, w: Math.ceil(ctx.measureText(t).width + padX * 2) }));
+    const rows = [];
+    let row = [], rowW = 0;
+    chips.forEach(c => {
+      const add = c.w + (row.length ? gapX : 0);
+      if (row.length && rowW + add > maxWidth) { rows.push({ items: row, w: rowW }); row = []; rowW = 0; }
+      row.push(c);
+      rowW += c.w + (row.length > 1 ? gapX : 0);
+    });
+    if (row.length) rows.push({ items: row, w: rowW });
+    let y = startY;
+    rows.forEach(rw => {
+      let x = cx - rw.w / 2;
+      rw.items.forEach(c => {
+        cardRoundRect(ctx, x, y, c.w, height, height / 2);
+        ctx.fillStyle = o.bg || '#EEF1F5';
+        ctx.fill();
+        if (o.stroke) { ctx.lineWidth = 2; ctx.strokeStyle = o.stroke; ctx.stroke(); }
+        ctx.fillStyle = o.color || '#1E2433';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(c.t, x + c.w / 2, y + height / 2 + 1);
+        x += c.w + gapX;
+      });
+      y += height + gapY;
+    });
+    return y - gapY;
+  }
+
+  // SVG 캐릭터를 그리지 못하는 환경에서도 결과 카드가 비지 않도록 그리는 Canvas 폴백 캐릭터
+  function drawFallbackCharacter(ctx, cx, top, size, sa) {
+    const el = sa.primaryEl || '목';
+    const info = (sa.primaryElInfo || ELEMENT_INFO[el] || ELEMENT_INFO['목']);
+    const pal = ELEMENT_CHAR_PALETTE[el] || ELEMENT_CHAR_PALETTE['목'];
+    const x = cx - size / 2;
+    const s = size / 240;
+    const tile = ctx.createLinearGradient(x, top, x + size, top + size);
+    tile.addColorStop(0, info.soft);
+    tile.addColorStop(1, '#FFFFFF');
+    ctx.save();
+    ctx.shadowColor = 'rgba(30, 36, 51, 0.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+    cardRoundRect(ctx, x, top, size, size, 64 * s);
+    ctx.fillStyle = tile; ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(x, top);
+    ctx.scale(s, s);
+    ctx.fillStyle = 'rgba(30, 36, 51, 0.08)';
+    ctx.beginPath(); ctx.ellipse(120, 198, 46, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+    const bodyGrad = ctx.createLinearGradient(0, 68, 0, 194);
+    bodyGrad.addColorStop(0, pal.light);
+    bodyGrad.addColorStop(1, info.primary);
+    ctx.fillStyle = bodyGrad;
+    cardRoundRect(ctx, 99, 150, 42, 44, 20); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath(); ctx.ellipse(120, 176, 13, 15, 0, 0, Math.PI * 2); ctx.fill();
+
+    if (el === '목') {
+      ctx.strokeStyle = info.dark; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(120, 76); ctx.lineTo(120, 44); ctx.stroke();
+      ctx.fillStyle = pal.mid; ctx.beginPath(); ctx.moveTo(120, 50); ctx.quadraticCurveTo(100, 22, 80, 30); ctx.quadraticCurveTo(90, 58, 120, 50); ctx.fill();
+      ctx.fillStyle = pal.light; ctx.beginPath(); ctx.moveTo(120, 50); ctx.quadraticCurveTo(140, 22, 160, 30); ctx.quadraticCurveTo(150, 58, 120, 50); ctx.fill();
+    } else if (el === '화') {
+      ctx.fillStyle = '#FB7185';
+      ctx.beginPath(); ctx.moveTo(120, 22); ctx.bezierCurveTo(112, 42, 98, 52, 98, 68); ctx.bezierCurveTo(98, 88, 110, 102, 120, 102);
+      ctx.bezierCurveTo(132, 102, 144, 88, 142, 70); ctx.bezierCurveTo(140, 58, 132, 50, 128, 36); ctx.bezierCurveTo(125, 46, 121, 52, 116, 52);
+      ctx.bezierCurveTo(118, 42, 120, 32, 120, 22); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FDE68A';
+      ctx.beginPath(); ctx.moveTo(119, 44); ctx.bezierCurveTo(114, 54, 108, 60, 108, 70); ctx.bezierCurveTo(108, 80, 114, 88, 120, 88);
+      ctx.bezierCurveTo(127, 88, 133, 81, 132, 71); ctx.bezierCurveTo(131, 64, 126, 60, 124, 52); ctx.bezierCurveTo(122, 58, 120, 60, 117, 60);
+      ctx.bezierCurveTo(118, 54, 119, 49, 119, 44); ctx.closePath(); ctx.fill();
+    } else if (el === '토') {
+      ctx.fillStyle = info.primary; ctx.beginPath(); ctx.moveTo(78, 86); ctx.lineTo(100, 44); ctx.lineTo(122, 86); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = pal.mid; ctx.beginPath(); ctx.moveTo(108, 86); ctx.lineTo(132, 52); ctx.lineTo(158, 86); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.moveTo(100, 44); ctx.lineTo(110, 62); ctx.lineTo(102, 66); ctx.lineTo(92, 60); ctx.closePath(); ctx.fill();
+    } else if (el === '금') {
+      ctx.fillStyle = pal.light; ctx.beginPath(); ctx.moveTo(120, 20); ctx.lineTo(142, 48); ctx.lineTo(120, 82); ctx.lineTo(98, 48); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.moveTo(120, 20); ctx.lineTo(142, 48); ctx.lineTo(120, 82); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle = pal.mid;
+      ctx.beginPath(); ctx.moveTo(120, 22); ctx.bezierCurveTo(120, 22, 104, 44, 104, 56); ctx.bezierCurveTo(104, 66, 111, 74, 120, 74);
+      ctx.bezierCurveTo(129, 74, 136, 66, 136, 56); ctx.bezierCurveTo(136, 44, 120, 22, 120, 22); ctx.closePath(); ctx.fill();
+    }
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(30, 36, 51, 0.16)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath(); ctx.arc(120, 116, 48, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    ctx.beginPath(); ctx.ellipse(120, 129, 30, 23, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 143, 163, 0.45)';
+    ctx.beginPath(); ctx.ellipse(95, 128, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(145, 128, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1E2433';
+    ctx.beginPath(); ctx.arc(103, 117, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(137, 117, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(104.8, 115.1, 1.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(138.8, 115.1, 1.7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#1E2433'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(112, 131); ctx.quadraticCurveTo(120, 138, 128, 131); ctx.stroke();
+    ctx.restore();
+  }
+
+  function buildCharacterSvgDataUrl(sa, topJob) {
+    const svg = buildPersonaCharacterSVG(sa, topJob)
+      .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" ');
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function drawResultCardToCanvas(r, charImg) {
+    const W = RESULT_CARD_W, H = RESULT_CARD_H;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('canvas context unavailable');
+
+    const sa = r.sajuAstro;
+    const theme = sa.primaryElInfo;
+    const typeName = getResultTypeName(r);
+    const coreLine = getResultCoreLine(r);
+    const kws = r.keyWords.slice(0, 4);
+
+    // 1) 오행 컬러 테마 배경
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, theme.soft);
+    bg.addColorStop(0.5, '#FFFFFF');
+    bg.addColorStop(1, '#F4F6F8');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = theme.border;
+    ctx.beginPath(); ctx.arc(W - 40, 60, 250, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.25;
+    ctx.fillStyle = theme.primary;
+    ctx.beginPath(); ctx.arc(-30, H - 20, 190, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 2) 상단 브랜드 바
+    ctx.save();
+    ctx.shadowColor = 'rgba(254, 229, 0, 0.4)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    cardRoundRect(ctx, 64, 46, 66, 66, 20);
+    ctx.fillStyle = '#FEE500'; ctx.fill();
+    ctx.restore();
+    setCardFont(ctx, 900, 36); ctx.fillStyle = '#1E2433'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('결', 64 + 33, 46 + 34);
+    ctx.textAlign = 'left';
+    setCardFont(ctx, 800, 34); ctx.fillStyle = '#1E2433';
+    ctx.fillText('결 · 기질 진로 나침반', 148, 46 + 33);
+    ctx.textAlign = 'right';
+    setCardFont(ctx, 700, 24); ctx.fillStyle = '#9AA3B2';
+    ctx.fillText('기질·진로 결과 카드', W - 64, 46 + 34);
+    ctx.fillStyle = 'rgba(30, 36, 51, 0.08)';
+    ctx.fillRect(64, 134, W - 128, 2);
+
+    // 3) 오행 테마 배지
+    drawCenteredPill(ctx, `${theme.emoji} ${theme.label}`, W / 2, 184, {
+      fontSize: 27, height: 52, padX: 28, bg: '#FFFFFF', stroke: theme.border, strokeWidth: 2.5, color: theme.dark, weight: 800,
+    });
+
+    // 4) 중앙 캐릭터 일러스트 (SVG data URL 이미지 → Canvas / 실패 시 Canvas 폴백)
+    const charSize = 430;
+    const charTop = 226;
+    if (charImg) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(30, 36, 51, 0.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+      cardRoundRect(ctx, (W - charSize) / 2, charTop, charSize, charSize, 112);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.restore();
+      ctx.drawImage(charImg, (W - charSize) / 2, charTop, charSize, charSize);
+    } else {
+      drawFallbackCharacter(ctx, W / 2, charTop, charSize, sa);
+    }
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+    // 5) 유형명 + 한 줄 핵심 결론
+    setCardFont(ctx, 800, 26); ctx.fillStyle = '#9AA3B2';
+    ctx.fillText('나의 기질 유형', W / 2, 700);
+
+    fitCardFont(ctx, typeName, W - 128, 68, 40, 900);
+    ctx.fillStyle = '#1E2433';
+    ctx.fillText(typeName, W / 2, 762);
+
+    fitCardFont(ctx, coreLine, W - 140, 37, 26, 800);
+    ctx.fillStyle = '#3A4354';
+    ctx.fillText(coreLine, W / 2, 838);
+
+    // 6) 핵심 키워드 뱃지 4개 (2줄까지 자연스럽게 흐르도록 여유 확보)
+    drawChipFlow(ctx, kws, W / 2, 876, {
+      fontSize: 26, height: 52, padX: 22, gapX: 10, gapY: 10,
+      bg: '#F1F4F8', color: '#1E2433', maxWidth: W - 128,
+    });
+
+    // 7) 추천 진로 TOP 2 박스
+    const boxY = 1012, boxH = 244, gap = 24;
+    const boxW = (W - 128 - gap) / 2;
+    [r.top2[0], r.top2[1]].forEach((t, i) => {
+      const bx = 64 + i * (boxW + gap);
+      cardRoundRect(ctx, bx, boxY, boxW, boxH, 32);
+      ctx.fillStyle = t.soft;
+      ctx.fill();
+
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      setCardFont(ctx, 800, 23);
+      const label = `추천 진로 TOP ${i + 1}`;
+      const pillW = Math.ceil(ctx.measureText(label).width + 36);
+      cardRoundRect(ctx, bx + 26, boxY + 22, pillW, 44, 22);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill();
+      ctx.fillStyle = t.color;
+      ctx.fillText(label, bx + 26 + 18, boxY + 22 + 23);
+
+      ctx.textAlign = 'right';
+      setCardFont(ctx, 900, 30);
+      ctx.fillStyle = t.color;
+      ctx.fillText(`${t.score}%`, bx + boxW - 26, boxY + 22 + 23);
+
+      ctx.textAlign = 'left';
+      setCardFont(ctx, 900, 32);
+      ctx.fillStyle = '#1E2433';
+      const titleLines = wrapCardText(ctx, `${t.emoji} ${t.persona} · ${t.word}`, boxW - 52, 2);
+      let ty = boxY + 96;
+      titleLines.forEach(line => { ctx.fillText(line, bx + 26, ty); ty += 42; });
+
+      setCardFont(ctx, 600, 24);
+      ctx.fillStyle = '#4B5565';
+      const roleText = (r.roleSuggestions.items[i]) || r.roleSuggestions.items[0] || '';
+      const roleLines = wrapCardText(ctx, roleText, boxW - 52, 2);
+      let ry = ty + 4;
+      roleLines.forEach(line => { ctx.fillText(line, bx + 26, ry); ry += 32; });
+    });
+
+    // 8) 하단 워터마크
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    setCardFont(ctx, 700, 25);
+    ctx.fillStyle = '#9AA3B2';
+    ctx.fillText('나의 기질·진로 나침반 · 결', W / 2, 1306);
+
+    return canvas;
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    const parts = String(dataUrl).split(',');
+    const mime = (parts[0].match(/:(.*?);/) || [null, 'image/png'])[1];
+    const bin = atob(parts[1] || '');
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  function buildResultCardBundle(canvas) {
+    const dataUrl = canvas.toDataURL('image/png');
+    let blob = null, file = null, blobUrl = '';
+    try { blob = dataUrlToBlob(dataUrl); } catch (e) {}
+    if (blob) {
+      try { file = new File([blob], RESULT_CARD_FILENAME, { type: 'image/png' }); } catch (e) { file = null; }
+      try { blobUrl = URL.createObjectURL(blob); } catch (e) { blobUrl = ''; }
+    }
+    return { dataUrl, blob, file, blobUrl, width: canvas.width, height: canvas.height, withSvg: false };
+  }
+
+  function prepareResultCard(r) {
+    if (!r) return;
+    const job = ++resultCardJob;
+    try {
+      const canvas = drawResultCardToCanvas(r, null);
+      const bundle = buildResultCardBundle(canvas);
+      bundle.job = job;
+      resultCardCache = bundle;
+    } catch (e) {
+      resultCardCache = null;
+    }
+    try {
+      const svgUrl = buildCharacterSvgDataUrl(r.sajuAstro, r.top2[0]);
+      const img = new Image();
+      img.onload = () => {
+        if (job !== resultCardJob) return;
+        try {
+          const canvas = drawResultCardToCanvas(r, img);
+          const bundle = buildResultCardBundle(canvas);
+          bundle.withSvg = true;
+          bundle.job = job;
+          const prev = resultCardCache;
+          resultCardCache = bundle;
+          if (prev && prev.blobUrl) setTimeout(() => { try { URL.revokeObjectURL(prev.blobUrl); } catch (e) {} }, 60000);
+        } catch (e) {}
+      };
+      img.onerror = () => {};
+      img.src = svgUrl;
+    } catch (e) {}
+  }
+
+  function ensureResultCardSync(r) {
+    if (resultCardCache && resultCardCache.job === resultCardJob) return resultCardCache;
+    try {
+      const canvas = drawResultCardToCanvas(r, null);
+      const bundle = buildResultCardBundle(canvas);
+      bundle.job = resultCardJob;
+      resultCardCache = bundle;
+      return bundle;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveOrShareResultCard() {
+    const r = state.result;
+    if (!r) return;
+    const bundle = ensureResultCardSync(r);
+    if (!bundle) {
+      showToast('이미지를 준비하지 못했어요. 잠시 후 다시 시도해 주세요.', 'warn');
+      return;
+    }
+    const title = '결 · 기질 진로 나침반 결과';
+    const shareText = `${getResultTypeName(r)}\n${getResultCoreLine(r)}`;
+
+    const triggerDownload = () => {
+      try {
+        const a = document.createElement('a');
+        a.download = RESULT_CARD_FILENAME;
+        a.href = bundle.blobUrl || bundle.dataUrl;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { try { a.remove(); } catch (e) {} }, 1500);
+        showToast('결과 카드를 준비했어요. 공유 시트에서 사진 저장이나 카톡 전송을 골라 주세요.');
+      } catch (e) {
+        showToast('이미지 저장을 열지 못했어요. 다시 한 번 눌러 주세요.', 'warn');
+      }
+    };
+
+    let canShareFiles = false;
+    try {
+      canShareFiles = !!(bundle.file && navigator.share && navigator.canShare && navigator.canShare({ files: [bundle.file] }));
+    } catch (e) { canShareFiles = false; }
+
+    if (canShareFiles) {
+      try {
+        const p = navigator.share({ files: [bundle.file], title, text: shareText });
+        if (p && typeof p.then === 'function') {
+          p.then(() => showToast('결과 카드를 공유했어요.')).catch(err => {
+            if (err && err.name === 'AbortError') return;
+            triggerDownload();
+          });
+        } else {
+          showToast('결과 카드를 공유했어요.');
+        }
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        // 공유 실패 시 <a download>로 폴백
+      }
+    }
+    triggerDownload();
+  }
+
+  function buildShareSummaryText(r) {
+    const kws = r.keyWords.slice(0, 4);
+    const t1 = r.top2[0], t2 = r.top2[1];
+    const roles = r.roleSuggestions.items || [];
+    const lines = [
+      '[결 · 기질 진로 나침반 결과]',
+      '',
+      `유형: ${getResultTypeName(r)}`,
+      `한 줄 결론: ${getResultCoreLine(r)}`,
+      '',
+      '핵심 키워드',
+      ...kws.map(k => `· ${k}`),
+      '',
+      '추천 진로 TOP 2',
+      `1. ${t1.emoji} ${t1.persona} · ${t1.word} (${t1.score}%)${roles[0] ? ` — ${roles[0]}` : ''}`,
+      `2. ${t2.emoji} ${t2.persona} · ${t2.word} (${t2.score}%)${roles[1] ? ` — ${roles[1]}` : ''}`,
+    ];
+    return lines.join('\n');
+  }
+
+  function openSummaryModal(text) {
+    const modal = document.getElementById('summary-modal');
+    const ta = document.getElementById('summary-modal-text');
+    if (!modal || !ta) return;
+    ta.value = text;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    setTimeout(() => {
+      try { ta.focus(); ta.select(); } catch (e) {}
+      try { if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      try { ta.scrollTop = 0; } catch (e) {}
+    }, 60);
+  }
+
+  function closeSummaryModal() {
+    const modal = document.getElementById('summary-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function copySummaryToClipboard() {
+    const r = state.result;
+    if (!r) return;
+    const text = buildShareSummaryText(r);
+    const onSuccess = () => showToast('결과 요약을 복사했어요. 카톡에 그대로 붙여넣어 보내 보세요.');
+    const onFail = () => {
+      showToast('이 화면에서는 자동 복사가 막혀 있어요. 열린 창에서 길게 눌러 복사해 주세요.', 'warn');
+      openSummaryModal(text);
+    };
+    const legacyCopy = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+        let ok = false;
+        try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e) { ok = false; }
+        ta.remove();
+        return ok;
+      } catch (e) { return false; }
+    };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => { legacyCopy() ? onSuccess() : onFail(); });
+      } else if (legacyCopy()) {
+        onSuccess();
+      } else {
+        onFail();
+      }
+    } catch (e) {
+      legacyCopy() ? onSuccess() : onFail();
+    }
+  }
+
+  // COLLECTION_ENDPOINT가 비어 있으면 아무것도 하지 않는다. (Google Sheets Apps Script Hook)
+  function sendCollectionIfEnabled() {
+    if (!COLLECTION_ENDPOINT) return;
+    try {
+      const r = state.result;
+      if (!r) return;
+      const sa = r.sajuAstro;
+      const payload = {
+        timestamp: new Date().toISOString(),
+        audience: state.audience === 'teen' ? '청소년' : '성인',
+        primaryElement: sa.primaryEl,
+        characterType: getResultTypeName(r),
+        topJob1: `${r.top2[0].persona} · ${r.top2[0].word}`,
+        topJob2: `${r.top2[1].persona} · ${r.top2[1].word}`,
+        tciScores: r.tciScores,
+        riasecScores: r.riasecScores,
+      };
+      fetch(COLLECTION_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = hex.replace('#', '');
+    const rv = parseInt(clean.substring(0, 2), 16);
+    const gv = parseInt(clean.substring(2, 4), 16);
+    const bv = parseInt(clean.substring(4, 6), 16);
+    return `rgba(${rv}, ${gv}, ${bv}, ${alpha})`;
+  }
+
+  function renderCharts(r, theme) {
+    const tciCtx = document.getElementById('tci-radar-chart');
+    if (tciCtx && typeof Chart !== 'undefined') {
+      chartInstances.tci = new Chart(tciCtx, {
+        type: 'radar',
+        data: {
+          labels: TCI_GROUPS.map(g => g.label.split(' (')[0]),
+          datasets: [{
+            label: 'TCI 성향 점수',
+            data: TCI_GROUPS.map(g => r.tciScores[g.id]),
+            backgroundColor: hexToRgba(theme.primary, 0.18),
+            borderColor: theme.primary,
+            borderWidth: 2,
+            pointBackgroundColor: theme.primary,
+            pointBorderColor: '#FFFFFF',
+            pointBorderWidth: 1.5,
+            pointRadius: 3.5,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0, max: 100,
+              ticks: { stepSize: 25, display: false },
+              pointLabels: { font: { size: 11, weight: '700', family: 'Pretendard Variable, Pretendard, sans-serif' }, color: '#1E2433' },
+              grid: { color: '#E6EAF0' },
+              angleLines: { color: '#E6EAF0' },
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    const rCtx = document.getElementById('riasec-bar-chart');
+    if (rCtx && typeof Chart !== 'undefined') {
+      const order = ['R','I','A','S','E','C'];
+      chartInstances.riasec = new Chart(rCtx, {
+        type: 'bar',
+        data: {
+          labels: order.map(c => `${RIASEC_META[c].emoji} ${RIASEC_META[c].word}`),
+          datasets: [{
+            label: '흥미도(%)',
+            data: order.map(c => r.riasecScores[c]),
+            backgroundColor: order.map(c => (c === r.top2[0].code || c === r.top2[1].code) ? RIASEC_META[c].color : '#DDE3EB'),
+            borderRadius: 8,
+            maxBarThickness: 36,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 100, grid: { color: '#EEF1F5' }, ticks: { font: { size: 10 }, color: '#6B7687' } },
+            x: { grid: { display: false }, ticks: { font: { size: 10.5, weight: '700', family: 'Pretendard Variable, Pretendard, sans-serif' }, color: '#1E2433' } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+  }
+
+  /* =====================================================================
+     7. POST-RESULT SMART Q&A CHAT
+     ===================================================================== */
+
+  function renderQA() {
+    const msgBox = document.getElementById('qa-messages');
+    const chipBox = document.getElementById('qa-chips');
+    const isTeen = state.audience === 'teen';
+
+    const chips = isTeen
+      ? ['왜 이 퍼센트가 나왔어?', '문과·이과·통합 중에 뭘 고를까?', '내 캐릭터 한 줄 설명 더 해줘', '지금 해볼 작은 활동은?', '사주·점성·TCI 공통점은?']
+      : ['왜 이 퍼센트가 나왔어?', state.adultGoal === '창업' ? '창업과 이직 중에 뭐가 맞을까?' : '커리어 전환이랑 창업 비교해줘', '내 캐릭터 한 줄 설명 더 해줘', '당장 이번 주에 해볼 실험은?', '사주·점성·TCI 공통점은?'];
+
+    msgBox.innerHTML = state.qaLog.map(m => {
+      if (m.role === 'bot') {
+        return `
+          <div class="flex items-start gap-2.5 fade-up">
+            <div class="shrink-0 w-7 h-7 rounded-full bg-[#1E2433] text-[#FEE500] text-[11px] font-extrabold flex items-center justify-center mt-0.5">결</div>
+            <div class="bg-white rounded-2xl rounded-tl-md px-4 py-3 text-sm leading-relaxed text-[#1E2433] shadow-sm max-w-[88%]">${m.html}</div>
+          </div>`;
+      }
+      return `
+        <div class="flex justify-end fade-up">
+          <div class="bg-[#1E2433] text-white rounded-2xl rounded-tr-md px-4 py-2.5 text-sm leading-relaxed max-w-[82%]">${m.html}</div>
+        </div>`;
+    }).join('');
+    // Scroll ONLY inside qa-messages container, never scrolling the outer report viewport!
+    msgBox.scrollTop = msgBox.scrollHeight;
+
+    chipBox.innerHTML = chips.map(c => `
+      <button type="button" data-chip="${escapeHtml(c)}" class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-full bg-[#F4F6F8] text-[#1E2433] hover:bg-[#FFF9CC] transition">${c}</button>
+    `).join('');
+    chipBox.querySelectorAll('[data-chip]').forEach(btn => btn.addEventListener('click', () => handleQA(btn.dataset.chip)));
+  }
+
+  function answerQuestion(q) {
+    const r = state.result, sa = r.sajuAstro, t = q.toLowerCase(), isTeen = state.audience === 'teen';
+
+    if (t.includes('캐릭터') || t.includes('한 줄') || t.includes('설명')) {
+      return `당신의 통합 캐릭터는 <strong>“${r.persona.oneLiner}”</strong>입니다.<br/>
+      • 외적·기본 기운: 사주 <strong>${sa.primaryElInfo.emoji} ${sa.primaryEl}</strong> + 점성 <strong>${sa.sun.sym} ${sa.sun.sign}</strong><br/>
+      • 내면의 엔진: TCI <strong>${r.tciWords[r.persona.topTci.k].word} · ${r.tciWords[r.persona.secondTci.k].word}</strong><br/>
+      • 잘 쓰이는 무대: <strong>${r.top2[0].emoji} ${r.top2[0].word} · ${r.top2[1].emoji} ${r.top2[1].word}</strong>`;
+    }
+
+    if (t.includes('퍼센트') || t.includes('왜') || t.includes('근거')) {
+      if (isTeen) {
+        return `문과 <strong>${r.teenFits[0].pct}%</strong> · 이과 <strong>${r.teenFits[1].pct}%</strong> · 문이과 통합 <strong>${r.teenFits[2].pct}%</strong>는 사주 <strong>${sa.primaryEl}(${sa.elementPcts[sa.primaryEl]}%)</strong>, 점성 <strong>${sa.sun.sign}</strong>, TCI 7축, 적성 상위 <strong>${r.top2[0].emoji} ${r.top2[0].word}(${r.top2[0].score}%)</strong>를 합산한 결과예요.`;
+      }
+      return `<strong>${r.adultBest.emoji} ${r.adultBest.key}(${r.adultBest.fit}%)</strong> 등 방향별 수치는 자극추구(${r.tciScores.NS})·자율성(${r.tciScores.SD})·인내력(${r.tciScores.PS})·점검 감각(${r.tciScores.HA})과 사주 <strong>${sa.primaryEl}</strong>·점성 <strong>${sa.sun.el}</strong> 기운을 결합해 산출했어요.`;
+    }
+
+    if (t.includes('문과') || t.includes('이과') || t.includes('통합')) {
+      return `현재 기질상 <strong>${r.teenBest.emoji} ${r.teenBest.key}(${r.teenBest.pct}%)</strong>가 가장 편안하지만, 세 방향 모두 가능성이 열려 있어요. 특히 <strong>${r.top2[0].field}</strong>과 맞닿은 과목부터 가볍게 살펴보길 권해요.`;
+    }
+
+    if (t.includes('창업') || t.includes('이직') || t.includes('전환') || t.includes('산업')) {
+      const sorted = r.adultDirList.map(d => `<strong>${d.emoji} ${d.key} ${d.fit}%</strong>`).join(' · ');
+      return `기질 적합도 순서는 ${sorted} 입니다.<br/>${r.adultBest.key === '창업'
+        ? '작은 사이드 프로젝트로 먼저 시장 반응을 확인하는 방식이 기질과 잘 맞습니다.'
+        : '기존 강점을 60% 유지한 채 새로운 산업이나 역할로 40% 확장하는 방식이 에너지를 지켜 줍니다.'}`;
+    }
+
+    if (t.includes('실험') || t.includes('활동') || t.includes('이번 주')) {
+      return `이번 주에 해볼 작은 실험이에요:<br/>
+      1. <strong>${r.roleSuggestions.items[0]}</strong>의 실제 하루 일과 글 2개 읽어 보기<br/>
+      2. <strong>${r.top2[0].emoji} ${r.top2[0].word}</strong> 강점이 발휘되는 30분짜리 미니 작업 해보기<br/>
+      3. 끝나고 “피곤했는지 / 머리가 맑아졌는지” 한 줄만 적어 두기`;
+    }
+
+    if (t.includes('공통') || t.includes('사주') || t.includes('점성') || t.includes('tci')) {
+      return `사주(<strong>${sa.primaryElInfo.word}</strong>), 점성(<strong>${sa.sun.word}</strong>), TCI(<strong>${r.tciWords[r.persona.topTci.k].word}</strong>) 세 가지가 모두 <strong>${r.top2[0].emoji} ${r.top2[0].word} + ${r.top2[1].emoji} ${r.top2[1].word}</strong> 결을 가리키고 있어요.`;
+    }
+
+    return `현재 결과 기준으로 당신은 <strong>“${r.persona.oneLiner}”</strong> 결입니다. <strong>${r.roleSuggestions.items[0]}</strong>이나 <strong>${r.roleSuggestions.items[1]}</strong>처럼 이 기질을 그대로 쓰는 방향부터 가볍게 탐색해 보세요.`;
+  }
+
+  function handleQA(questionText) {
+    const q = questionText.trim();
+    if (!q) return;
+    state.qaLog.push({ role: 'user', html: escapeHtml(q) });
+    state.qaLog.push({ role: 'bot', html: answerQuestion(q) });
+    saveResultToLocal();
+    renderQA();
+  }
+
+  /* =====================================================================
+     8. GLOBAL EVENTS
+     ===================================================================== */
+
+  document.getElementById('qa-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = document.getElementById('qa-input');
+    handleQA(input.value);
+    input.value = '';
+  });
+
+  document.getElementById('btn-load-saved').addEventListener('click', loadSavedResult);
+  document.getElementById('btn-print-header').addEventListener('click', () => window.print());
+  document.getElementById('btn-back-step').addEventListener('click', () => goBack());
+
+  const resetModal = document.getElementById('reset-modal');
+  const openResetModal = () => {
+    if (state.step === 'welcome') return;
+    resetModal.classList.remove('hidden');
+    resetModal.classList.add('flex');
+  };
+  const closeResetModal = () => {
+    resetModal.classList.add('hidden');
+    resetModal.classList.remove('flex');
+  };
+
+  document.getElementById('btn-reset').addEventListener('click', openResetModal);
+  document.getElementById('btn-brand-home').addEventListener('click', openResetModal);
+  document.getElementById('summary-modal-close').addEventListener('click', closeSummaryModal);
+  const summaryModalEl = document.getElementById('summary-modal');
+  if (summaryModalEl) summaryModalEl.addEventListener('click', (e) => { if (e.target === summaryModalEl) closeSummaryModal(); });
+
+  document.getElementById('modal-cancel').addEventListener('click', closeResetModal);
+  document.getElementById('modal-confirm').addEventListener('click', () => {
+    closeResetModal();
+    if (stepAdvanceTimer) { clearTimeout(stepAdvanceTimer); stepAdvanceTimer = null; }
+    destroyCharts();
+    resetTheme();
+    state = INITIAL_STATE();
+    renderStep();
+    forceScrollTop();
+  });
+
+  window.addEventListener('beforeprint', () => {
+    Object.values(chartInstances).forEach(c => { try { c.resize(); } catch (e) {} });
+  });
+
+  renderStep();
+})();
+</script>
+</body>
+</html>
