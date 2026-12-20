@@ -1870,12 +1870,12 @@
     if (state.step === 'welcome') {
       active.innerHTML = `
         <div class="kb-card p-7 sm:p-10 fade-up">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               ${buildGyeolLogoMarkSVG('w-8 h-8')}
               <span class="text-[15px] font-extrabold tracking-tight text-[#3E2C23]">결 · Gyeol</span>
             </div>
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2E9DF] text-[#5C4332] text-xs font-extrabold">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2E9DF] text-[#5C4332] text-xs font-extrabold whitespace-nowrap">
               <span class="w-2 h-2 rounded-full bg-[#C6A987]"></span>
               비로그인 · 약 8분 · PDF 리포트
             </div>
@@ -1895,7 +1895,7 @@
             현재 시기에 어울리는 선택지와 근거를 정리해 드립니다.
           </p>
 
-          <div class="mt-8 flex items-center justify-center gap-2">
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2">
             <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#F1F5EE;">🌿</span>
             <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#FAF1EC;">🔥</span>
             <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base" style="background:#F8F0E7;">⛰️</span>
