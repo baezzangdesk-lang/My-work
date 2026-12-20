@@ -138,6 +138,81 @@
       letter-spacing: -0.01em;
     }
 
+    /* Birth date numeric inputs (year / month / day) */
+    .birth-date-group {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .birth-field {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+      height: 56px;
+      padding: 0 8px 0 10px;
+      border-radius: 18px;
+      background: #F5F0EA;
+      box-shadow: inset 0 0 0 1.5px transparent;
+      transition: background .15s ease, box-shadow .15s ease;
+    }
+    .birth-field:focus-within {
+      background: #FFFFFF;
+      box-shadow: inset 0 0 0 2px #C6A987;
+    }
+    .birth-field.has-error {
+      background: #FDF3F0;
+      box-shadow: inset 0 0 0 2px #C56B55;
+    }
+    .birth-field-year { flex: 1.45 1 0; }
+    .birth-field-md { flex: 1 1 0; }
+    .birth-input {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: #3E2C23;
+      font-size: 19px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      -webkit-appearance: none;
+      appearance: none;
+      padding: 0;
+      line-height: 1.2;
+    }
+    .birth-input::placeholder {
+      color: #A19285;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    .birth-unit {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #7B6B5F;
+      padding-bottom: 1px;
+    }
+    .birth-error {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #B4533F;
+      line-height: 1.45;
+    }
+    .birth-error[hidden] { display: none; }
+    .birth-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8C7D71;
+      line-height: 1.45;
+    }
+
     /* Likert 1~5 big tap buttons */
     .likert-btn {
       width: 100%;
@@ -2040,6 +2115,10 @@
     }
 
     if (state.step === 'birth') {
+      const initParts = (() => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(state.birth.date || ''));
+        return m ? { y: m[1], m: m[2], d: m[3] } : { y: '', m: '', d: '' };
+      })();
       active.innerHTML = `
         <div class="kb-card p-6 sm:p-8 fade-up space-y-5">
           <div>
@@ -2050,9 +2129,23 @@
 
           <div class="grid sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-[#3E2C23] mb-2">생년월일 (양력 기준) <span style="color:#C56B55;">*</span></label>
-              <input id="birth-date" type="date" value="${escapeHtml(state.birth.date || '1998-05-15')}" max="2020-12-31" min="1940-01-01"
-                class="w-full text-sm font-semibold px-4 py-3.5 rounded-2xl bg-[#F5F0EA] border-0 focus:outline-none focus:ring-2 focus:ring-[#C6A987]" />
+              <label for="birth-year" class="block text-xs font-bold text-[#3E2C23] mb-2">생년월일 (양력 기준) <span style="color:#C56B55;">*</span></label>
+              <div id="birth-date-group" class="birth-date-group" role="group" aria-label="생년월일 숫자 입력">
+                <div class="birth-field birth-field-year">
+                  <input id="birth-year" class="birth-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="bday-year" value="${escapeHtml(initParts.y)}" placeholder="예: 1987" aria-label="출생 연도 4자리" aria-describedby="birth-date-error" />
+                  <span class="birth-unit">년</span>
+                </div>
+                <div class="birth-field birth-field-md">
+                  <input id="birth-month" class="birth-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="bday-month" value="${escapeHtml(initParts.m)}" placeholder="01" aria-label="태어난 월" aria-describedby="birth-date-error" />
+                  <span class="birth-unit">월</span>
+                </div>
+                <div class="birth-field birth-field-md">
+                  <input id="birth-day" class="birth-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="bday-day" value="${escapeHtml(initParts.d)}" placeholder="17" aria-label="태어난 일" aria-describedby="birth-date-error" />
+                  <span class="birth-unit">일</span>
+                </div>
+              </div>
+              <p id="birth-date-error" class="birth-error" role="alert" aria-live="polite" hidden></p>
+              <p class="birth-hint">숫자만 입력하면 돼요. 월·일은 한 자리로 입력해도 인식돼요.</p>
             </div>
             <div>
               <label class="block text-xs font-bold text-[#3E2C23] mb-2">태어난 시간 (선택)</label>
@@ -2107,10 +2200,132 @@
         timeInput.disabled = chk.checked;
         if (chk.checked) timeInput.value = '';
       });
+
+      /* 생년월일 숫자 직접 입력: 연 4자리 / 월 2자리 / 일 2자리 */
+      const yEl = document.getElementById('birth-year');
+      const mEl = document.getElementById('birth-month');
+      const dEl = document.getElementById('birth-day');
+      const dateErr = document.getElementById('birth-date-error');
+      const onlyDigits = (v) => String(v || '').replace(/[^0-9]/g, '');
+      const pad2 = (v) => String(v).padStart(2, '0');
+      const setBirthError = (msg, field) => {
+        [yEl, mEl, dEl].forEach(el => { const f = el.closest('.birth-field'); if (f) f.classList.remove('has-error'); });
+        if (msg) {
+          dateErr.textContent = msg;
+          dateErr.hidden = false;
+          if (field) { const f = field.closest('.birth-field'); if (f) f.classList.add('has-error'); }
+        } else {
+          dateErr.textContent = '';
+          dateErr.hidden = true;
+        }
+      };
+      const validateBirthDate = () => {
+        const yRaw = onlyDigits(yEl.value), mRaw = onlyDigits(mEl.value), dRaw = onlyDigits(dEl.value);
+        if (!yRaw && !mRaw && !dRaw) return { ok: false, msg: '생년월일을 입력해 주세요.', field: yEl };
+        if (yRaw.length < 4) return { ok: false, msg: '출생 연도 4자리를 입력해 주세요.', field: yEl };
+        const y = Number(yRaw);
+        if (y < 1920 || y > 2026) return { ok: false, msg: '출생 연도는 1920~2026년 사이로 입력해 주세요.', field: yEl };
+        if (!mRaw) return { ok: false, msg: '태어난 월을 입력해 주세요.', field: mEl };
+        const m = Number(mRaw);
+        if (m < 1 || m > 12) return { ok: false, msg: '태어난 월은 1~12 사이로 입력해 주세요.', field: mEl };
+        if (!dRaw) return { ok: false, msg: '태어난 일을 입력해 주세요.', field: dEl };
+        const d = Number(dRaw);
+        const maxDay = new Date(y, m, 0).getDate();
+        if (d < 1) return { ok: false, msg: `태어난 일은 1~${maxDay} 사이로 입력해 주세요.`, field: dEl };
+        if (d > maxDay) {
+          const msg = (m === 2 && d === 29) ? `${y}년은 윤년이 아니어서 2월 29일이 없어요.` : `${y}년 ${m}월은 ${maxDay}일까지예요.`;
+          return { ok: false, msg, field: dEl };
+        }
+        const iso = `${y}-${pad2(m)}-${pad2(d)}`;
+        const now = new Date();
+        const todayIso = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+        if (iso > todayIso) return { ok: false, msg: '오늘 이후 날짜는 생년월일로 입력할 수 없어요.', field: yEl };
+        return { ok: true, iso };
+      };
+      const syncBirthState = () => {
+        const v = validateBirthDate();
+        state.birth.date = v.ok ? v.iso : '';
+        return v;
+      };
+      const fieldBlurCheck = (el) => {
+        const yRaw = onlyDigits(yEl.value), mRaw = onlyDigits(mEl.value), dRaw = onlyDigits(dEl.value);
+        if (el === yEl && yRaw.length === 4) {
+          const y = Number(yRaw);
+          if (y < 1920 || y > 2026) { setBirthError('출생 연도는 1920~2026년 사이로 입력해 주세요.', yEl); return; }
+        }
+        if (el === mEl && mRaw) {
+          const m = Number(mRaw);
+          if (m < 1 || m > 12) { setBirthError('태어난 월은 1~12 사이로 입력해 주세요.', mEl); return; }
+        }
+        if (el === dEl && dRaw) {
+          const d = Number(dRaw);
+          if (yRaw.length === 4 && mRaw && Number(mRaw) >= 1 && Number(mRaw) <= 12) {
+            const y = Number(yRaw), m = Number(mRaw);
+            const maxDay = new Date(y, m, 0).getDate();
+            if (d < 1) { setBirthError(`태어난 일은 1~${maxDay} 사이로 입력해 주세요.`, dEl); return; }
+            if (d > maxDay) {
+              setBirthError((m === 2 && d === 29) ? `${y}년은 윤년이 아니어서 2월 29일이 없어요.` : `${y}년 ${m}월은 ${maxDay}일까지예요.`, dEl);
+              return;
+            }
+          } else if (d < 1) {
+            setBirthError('태어난 일은 1일부터 입력할 수 있어요.', dEl);
+            return;
+          }
+        }
+        syncBirthState();
+      };
+      [yEl, mEl, dEl].forEach(el => {
+        const isYear = el === yEl;
+        el.addEventListener('focus', () => { try { el.select(); } catch (e) {} });
+        el.addEventListener('input', () => {
+          const clean = onlyDigits(el.value).slice(0, isYear ? 4 : 2);
+          if (el.value !== clean) el.value = clean;
+          setBirthError('');
+          syncBirthState();
+          if (isYear && clean.length === 4) {
+            if (!mEl.value) mEl.focus();
+            else if (!dEl.value) dEl.focus();
+          } else if (el === mEl && clean.length === 2) {
+            dEl.focus();
+          } else if (el === mEl && clean.length === 1 && Number(clean) >= 2) {
+            el.value = '0' + clean;
+            syncBirthState();
+            dEl.focus();
+          }
+        });
+        el.addEventListener('blur', () => {
+          if (!isYear && el.value.length === 1) el.value = '0' + el.value;
+          fieldBlurCheck(el);
+        });
+        el.addEventListener('paste', (e) => {
+          const cd = e.clipboardData || window.clipboardData;
+          const txt = cd && cd.getData ? cd.getData('text') : '';
+          const digits = onlyDigits(txt);
+          if (digits.length === 8) {
+            e.preventDefault();
+            yEl.value = digits.slice(0, 4);
+            mEl.value = digits.slice(4, 6);
+            dEl.value = digits.slice(6, 8);
+            setBirthError('');
+            syncBirthState();
+            dEl.focus();
+          }
+        });
+      });
+
       document.getElementById('btn-birth-next').addEventListener('click', () => {
-        const dt = document.getElementById('birth-date').value;
-        if (!dt) { showToast('생년월일을 입력해 주세요.', 'warn'); return; }
-        state.birth.date = dt;
+        if (mEl.value.length === 1) mEl.value = '0' + mEl.value;
+        if (dEl.value.length === 1) dEl.value = '0' + dEl.value;
+        const v = validateBirthDate();
+        if (!v.ok) {
+          syncBirthState();
+          setBirthError(v.msg, v.field);
+          if (v.field) v.field.focus();
+          showToast(v.msg, 'warn');
+          return;
+        }
+        setBirthError('');
+        state.birth.date = v.iso;
         state.birth.timeUnknown = chk.checked;
         state.birth.time = chk.checked ? '' : timeInput.value;
         state.birth.overrideElement = document.getElementById('ov-el').value;
