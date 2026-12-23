@@ -3570,7 +3570,14 @@
       if (!r) return;
       const role = (r.roleSuggestions.items || [])[0] || getResultTypeName(r);
       const text = `${role}\n${getResultCoreLine(r)}\n\n${buildShareSummaryText(r)}`;
-      const p = navigator.share({ title: '결 · 기질 진로 나침반 결과', text, url: location.href });
+      let shareUrl = '';
+      try {
+        const href = (typeof location !== 'undefined' && location) ? String(location.href || '') : '';
+        if (/^https?:\/\//i.test(href)) shareUrl = href;
+      } catch (e) { shareUrl = ''; }
+      const sharePayload = { title: '결 · 기질 진로 나침반 결과', text };
+      if (shareUrl) sharePayload.url = shareUrl;
+      const p = navigator.share(sharePayload);
       if (p && typeof p.then === 'function') {
         p.catch(err => {
           if (err && err.name === 'AbortError') return;
