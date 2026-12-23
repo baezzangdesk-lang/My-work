@@ -584,7 +584,7 @@
   </div>
 
   <!-- Result Summary Copy Fallback Modal (클립보드 API가 막힌 화면에서 길게 눌러 복사) -->
-  <div id="summary-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center px-4" style="background: rgba(62, 44, 35, 0.45);" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+  <div id="summary-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center px-4" style="z-index: 60; background: rgba(62, 44, 35, 0.45);" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
     <div class="bg-white rounded-[28px] max-w-sm w-full p-6 shadow-2xl">
       <h3 id="summary-modal-title" class="text-lg font-extrabold text-[#3E2C23] mb-1.5">결과 요약을 복사해 주세요</h3>
       <p class="text-sm text-[#7B6B5F] leading-relaxed mb-3">이 화면에서는 자동 복사가 막혀 있을 수 있어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 카톡에 붙여넣어 주세요.</p>
@@ -595,8 +595,8 @@
     </div>
   </div>
   <!-- Result Card Image Long-press Save Modal (Android / 카톡·인앱 브라우저용 PNG 미리보기) -->
-  <div id="card-image-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto px-4 py-6" style="background: rgba(62, 44, 35, 0.55);" role="dialog" aria-modal="true" aria-labelledby="card-image-modal-title">
-    <div class="bg-white rounded-[28px] max-w-sm w-full p-5 shadow-2xl my-auto">
+  <div id="card-image-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto px-4 py-4" style="background: rgba(62, 44, 35, 0.55);" role="dialog" aria-modal="true" aria-labelledby="card-image-modal-title">
+    <div class="bg-white rounded-[28px] max-w-sm w-full p-5 shadow-2xl" style="margin-top:auto;margin-bottom:auto;">
       <h3 id="card-image-modal-title" class="text-lg font-extrabold text-[#3E2C23] mb-1">결과 카드 이미지</h3>
       <p id="card-image-modal-help" class="text-[13px] text-[#7B6B5F] leading-relaxed mb-3">이미지를 길게 눌러 저장하거나 카톡으로 보내세요.</p>
       <div class="rounded-2xl overflow-hidden bg-[#F5F0EA] border border-[#E4D9CD]">
