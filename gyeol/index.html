@@ -3634,6 +3634,154 @@
     } catch (e) {}
   }
 
+  // HTML 태그를 떼어 시트용 일반 텍스트로 정리한다.
+  function stripHtmlToText(value) {
+    return String(value == null ? '' : value)
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<[^>]*>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/[ \t]+/g, ' ')
+      .trim();
+  }
+
+  function buildElementDistributionText(sa) {
+    if (!sa || !sa.elementPcts) return '';
+    return ['목', '화', '토', '금', '수'].map(elKey => {
+      const pct = sa.elementPcts[elKey] != null ? sa.elementPcts[elKey] : 0;
+      const cnt = sa.elementCounts && sa.elementCounts[elKey] != null ? sa.elementCounts[elKey] : 0;
+      return `${elKey} ${pct}%(${cnt}자)`;
+    }).join(' · ');
+  }
+
+  // 결과 화면 전체를 시트 '리포트 전문' 열에 저장할 한 편의 텍스트로 묶는다.
+  function buildFullReportText(r) {
+    try {
+      if (!r) return '';
+      const sa = r.sajuAstro || {};
+      const isTeen = state.audience === 'teen';
+      const roles = (r.roleSuggestions && r.roleSuggestions.items) || [];
+      const lines = [];
+      const age = computeAgeFromBirthDate(state.birth && state.birth.date);
+
+      lines.push('[결(Gyeol) 진로·기질 리포트 전문]');
+      lines.push(`발행일: ${r.generatedAt || ''}`);
+      let targetLine = `대상: ${isTeen ? '청소년' : '성인'}`;
+      if (isTeen) {
+        if (state.teenPref) targetLine += ` · 사전 계열 방향: ${state.teenPref}`;
+      } else {
+        if (state.adultStatus) targetLine += ` · 현재 상태: ${state.adultStatus}`;
+        if (state.adultGoal) targetLine += ` · 희망 방향: ${state.adultGoal}`;
+        if (state.adultGoal && state.adultGoal !== '탐색' && r.selectedGoalFit) targetLine += ` (기질 적합도 ${r.selectedGoalFit}%)`;
+        if (state.adultGoalNote) targetLine += ` · 메모: ${state.adultGoalNote}`;
+      }
+      if (age !== '') targetLine += ` · 나이: 만 ${age}세`;
+      lines.push(targetLine);
+      lines.push('');
+
+      lines.push('■ 핵심 결론');
+      lines.push(`추천 직업: ${roles[0] || ''}${roles[1] ? ' / ' + roles[1] : ''}`);
+      lines.push(`기질 유형: ${getResultTypeName(r)}`);
+      lines.push(`한 줄 결론: ${getResultCoreLine(r)}`);
+      if (r.persona) {
+        lines.push(`캐릭터 정의: “${stripHtmlToText(r.persona.oneLiner)}”`);
+        if (r.persona.caption) lines.push(stripHtmlToText(r.persona.caption));
+        if (r.persona.shortTag) lines.push(`키 태그: ${r.persona.shortTag}`);
+      }
+      if (r.keyWords && r.keyWords.length) lines.push(`핵심 키워드: ${r.keyWords.join(', ')}`);
+      lines.push('');
+
+      lines.push('■ 추천 직업 전체');
+      roles.forEach((it, i) => lines.push(`${i + 1}. ${it}`));
+      lines.push('');
+      lines.push('■ 추천 직업 TOP 2 상세 (RIASEC)');
+      (r.top2 || []).forEach((t, i) => {
+        const job = roles[i] || `${t.persona} · ${t.word}`;
+        lines.push(`${i + 1}. ${job} — ${t.emoji || ''} ${t.name || ''} (${t.word || ''}) ${t.score}%`);
+        if (t.desc) lines.push(`   ${t.desc}`);
+        if (t.field) lines.push(`   연결 분야: ${t.field}`);
+      });
+      lines.push('');
+
+      lines.push('■ 사주·오행');
+      lines.push(`일간: ${sa.dayMaster || ''}${sa.dayMasterHanja ? '(' + sa.dayMasterHanja + ')' : ''} · 중심 오행: ${sa.primaryEl || ''}${sa.elementPcts && sa.elementPcts[sa.primaryEl] != null ? ' (' + sa.elementPcts[sa.primaryEl] + '%)' : ''}`);
+      lines.push(`오행 비율: ${buildElementDistributionText(sa)}`);
+      if (sa.primaryElInfo) lines.push(`풍부한 오행(${sa.primaryEl || ''}): ${stripHtmlToText(sa.primaryElInfo.desc)} 추천: ${sa.primaryElInfo.jobs || ''}`);
+      if (sa.lightestElInfo) lines.push(`채우면 좋은 오행(${sa.lightestEl || ''}): ${stripHtmlToText(sa.lightestElInfo.fillTip)}`);
+      if (sa.dayMasterDesc) lines.push(`핵심 일간 설명: ${stripHtmlToText(sa.dayMasterDesc)}`);
+      if (sa.monthBranch) lines.push(`월지: ${sa.monthBranch}(${sa.monthBranchEl || ''}) — ${stripHtmlToText(sa.monthBranchTrait || '')}`);
+      lines.push('');
+
+      lines.push('■ 점성 차트');
+      if (sa.sun) lines.push(`태양: ${sa.sun.sym || ''} ${sa.sun.sign || ''} (${sa.sun.el || ''}·${sa.sun.mode || ''}) · ${sa.sun.word || ''} — ${stripHtmlToText(sa.sun.desc || '')}`);
+      if (sa.astroElInfo) lines.push(`4원소(${sa.sun && sa.sun.el ? sa.sun.el : ''}): ${stripHtmlToText(sa.astroElInfo.desc || '')}`);
+      if (sa.astroModeInfo) lines.push(`3양식(${sa.astroModeInfo.label || ''}): ${stripHtmlToText(sa.astroModeInfo.desc || '')}`);
+      if (sa.moon) lines.push(`달: ${sa.moon.sym || ''} ${sa.moon.sign || ''} (${sa.moon.word || ''}) — ${stripHtmlToText(sa.moon.desc || '')}`);
+      if (sa.rising) lines.push(`상승궁: ${sa.rising.sym || ''} ${sa.rising.sign || ''} (${sa.rising.word || ''}) — ${stripHtmlToText(sa.rising.desc || '')}`);
+      lines.push('');
+
+      lines.push('■ TCI 기질 점수 (0~100)');
+      ['NS', 'HA', 'RD', 'PS', 'SD', 'CO', 'ST'].forEach(k => {
+        if (!r.tciScores || r.tciScores[k] == null) return;
+        const meta = TCI_META[k] || {};
+        const word = (r.tciWords && r.tciWords[k]) || {};
+        lines.push(`- ${meta.name || k} ${r.tciScores[k]}점 · ${word.word || ''} — ${stripHtmlToText(word.desc || '')}`);
+      });
+      lines.push('');
+
+      lines.push('■ RIASEC 진로적성 점수');
+      ['R', 'I', 'A', 'S', 'E', 'C'].forEach(k => {
+        if (!r.riasecScores || r.riasecScores[k] == null) return;
+        const meta = RIASEC_META[k] || {};
+        lines.push(`- ${meta.name || k} ${r.riasecScores[k]}% · ${meta.word || ''}`);
+      });
+      lines.push('');
+
+      lines.push('■ 기질이 자연스럽게 살아나는 환경 (강점)');
+      ((r.envFit && r.envFit.good) || []).forEach(g => lines.push(`- ${stripHtmlToText(g)}`));
+      lines.push('');
+      lines.push('■ 에너지를 아끼기 위한 작은 기준 (주의점)');
+      ((r.envFit && r.envFit.care) || []).forEach(c => lines.push(`- ${stripHtmlToText(c)}`));
+
+      if (r.ahaInsights && r.ahaInsights.length) {
+        lines.push('');
+        lines.push('■ 기질의 작동 방식');
+        r.ahaInsights.forEach(c => {
+          lines.push(`[${stripHtmlToText(c.tag)}] ${stripHtmlToText(c.title)}`);
+          lines.push(stripHtmlToText(c.body));
+        });
+      }
+
+      lines.push('');
+      if (isTeen && r.teenFits) {
+        lines.push('■ 문과·이과·문이과 통합 비율');
+        r.teenFits.forEach(f => lines.push(`- ${f.emoji || ''} ${f.key} ${f.pct}% — ${f.desc || ''}`));
+        if (r.teenBest) lines.push(`가장 편안한 흐름: ${r.teenBest.key}`);
+      } else if (!isTeen && r.adultDirList) {
+        lines.push('■ 방향별 기질 적합도');
+        r.adultDirList.forEach(d => lines.push(`- ${d.emoji || ''} ${d.key} ${d.fit}%`));
+        if (r.adultBest) lines.push(`가장 자연스러운 흐름: ${r.adultBest.key} (${r.adultBest.fit}%)`);
+        if (state.adultGoal && state.adultGoal !== '탐색' && r.selectedGoalFit) lines.push(`희망 방향(${state.adultGoal}) 적합도: ${r.selectedGoalFit}%`);
+      }
+
+      if (state.adultGoalNote) {
+        lines.push('');
+        lines.push('■ 응답자 메모');
+        lines.push(state.adultGoalNote);
+      }
+
+      let text = lines.join('\n');
+      if (text.length > 44000) text = text.slice(0, 43900) + '\n…(이하 생략)';
+      return text;
+    } catch (e) {
+      return '';
+    }
+  }
+
   // COLLECTION_ENDPOINT가 비어 있으면 아무것도 하지 않는다. (Google Sheets Apps Script Hook)
   function sendCollectionIfEnabled() {
     if (!COLLECTION_ENDPOINT) return;
@@ -3642,6 +3790,7 @@
       if (!r) return;
       const sa = r.sajuAstro;
       if (!state.sessionId) state.sessionId = generateSessionId();
+      const roles = (r.roleSuggestions && r.roleSuggestions.items) || [];
       const payload = {
         action: 'submit',
         sessionId: state.sessionId,
@@ -3654,6 +3803,14 @@
         topJob2: `${r.top2[1].persona} · ${r.top2[1].word}`,
         tciScores: r.tciScores,
         riasecScores: r.riasecScores,
+        statusOrPref: state.audience === 'teen' ? (state.teenPref || '') : (state.adultStatus || ''),
+        goal: state.audience === 'teen' ? '' : [state.adultGoal, state.adultGoalNote].filter(Boolean).join(' · '),
+        elementDistribution: buildElementDistributionText(sa),
+        topRolesAll: roles.join(' / '),
+        coreLine: getResultCoreLine(r),
+        strengths: ((r.envFit && r.envFit.good) || []).join(' / '),
+        cautions: ((r.envFit && r.envFit.care) || []).join(' / '),
+        fullReportText: buildFullReportText(r),
       };
       postCollectionPayload(payload);
     } catch (e) {}
