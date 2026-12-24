@@ -949,6 +949,7 @@
     chatLog: [],
     qaLog: [],
     sessionId: '',
+    reportEmail: '',
     result: null,
   });
 
@@ -1138,6 +1139,7 @@
         tciAnswers: state.tciAnswers,
         riasecAnswers: state.riasecAnswers,
         sessionId: state.sessionId,
+        reportEmail: state.reportEmail,
         result: state.result,
         qaLog: state.qaLog,
       }));
@@ -2935,6 +2937,36 @@
         </div>
       </div>
 
+      <!-- DEEP REPORT EMAIL CARD -->
+      <section id="report-email-card" class="no-print rounded-[28px] p-5 sm:p-6 space-y-4 fade-up" style="background: linear-gradient(180deg, #FDFBF7 0%, #F6EFE4 100%); box-shadow: 0 10px 28px rgba(62, 44, 35, 0.08), inset 0 0 0 1.5px #E5D4C0;">
+        <div class="text-center">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3E2C23] text-[#E7D3B8] text-[11px] font-extrabold">10쪽 심화 리포트 · 이메일 받기</span>
+          <h2 class="mt-2.5 text-base sm:text-lg font-extrabold text-[#3E2C23]">10쪽 심화 리포트 받을 이메일 <span class="text-[12px] font-bold text-[#7B6B5F]">(선택)</span></h2>
+          <p class="text-xs text-[#6B5748] mt-1 leading-relaxed">심화 리포트를 받아 볼 이메일을 미리 적어 두세요. 지금은 저장만 되고, 결제 확인 후 AI 맞춤 10쪽 리포트를 이 주소로 보내 드려요.</p>
+        </div>
+
+        <form id="report-email-form" class="space-y-3" novalidate>
+          <div>
+            <label for="report-email-input" class="block text-xs font-extrabold text-[#3E2C23] mb-1.5">이메일 주소 (발송용)</label>
+            <input
+              id="report-email-input"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              maxlength="120"
+              placeholder="예: name@example.com"
+              class="w-full text-sm px-4 py-3.5 rounded-2xl bg-white text-[#3E2C23] border-0 focus:outline-none focus:ring-2 focus:ring-[#C6A987] placeholder:text-[#A19285]"
+              style="box-shadow: inset 0 0 0 1.5px #E5D4C0;"
+            />
+          </div>
+          <button id="btn-save-report-email" type="submit" class="btn-yellow w-full px-6 py-3.5 text-sm">
+            이메일 저장하기
+          </button>
+          <p id="report-email-status" class="hidden text-xs font-bold text-center text-[#4E7A4E] leading-relaxed"></p>
+        </form>
+        <p class="text-[11px] text-[#8A7C70] leading-relaxed text-center">이메일은 리포트 발송에만 사용하고, 익명 검사 응답과 따로 보관해요.</p>
+      </section>
+
       <!-- REVIEW & DISCOUNT CODE CARD -->
       <section id="review-discount-card" class="no-print rounded-[28px] p-5 sm:p-6 space-y-4 fade-up" style="background: linear-gradient(180deg, #FBF6F0 0%, #F2E7DA 100%); box-shadow: 0 10px 28px rgba(62, 44, 35, 0.08), inset 0 0 0 1.5px #E5D4C0;">
         <div class="text-center">
@@ -2994,6 +3026,7 @@
     box.querySelectorAll('[data-share-card]').forEach(btn => btn.addEventListener('click', saveOrShareResultCard));
     box.querySelectorAll('[data-copy-summary]').forEach(btn => btn.addEventListener('click', copySummaryToClipboard));
     bindReviewDiscountCard(r);
+    bindReportEmailCard();
 
     const qaBtn = document.getElementById('btn-hero-qa');
     if (qaBtn) qaBtn.addEventListener('click', () => {
@@ -4275,6 +4308,49 @@
       form.classList.add('hidden');
       resultBox.classList.remove('hidden');
       showToast('후기 감사합니다! 할인 코드가 공개됐어요.');
+    });
+  }
+
+  function isValidEmailAddress(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
+  }
+
+  // 결과 화면에서 입력한 '10쪽 심화 리포트 받을 이메일'을 같은 sessionId 행에 기록한다(발송은 결제 확인 후).
+  function sendReportEmail(email) {
+    if (!COLLECTION_ENDPOINT) return;
+    try {
+      if (!state.sessionId) state.sessionId = generateSessionId();
+      postCollectionPayload({
+        action: 'email',
+        sessionId: state.sessionId,
+        email: email,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (e) {}
+  }
+
+  function bindReportEmailCard() {
+    const form = document.getElementById('report-email-form');
+    const input = document.getElementById('report-email-input');
+    const status = document.getElementById('report-email-status');
+    if (!form || !input) return;
+    if (state.reportEmail) input.value = state.reportEmail;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = String(input.value || '').trim();
+      if (!isValidEmailAddress(email)) {
+        showToast('이메일 주소를 정확히 입력해 주세요.', 'warn');
+        if (input.focus) input.focus();
+        return;
+      }
+      state.reportEmail = email;
+      saveResultToLocal();
+      sendReportEmail(email);
+      if (status) {
+        status.textContent = email + ' 로 저장했어요. 결제 확인 후 10쪽 리포트를 이 주소로 보내 드려요.';
+        status.classList.remove('hidden');
+      }
+      showToast('이메일을 저장했어요.');
     });
   }
 
