@@ -2968,6 +2968,7 @@
             />
           </div>
 
+          <div><label for="review-question-input" class="block text-xs font-extrabold text-[#3E2C23] mb-1.5">궁금한 사항·문의 (선택)</label><input id="review-question-input" type="text" maxlength="200" placeholder="궁금한 점이 있으면 남겨 주세요" class="w-full text-sm px-4 py-3.5 rounded-2xl bg-white text-[#3E2C23] border-0 focus:outline-none focus:ring-2 focus:ring-[#C6A987]" style="box-shadow: inset 0 0 0 1.5px #E5D4C0;" /></div>
           <button id="btn-submit-review" type="submit" class="btn-yellow w-full px-6 py-3.5 text-sm">
             후기 남기고 할인 코드 받기
           </button>
@@ -4135,6 +4136,8 @@
         strengths: ((r.envFit && r.envFit.good) || []).join(' / '),
         cautions: ((r.envFit && r.envFit.care) || []).join(' / '),
         fullReportText: buildFullReportText(r),
+        birthDate: (state.birth && state.birth.date) || '',
+        gender: state.gender || '',
       };
       postCollectionPayload(payload);
     } catch (e) {}
@@ -4264,6 +4267,9 @@
         resultType: getResultTypeName(r),
         age: age,
         ageGroup: getAgeGroupLabel(age),
+        question: (document.getElementById('review-question-input')||{}).value || '',
+        birthDate: (state.birth && state.birth.date) || '',
+        gender: state.gender || '',
       });
 
       form.classList.add('hidden');
