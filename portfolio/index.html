@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<link rel="icon" href="data:,">
+<title>Yuna Bae — Brand Content Strategy</title>
+<meta name="description" content="Yuna Bae — Brand content strategy, from broadcast to commerce. CJ ENM PD (2012–2019), LG Electronics commerce content (2021–2025).">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:only light;
+  --ink:#111; --sub:#424245; --line:#e5e5e5; --bg:#fff; --soft:#f5f5f7;
+  --point:#8AFF00; --black:#000;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#fff}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Pretendard Variable",Pretendard,"Helvetica Neue",Arial,sans-serif;
+  color:#111;background:#fff;-webkit-font-smoothing:antialiased;
+  letter-spacing:-.01em;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+img,video{display:block;max-width:100%}
+html[lang=ko] body{word-break:keep-all}
+a{color:inherit;text-decoration:none}
+main{background:#fff;color:#111}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:#fff;backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}
+.top-in{display:flex;align-items:center;gap:18px;height:54px}
+.logo{color:#111;font-weight:700;font-size:15px;letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--point)}
+nav{display:flex;gap:20px;margin-left:auto;font-size:13.5px;color:#333}
+nav a{padding:10px 2px}
+nav a:hover{color:#000}
+.lang{display:flex;border:1px solid #d6d6d6;border-radius:999px;overflow:hidden;flex:none}
+.lang button{appearance:none;border:0;background:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:8px 13px;min-height:36px;cursor:pointer;color:#555}
+.lang button.on{background:#111;color:#fff}
+@media(max-width:560px){nav{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{padding-top:64px;padding-bottom:56px;background:#fff;color:#111}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#111;margin-bottom:18px}
+h1{color:#111;font-size:clamp(28px,4.6vw,46px);line-height:1.15;font-weight:700;letter-spacing:-.02em;max-width:15em}
+h1 i{font-style:normal;color:var(--point)}
+.lede{margin-top:22px;font-size:clamp(17px,2.4vw,21px);color:var(--sub);max-width:34em;line-height:1.55}
+.hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:44px;align-items:center}
+.hero-photo{position:relative;max-width:320px;width:100%;justify-self:end}
+.hero-photo img{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:center 20%;border-radius:var(--r)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:7px;background:#000;color:#fff;font-size:15px;font-weight:600;padding:13px 24px;border-radius:999px;min-height:48px}
+.btn.ghost{background:#000;color:#fff;border:1px solid #000}
+.btn:active{transform:scale(.98)}
+@media(max-width:760px){.hero{padding-top:44px;padding-bottom:40px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-photo{max-width:240px;justify-self:center;margin:0 auto}.hero-photo img{max-width:240px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%}}
+
+/* stats */
+.stats{background:#fff;color:#111;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 18px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;color:#111;font-size:clamp(26px,4.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.stat b i{font-style:normal;color:#111}
+.stat span{display:block;margin-top:6px;font-size:13px;color:var(--sub);line-height:1.45}
+@media(max-width:760px){.stats-in{grid-template-columns:1fr 1fr}.stat{padding:20px 14px}.stat:nth-child(odd){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* sections */
+section.wrap{padding-top:104px;padding-bottom:8px}
+@media(max-width:760px){section.wrap{padding-top:76px}}
+.sec-head{margin-bottom:34px}
+.sec-head .no{display:inline-block;font-size:13px;font-weight:700;color:#111;letter-spacing:.12em;border-bottom:3px solid var(--point);padding-bottom:3px}
+h2{color:#111;font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-top:8px}
+h2 i{font-style:normal;color:var(--point)}
+.sec-sub{margin-top:12px;color:var(--sub);font-size:16.5px;max-width:38em}
+
+/* capability */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cap{background:var(--soft);border-radius:var(--r);padding:28px 24px 30px}
+.cap .n{font-size:13px;font-weight:700;color:#111}
+.cap h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:12px 0 10px;line-height:1.3}
+.cap p{font-size:14.5px;color:var(--sub);line-height:1.6}
+@media(max-width:760px){.caps{grid-template-columns:1fr}}
+
+/* work */
+.org{background:var(--soft);color:#111;border-radius:24px;padding:30px 28px 28px;margin:64px 0 6px}
+.sec-head+.org{margin-top:0}
+.org+.case{border-top:0}
+.org h3{display:flex;align-items:center;gap:16px;font-size:clamp(32px,5.6vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.05;color:#111}
+.org-logo{height:48px;width:auto;flex:none}
+.org .period{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:16px}
+.org .period .when{color:var(--sub);font-weight:600;font-size:15px}
+.org .period .title{font-weight:700;font-size:16px;color:#111}
+.org .role{margin-top:8px;font-size:15px;color:var(--sub);line-height:1.6}
+@media(max-width:560px){.org{padding:24px 20px 22px}.org-logo{height:38px}.org h3{gap:12px}}
+.mini .go{margin-top:8px;padding:6px 12px;min-height:34px;font-size:12.5px}
+.result-row{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.result-row .go{margin-top:0}
+
+.case{padding:36px 0;border-top:1px solid var(--line)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.case-grid.flip>.case-media{order:2}
+.case-media img,.case-media video{width:100%;border-radius:var(--r);background:var(--soft)}
+.case-media img{aspect-ratio:16/10;object-fit:cover}
+.case-media.tall video{aspect-ratio:4/4.6;object-fit:cover}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#111}
+.case h4{font-size:clamp(24px,3.6vw,32px);font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:10px 0 12px}
+.case p{color:var(--sub);font-size:15.5px;line-height:1.65}
+.case p+p{margin-top:10px}
+.go{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:700;font-size:14.5px;color:#fff;background:#000;border:1.5px solid #000;border-radius:999px;padding:10px 18px;min-height:44px}
+.go.primary{background:#000;color:#fff}
+.go:active{transform:scale(.98)}
+.go::after{content:"↗";font-size:13px;font-weight:800;color:#fff}
+@media(max-width:760px){.case-grid{grid-template-columns:1fr;gap:22px}.case-grid.flip>.case-media{order:0}}
+
+/* what changed */
+.changed{margin-top:28px;background:var(--soft);border-radius:24px;padding:26px}
+.changed>img{width:100%;border-radius:14px}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.point .from{font-size:13.5px;color:#86868b;font-weight:600}
+.point .from s{color:#86868b;text-decoration:none}
+.point .from::after{content:"↓";display:block;margin:6px 0 8px;font-size:16px;font-weight:800;line-height:1;color:#111}
+.point h5{display:inline;font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.45;color:#111;background:var(--point);padding:2px 7px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.point p{font-size:14px;color:var(--sub);line-height:1.6;margin-top:10px}
+@media(max-width:760px){.points{grid-template-columns:1fr;gap:20px}.changed{padding:16px}}
+
+/* broadcast split */
+.split{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+.col{background:var(--soft);border-radius:var(--r);padding:26px 24px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:6px}
+.col>h5{grid-column:1/-1;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.split .col:last-child{grid-template-columns:1fr}
+.split .col:last-child .show{padding-bottom:0}
+.split .col:last-child .show p{margin-bottom:6px}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
+.thumbs a{display:block}
+.thumbs img{margin-bottom:0}
+.split .col:last-child .show .go{margin-top:0;align-self:flex-start}
+.show p.note{margin-top:-14px}
+.col>h5 i{font-style:normal;color:var(--point)}
+.show{padding:0 0 18px;display:flex;flex-direction:column}
+.show .go{margin-top:auto;align-self:flex-start}
+.show p{margin-bottom:20px}
+.show img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.show>a{display:block}
+.show-title{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.show-title img.show-logo{width:46px;height:42px;aspect-ratio:auto;object-fit:contain;border-radius:8px;margin-bottom:0;flex:none}
+.show h6{font-size:17px;font-weight:700;letter-spacing:-.015em}
+.show h6 span{color:#48484a;font-weight:600;font-size:13.5px;margin-left:6px}
+.show p{font-size:14px;color:var(--sub);line-height:1.6;margin-top:5px}
+.show .go{font-size:14px}
+.mini{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e3e3e6}
+.mini img{width:42px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.mini div{flex:1;min-width:0}
+.mini b{font-size:14.5px;display:block}
+.mini span{font-size:12.5px;color:var(--sub);display:block;line-height:1.45}
+.mini time{font-size:12.5px;color:#48484a;font-weight:600;flex:none;padding-top:2px}
+@media(max-width:760px){.col,.split .col:last-child{grid-template-columns:1fr}.show{padding-bottom:8px}.thumbs{gap:10px}}
+
+/* career */
+.career{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.job{background:var(--soft);border-radius:var(--r);overflow:hidden}
+.job img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.job-in{padding:24px}
+.job .when{font-size:13px;color:var(--sub);font-weight:600}
+.job h3{font-size:23px;font-weight:700;letter-spacing:-.02em;margin:4px 0 8px}
+.job p{font-size:14.5px;color:var(--sub);line-height:1.65}
+@media(max-width:760px){.career{grid-template-columns:1fr}}
+
+
+/* about / contact */
+.about-grid{display:grid;grid-template-columns:1fr;gap:0;align-items:start}
+.about-grid>img{width:148px;aspect-ratio:1/1.08;object-fit:cover;border-radius:var(--r)}
+.edu{margin-top:6px}
+.edu div{display:flex;flex-wrap:wrap;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.edu div:first-child{border-top:0;padding-top:2px}
+.edu b{font-weight:700}
+.edu span{color:var(--sub)}
+.edu time{margin-left:auto;color:#48484a;font-size:13.5px;font-weight:600}
+.tools{margin-top:18px;font-size:14px;color:var(--sub);line-height:1.7}
+.tools b{color:#111}
+@media(max-width:560px){.edu time{margin-left:0;width:100%}}
+
+section.contact{padding-top:104px;padding-bottom:30px;text-align:left}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+footer{background:#fff;border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:#424245}
+footer a{padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top">YUNA BAE<i>.</i></a>
+    <nav>
+      <a href="#work" data-en="Work History" data-kr="워크 히스토리">Work History</a>
+      <a href="#education" data-en="Education" data-kr="교육">Education</a>
+      <a href="#contact" data-en="Contact" data-kr="연락">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" class="on">EN</button>
+      <button type="button" id="btn-kr">KR</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1 data-en="Brand Messaging &amp; Consumer Insight<i>.</i>" data-kr="브랜드 메시징과 소비자 인사이트<i>.</i>">Brand Messaging &amp; Consumer Insight<i>.</i></h1>
+        <p class="lede" data-en="CJ ENM PD, 2012–2019 · LG Electronics commerce content, 2021–2025. Planned from customer data and consumer insight." data-kr="CJ ENM PD 2012–2019 · LG전자 커머스 콘텐츠 2021–2025. 고객 데이터와 소비자 인사이트를 바탕으로 기획합니다.">CJ ENM PD, 2012–2019 · LG Electronics commerce content, 2021–2025. Planned from customer data and consumer insight.</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://www.linkedin.com/in/yunabaecareer/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn ghost" href="mailto:yunabae.work@gmail.com">yunabae.work@gmail.com</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/hero-sideface.webp" alt="Yuna Bae, brand content strategist">
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats"><div class="wrap stats-in">
+    <div class="stat"><b>13<i>+</i></b><span data-en="Years across broadcast, consumer electronics &amp; digital" data-kr="방송·가전·디지털을 아우른 경력">Years across broadcast, consumer electronics &amp; digital</span></div>
+    <div class="stat"><b>+11<i>%</i></b><span data-en="Increase in LGE.com traffic" data-kr="LGE.com 트래픽 증가">Increase in LGE.com traffic</span></div>
+    <div class="stat"><b>120<i>+</i></b><span data-en="Content assets produced per month" data-kr="월 제작 콘텐츠 에셋">Content assets produced per month</span></div>
+    <div class="stat"><b>−70<i>%</i></b><span data-en="Reduction in production cost at LG Electronics" data-kr="LG전자 제작비 절감">Reduction in production cost at LG Electronics</span></div>
+  </div></div>
+
+  <!-- CAPABILITY -->
+  <section class="wrap">
+    <div class="sec-head">
+      <p class="no">01 — CORE ABILITY</p>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <p class="n">01</p>
+        <h3 data-en="Consumer Research &amp; Insights" data-kr="소비자 리서치 &amp; 인사이트">Consumer Research &amp; Insights</h3>
+        <p data-en="Customer data and behavior analysis, and content strategy based on business goals." data-kr="고객 데이터와 행동 분석, 비즈니스 목표에 기반한 콘텐츠 전략 수립.">Customer data and behavior analysis, and content strategy based on business goals.</p>
+      </div>
+      <div class="cap">
+        <p class="n">02</p>
+        <h3 data-en="Brand Messaging &amp; Briefs" data-kr="브랜드 메시징 &amp; 브리프">Brand Messaging &amp; Briefs</h3>
+        <p data-en="Writing product messages and briefs based on product features and customer needs." data-kr="제품 특징과 고객 필요를 바탕으로 한 제품 메시지와 브리프 작성.">Writing product messages and briefs based on product features and customer needs.</p>
+      </div>
+      <div class="cap">
+        <p class="n">03</p>
+        <h3 data-en="Cross-Functional Collaboration" data-kr="크로스펑셔널 협업">Cross-Functional Collaboration</h3>
+        <p data-en="Working with product, design, and production teams. Building and running content production workflows." data-kr="제품·디자인·제작 팀과의 협업, 콘텐츠 제작 워크플로 구축과 운영.">Working with product, design, and production teams. Building and running content production workflows.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="wrap" id="work">
+    <div class="sec-head">
+      <p class="no">02 — WORK HISTORY</p>
+    </div>
+
+    <!-- LG -->
+    <div class="org">
+      <h3><img class="org-logo" src="assets/lg-logo.webp" alt="LG logo">LG Electronics</h3>
+      <p class="period"><span class="when">2021 – 2025</span><span class="title" data-en="Commerce Content &amp; Operations Specialist" data-kr="커머스 콘텐츠 운영·제작">Commerce Content &amp; Operations Specialist</span></p>
+      <p class="role" data-en="Product detail pages and guides for LGE.com, planned using customer feedback and GA4 data." data-kr="고객 피드백과 GA4 데이터를 바탕으로 한 LGE.com 제품 상세페이지와 가이드 기획·제작.">Product detail pages and guides for LGE.com, planned using customer feedback and GA4 data.</p>
+    </div>
+
+    <article class="case">
+      <div class="case-grid">
+        <div class="case-media tall">
+          <video poster="assets/lg-air-purifier-poster.jpg" src="assets/lg-air-purifier.mp4" autoplay muted loop playsinline preload="metadata" aria-label="LG product detail page in motion"></video>
+        </div>
+        <div>
+          <p class="kicker" data-en="Product Detail Pages" data-kr="제품 상세페이지">Product Detail Pages</p>
+          <h4 data-en="Air purifier detail page improvement" data-kr="공기청정기 상세페이지 개선">Air purifier detail page improvement</h4>
+          <p data-en="Improved the LG air purifier detail page based on customer data." data-kr="고객 데이터를 바탕으로 LG 공기청정기 상세페이지를 개선했습니다.">Improved the LG air purifier detail page based on customer data.</p>
+          <a class="go primary" href="https://www.lge.co.kr/air-purifier/as062prhar?sKwd=%EC%97%90%EC%96%B4%EB%A1%9C%ED%8D%BC%EB%8B%88%EC%B2%98&amp;sTab=unit_product_list&amp;sRank=10" target="_blank" rel="noopener" data-en="View detail page" data-kr="상세페이지 보기">View detail page</a>
+        </div>
+      </div>
+
+      <div class="changed">
+        <img src="assets/lg-air-purifier-before-after.webp" alt="Before and after: spec-first page redesigned with customer language, card-based layout, and interactive touch UI">
+        <div class="points">
+          <div class="point">
+            <p class="from"><s data-en="General, linear layout" data-kr="일반적인 선형 구성">General, linear layout</s></p>
+            <h5 data-en="Card-based, interactive structure" data-kr="카드형 인터랙티브 구조">Card-based, interactive structure</h5>
+            <p data-en="Changed the linear layout to tappable cards with a touch UI." data-kr="선형 구성을 터치 UI의 카드형 구성으로 변경했습니다.">Changed the linear layout to tappable cards with a touch UI.</p>
+          </div>
+          <div class="point">
+            <p class="from"><s data-en="Spec-based headlines" data-kr="스펙 중심 헤드라인">Spec-based headlines</s></p>
+            <h5 data-en="Copy rewritten around the customer" data-kr="고객 소구형 문구로 전면 변경">Copy rewritten around the customer</h5>
+            <p data-en="Changed spec-based headlines to customer-focused copy, such as “like choosing furniture, matched to your taste.”" data-kr="스펙 중심 헤드라인을 “가구를 맞추듯, 내 취향에 맞게” 등 고객 소구형 문구로 변경했습니다.">Changed spec-based headlines to customer-focused copy, such as “like choosing furniture, matched to your taste.”</p>
+          </div>
+          <div class="point">
+            <p class="from"><s data-en="Static images only" data-kr="정적인 이미지만">Static images only</s></p>
+            <h5 data-en="Video added" data-kr="영상 추가">Video added</h5>
+            <p data-en="Added video showing color, form, and how the product fits in a space." data-kr="컬러와 형태, 공간과의 어울림을 보여주는 영상을 추가했습니다.">Added video showing color, form, and how the product fits in a space.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-grid flip">
+        <div class="case-media"><img src="assets/lg-air-conditioner-install-guide.webp" alt="LG air conditioner installation guide"></div>
+        <div>
+          <p class="kicker" data-en="Data-Driven Content" data-kr="데이터 기반 콘텐츠">Data-Driven Content</p>
+          <h4 data-en="Installation, purchase, and usage guides" data-kr="설치·구매·사용 단계별 가이드">Installation, purchase, and usage guides</h4>
+          <p data-en="Produced guides for the installation, purchase, and usage stages based on customer data." data-kr="고객 데이터를 바탕으로 설치·구매·사용 단계별 가이드를 제작했습니다.">Produced guides for the installation, purchase, and usage stages based on customer data.</p>
+          <a class="go" href="https://www.lge.co.kr/story/user-guide/air-conditioners-install-guide" target="_blank" rel="noopener" data-en="View guide" data-kr="가이드 보기">View guide</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-grid">
+        <div class="case-media"><img src="assets/lg-user-guide-video-text.webp" alt="LG user guide combining video and text"></div>
+        <div>
+          <p class="kicker" data-en="Data-Driven User Guide" data-kr="데이터 기반 사용 가이드">Data-Driven User Guide</p>
+          <h4 data-en="User guides in video and text" data-kr="영상과 텍스트로 구성한 사용 가이드">User guides in video and text</h4>
+          <p data-en="Produced user guides combining video and text, based on customer data." data-kr="고객 데이터를 바탕으로 영상과 텍스트를 결합한 사용 가이드를 제작했습니다.">Produced user guides combining video and text, based on customer data.</p>
+          <a class="go" href="https://www.lge.co.kr/story/lifestyle/product-manager-point-lesson-artcool" target="_blank" rel="noopener" data-en="View page" data-kr="페이지 보기">View page</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-grid flip">
+        <div class="case-media"><img src="assets/lg-customer-qa.webp" alt="Customer Q&amp;A video with a product planner"></div>
+        <div>
+          <p class="kicker" data-en="Customer Q&amp;A Content" data-kr="고객 Q&amp;A 콘텐츠">Customer Q&amp;A Content</p>
+          <h4 data-en="Q&amp;A videos with product planners" data-kr="제품 기획자와 함께하는 Q&amp;A 영상">Q&amp;A videos with product planners</h4>
+          <p data-en="Produced Q&amp;A videos with product planners, based on customer questions and data." data-kr="고객 질문과 데이터를 바탕으로 제품 기획자와 함께하는 Q&amp;A 영상을 제작했습니다.">Produced Q&amp;A videos with product planners, based on customer questions and data.</p>
+          <a class="go" href="https://www.youtube.com/watch?v=cJss0GYY5sY&amp;t=6s" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CJ ENM -->
+    <div class="org">
+      <h3><img class="org-logo" src="assets/cj-enm-logo.webp" alt="CJ ENM logo">CJ ENM</h3>
+      <p class="period"><span class="when">2012 – 2019</span><span class="title" data-en="TV &amp; Digital Producer (PD)" data-kr="TV &amp; 디지털 PD">TV &amp; Digital Producer (PD)</span></p>
+      <p class="role" data-en="TV &amp; Digital Producer — unscripted and branded content. Planning, casting, on-set directing, and editing." data-kr="TV &amp; 디지털 PD — 예능과 브랜디드 콘텐츠. 기획·캐스팅·현장 연출·편집.">TV &amp; Digital Producer — unscripted and branded content. Planning, casting, on-set directing, and editing.</p>
+    </div>
+
+    <div class="split">
+      <div class="col">
+        <h5><i>●</i> <span data-en="Broadcast" data-kr="방송">Broadcast</span></h5>
+        <div class="show">
+          <img src="assets/cj-one-night-food-trip-danang.webp" alt="One Night Food Trip — Da Nang episode">
+          <h6>One Night Food Trip<span>2018</span></h6>
+          <p data-en="Full episode editing for the Da Nang episode with Lee Suji and Kim Minkyung — the highest-rated episode of the year." data-kr="이수지·김민경 출연 다낭 편 전체 편집 — 그해 최고 시청률 에피소드.">Full episode editing for the Da Nang episode with Lee Suji and Kim Minkyung — the highest-rated episode of the year.</p>
+          <a class="go" href="https://www.youtube.com/watch?v=6K_uPAymLcI" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a>
+        </div>
+        <div class="show">
+          <img src="assets/cj-what-shall-we-eat-today.webp" alt="What Shall We Eat Today">
+          <h6>What Shall We Eat Today<span>2017</span></h6>
+          <p data-en="Episode planning and production across casting, directing, editing, and branded integrations." data-kr="캐스팅·연출·편집·브랜디드 통합을 아우른 에피소드 기획과 제작.">Episode planning and production across casting, directing, editing, and branded integrations.</p>
+          <p class="note" data-en="Branded integrations — included sponsor products in episode storylines." data-kr="브랜디드 통합 — 협찬 제품을 에피소드 구성에 포함했습니다.">Branded integrations — included sponsor products in episode storylines.</p>
+          <a class="go" href="https://youtu.be/rP-sHW3qDG8?si=rbG6U_CXf-HtAnft" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a>
+        </div>
+        <div class="mini"><img src="assets/cj-mini-get-it-beauty.webp" alt="Get It Beauty"><div><b>Get It Beauty</b><span data-en="Segment PD — directing &amp; full segment editing, studio beauty program" data-kr="코너 PD — 스튜디오 뷰티 프로그램 연출·전체 편집">Segment PD — directing &amp; full segment editing, studio beauty program</span><a class="go" href="https://www.youtube.com/watch?v=XDweWA4zn5g" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a></div><time>2015–16</time></div>
+        <div class="mini"><img src="assets/cj-mini-what-shall-we-eat-today.webp" alt="What Shall We Eat Today"><div><b>What Shall We Eat Today</b><span data-en="Segment PD — directing &amp; full segment editing, culinary variety" data-kr="코너 PD — 요리 예능 연출·전체 편집">Segment PD — directing &amp; full segment editing, culinary variety</span><a class="go" href="https://youtu.be/rP-sHW3qDG8?si=rbG6U_CXf-HtAnft" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a></div><time>2016–17</time></div>
+        <div class="mini"><img src="assets/cj-mini-one-night-food-trip.webp" alt="One Night Food Trip"><div><b>One Night Food Trip</b><span data-en="Segment PD — directing &amp; full segment editing, global food travel" data-kr="코너 PD — 글로벌 음식 여행 연출·전체 편집">Segment PD — directing &amp; full segment editing, global food travel</span><a class="go" href="https://www.youtube.com/watch?v=6K_uPAymLcI" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a></div><time>2017–18</time></div>
+        <div class="mini"><img src="assets/cj-mini-great-korean-cook-off.webp" alt="Great Korean Cook-off"><div><b>Great Korean Cook-off</b><span data-en="Segment PD — directing &amp; full segment editing, culinary competition" data-kr="코너 PD — 요리 대결 프로그램 연출·전체 편집">Segment PD — directing &amp; full segment editing, culinary competition</span><a class="go" href="https://www.youtube.com/watch?v=ReQOU3LFJmk" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a></div><time>2018</time></div>
+      </div>
+
+      <div class="col">
+        <h5><i>●</i> <span data-en="Digital Content" data-kr="디지털 콘텐츠">Digital Content</span></h5>
+        <div class="show">
+          <div class="show-title"><img class="show-logo" src="assets/cj-girls-wiki-logo.webp" alt="Girl's Wiki logo"><h6 data-en="Girls Wiki" data-kr="걸스위키">Girls Wiki</h6></div>
+          <p data-en="Main PD — planning, directing, editing, advertiser communication, and budget management." data-kr="메인 PD — 기획, 연출, 편집, 광고주 커뮤니케이션, 예산 관리.">Main PD — planning, directing, editing, advertiser communication, and budget management.</p>
+          <p data-en="Produced 20+ digital branded beauty content a year, achieving 120% sponsorship revenue rate." data-kr="디지털 브랜디드 콘텐츠(뷰티) 연간 20건 이상 제작, 협찬 수익률 120% 달성.">Produced 20+ digital branded beauty content a year, achieving 120% sponsorship revenue rate.</p>
+          <div class="thumbs">
+            <a href="https://www.youtube.com/watch?v=QsPyOlV_IGo" target="_blank" rel="noopener" aria-label="Watch clip"><img src="assets/cj-girls-wiki-thumb-1.webp" alt="Girls Wiki — JISOOK &amp; HYUNYOUNG 솔직발칙 리얼 품평기"></a>
+            <a href="https://www.youtube.com/watch?v=QsPyOlV_IGo" target="_blank" rel="noopener" aria-label="Watch clip"><img src="assets/cj-girls-wiki-thumb-2.webp" alt="Girls Wiki episode thumbnail"></a>
+          </div>
+          <a class="go" href="https://www.youtube.com/watch?v=QsPyOlV_IGo" target="_blank" rel="noopener" data-en="Watch clip" data-kr="클립 보기">Watch clip</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="wrap" id="education">
+    <div class="sec-head">
+      <p class="no" data-en="03 — EDUCATION" data-kr="03 — 교육">03 — EDUCATION</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="edu">
+          <div><b>Sogang University</b><span data-en="M.A. in Counseling Psychology" data-kr="상담심리학 석사">M.A. in Counseling Psychology</span><time>2022 – 2025</time></div>
+          <div><b>Yonsei University</b><span data-en="M.A. in Broadcast &amp; Culture Content" data-kr="미디어·홍보 석사">M.A. in Broadcast &amp; Culture Content</span><time>2019 – 2022</time></div>
+          <div><b>Pusan National University</b><span data-en="B.A. in Visual Media &amp; Culture · Double major in Journalism &amp; Mass Communication" data-kr="예술문화영상학 학사 · 신문방송학 복수전공">B.A. in Visual Media &amp; Culture · Double major in Journalism &amp; Mass Communication</span><time>2006 – 2011</time></div>
+        </div>
+        <p class="tools"><b data-en="Tools" data-kr="도구">Tools</b> — Edius · Adobe Photoshop · Microsoft Office · Google Workspace · Notion · GA4 · AI Tools</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="wrap contact" id="contact">
+    <p class="no" style="display:inline-block;font-size:13px;font-weight:700;color:#111;letter-spacing:.12em;border-bottom:3px solid var(--point);padding-bottom:3px">04 — CONTACT</p>
+    <div class="contact-links">
+      <a class="btn" href="https://www.linkedin.com/in/yunabaecareer/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="mailto:yunabae.work@gmail.com">yunabae.work@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 22px">
+    <span>© Yuna Bae</span>
+    <span data-en="Marketing Strategy · Brand Content" data-kr="마케팅 전략 · 브랜드 콘텐츠">Marketing Strategy · Brand Content</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btnEn=document.getElementById('btn-en'), btnKr=document.getElementById('btn-kr');
+  function setLang(lang){
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+lang);
+      if(v!==null) el.innerHTML=v;
+    });
+    document.documentElement.lang = lang==='kr' ? 'ko' : 'en';
+    btnEn.classList.toggle('on', lang==='en');
+    btnKr.classList.toggle('on', lang==='kr');
+  }
+  btnEn.addEventListener('click',function(){setLang('en')});
+  btnKr.addEventListener('click',function(){setLang('kr')});
+})();
+</script>
+</body>
+</html>
